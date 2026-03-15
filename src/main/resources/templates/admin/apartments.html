@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý căn hộ - Luxury Apartment</title>
+    <!-- Use th:block to insert fragment content without wrapping tag -->
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+    <style>
+        .status-empty { background: #d1fae5; color: #065f46; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+        .status-occupied { background: #dbeafe; color: #1e40af; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .btn-add {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-add:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; padding: 20px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('apartments')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="content-header p-4 bg-white rounded-3 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-1 fw-bold">Quản lý căn hộ</h1>
+                        <p class="text-muted mb-0">Danh sách và thông tin các căn hộ trong tòa nhà</p>
+                    </div>
+                    <div class="header-actions">
+                        <form th:action="@{/admin/apartments}" method="get" class="d-flex gap-2">
+                            <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Tìm theo số phòng..."/>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Toolbar -->
+                <div class="toolbar shadow-sm border-0 mb-4">
+                    <button class="btn-add shadow-sm" data-bs-toggle="modal" data-bs-target="#addApartmentModal">
+                        <i class="fas fa-plus-circle me-2"></i>Thêm căn hộ mới
+                    </button>
+                </div>
+
+                <!-- Table -->
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">ID</th>
+                                    <th class="py-3">Số phòng</th>
+                                    <th class="py-3">Tầng</th>
+                                    <th class="py-3">Diện tích (m²)</th>
+                                    <th class="py-3">Trạng thái</th>
+                                    <th class="py-3 text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="apartment : ${apartments.content}">
+                                    <td class="px-4" th:text="${apartment.id}"></td>
+                                    <td class="fw-bold" th:text="${apartment.roomNumber}"></td>
+                                    <td th:text="${apartment.floor}"></td>
+                                    <td th:text="${apartment.area}"></td>
+                                    <td>
+                                        <span class="status-badge" 
+                                              th:classappend="${apartment.status == 'EMPTY' ? 'status-empty' : 'status-occupied'}"
+                                              th:text="${apartment.status == 'EMPTY' ? 'Còn trống' : 'Đã có người'}">
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <button class="btn btn-sm btn-outline-primary" 
+                                                    th:data-id="${apartment.id}"
+                                                    th:data-room="${apartment.roomNumber}"
+                                                    th:data-floor="${apartment.floor}"
+                                                    th:data-area="${apartment.area}"
+                                                    th:data-status="${apartment.status}"
+                                                    onclick="prepareEdit(this)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" th:onclick="|deleteApartment('${apartment.id}')|">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(apartments.content)}">
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="fas fa-building fa-3x mb-3 d-block opacity-25"></i>
+                                        Chưa có dữ liệu căn hộ nào.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-between align-items-center mt-4" th:if="${totalPages > 0}">
+                    <div class="text-muted small">
+                        Trang <span class="fw-bold text-dark" th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
+                    </div>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0 shadow-sm">
+                            <li class="page-item" th:classappend="${currentPage == 0 ? 'disabled' : ''}">
+                                <a th:href="@{/admin/apartments(page=${currentPage - 1}, search=${search})}" class="page-link">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage + 1 >= totalPages ? 'disabled' : ''}">
+                                <a th:href="@{/admin/apartments(page=${currentPage + 1}, search=${search})}" class="page-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Modal -->
+    <div class="modal fade" id="addApartmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+                    <h5 class="modal-title fw-bold text-primary">Thêm căn hộ mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addApartmentForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Số phòng</label>
+                            <input type="text" class="form-control" name="roomNumber" required placeholder="VD: A-01-01"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">Tầng</label>
+                                <input type="number" class="form-control" name="floor" required/>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">Diện tích (m²)</label>
+                                <input type="number" step="0.01" class="form-control" name="area" required/>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 mt-3 shadow-sm rounded-3">Lưu căn hộ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editApartmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+                    <h5 class="modal-title fw-bold text-warning">Sửa căn hộ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="editApartmentForm">
+                        <input type="hidden" name="id" id="editId"/>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Số phòng</label>
+                            <input type="text" class="form-control" name="roomNumber" id="editRoomNumber" required/>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">Tầng</label>
+                                <input type="number" class="form-control" name="floor" id="editFloor" required/>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">Diện tích (m²)</label>
+                                <input type="number" step="0.01" class="form-control" name="area" id="editArea" required/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Trạng thái</label>
+                            <select class="form-select" name="status" id="editStatus">
+                                <option value="EMPTY">Còn trống</option>
+                                <option value="OCCUPIED">Đã có người</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 py-2 mt-3 shadow-sm rounded-3">Cập nhật</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function prepareEdit(btn) {
+            const data = btn.dataset;
+            editApartment(data.id, data.room, data.floor, data.area, data.status);
+        }
+    </script>
+    <script th:src="@{/js/apartments.js}"></script>
+</body>
+</html>
