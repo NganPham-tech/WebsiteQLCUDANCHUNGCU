@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Phản ánh của tôi - Luxury Apartment</title>
+    <th:block th:replace="~{resident/fragments :: header_links}"></th:block>
+</head>
+<body>
+    <div class="dashboard-container d-flex">
+        <!-- Sidebar -->
+        <div th:replace="~{resident/fragments :: sidebar('feedbacks')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content w-100">
+            <!-- Header Section -->
+            <header class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="fw-bold h2 mb-1">Gửi Phản ánh & Khiếu nại</h1>
+                    <p class="text-muted">Chúng tôi luôn lắng nghe ý kiến của cư dân để cải thiện dịch vụ.</p>
+                </div>
+            </header>
+
+            <div class="row g-4">
+                <!-- Form gửi phản ánh -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h4 class="fw-bold mb-4"><i class="fas fa-paper-plane me-2 text-primary"></i>Tạo phản ánh mới</h4>
+                        
+                        <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 mb-4" role="alert">
+                            <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 mb-4" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                        <form th:action="@{/resident/feedbacks/send}" th:object="${newFeedback}" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label fw-600">Tiêu đề</label>
+                                <input type="text" th:field="*{title}" class="form-control rounded-3" placeholder="VD: Nước rỉ ở hầm xe" required="required" />
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-600">Loại phản ánh</label>
+                                <select th:field="*{category}" class="form-select rounded-3" required="required">
+                                    <option value="" hidden="hidden">Chọn loại...</option>
+                                    <option value="ĐIỆN">Sự cố về Điện</option>
+                                    <option value="NƯỚC">Sự cố về Nước</option>
+                                    <option value="VỆ SINH">Vệ sinh & Môi trường</option>
+                                    <option value="KHÁC">Yêu cầu khác</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-600">Nội dung chi tiết</label>
+                                <textarea th:field="*{content}" class="form-control rounded-3" rows="4" placeholder="Mô tả chi tiết vấn đề bạn gặp phải..." required="required"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-600">Hình ảnh đính kèm (nếu có)</label>
+                                <input type="file" name="imageFile" class="form-control rounded-3" accept="image/*" />
+                            </div>
+
+                            <div class="mb-4 d-flex align-items-center">
+                                <input type="checkbox" th:field="*{anonymous}" class="form-check-input me-2" id="anonymous" />
+                                <label class="form-check-label fw-600 mb-0" for="anonymous">Gửi phản ánh ẩn danh</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold shadow-sm">
+                                <i class="fas fa-paper-plane me-2"></i>Gửi phản ánh ngay
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Danh sách phản ánh đã gửi -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 min-vh-50">
+                        <h4 class="fw-bold mb-4"><i class="fas fa-history me-2 text-warning"></i>Lịch sử phản ánh</h4>
+                        
+                        <div th:if="${feedbacks == null or #lists.isEmpty(feedbacks)}" class="text-center py-5">
+                            <i class="fas fa-comment-slash fa-4x text-light mb-3"></i>
+                            <p class="text-muted">Bạn chưa gửi phản ánh nào.</p>
+                        </div>
+
+                        <div class="timeline" th:if="${feedbacks != null and not #lists.isEmpty(feedbacks)}">
+                            <div th:each="fb : ${feedbacks}" class="feedback-item border-start border-3 ps-4 pb-4 position-relative border-opacity-10">
+                                <div class="feedback-status-dot position-absolute" 
+                                     th:classappend="${fb.status != null ? (fb.status.name() == 'DONE' ? 'bg-success' : (fb.status.name() == 'PROCESSING' ? 'bg-primary' : 'bg-warning')) : 'bg-warning'}"></div>
+                                
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold text-dark mb-0">
+                                        <span th:text="${fb.title}"></span>
+                                        <span th:if="${fb.anonymous}" class="badge bg-secondary bg-opacity-10 text-secondary fs-xs ms-2 rounded-pill fw-normal" style="font-size: 0.7rem;">Ẩn danh</span>
+                                    </h5>
+                                    <span class="badge rounded-pill px-3 py-1" 
+                                          th:classappend="${fb.status != null ? (fb.status.name() == 'DONE' ? 'bg-success bg-opacity-10 text-success' : (fb.status.name() == 'PROCESSING' ? 'bg-primary bg-opacity-10 text-primary' : 'bg-warning bg-opacity-10 text-warning')) : 'bg-warning bg-opacity-10 text-warning'}"
+                                          th:text="${fb.status != null ? (fb.status.name() == 'DONE' ? 'Đã xong' : (fb.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Đang chờ')) : 'Đang chờ'}">Trạng thái</span>
+                                </div>
+                                
+                                <div class="small text-muted mb-2">
+                                    <span class="me-3"><i class="fas fa-tag me-1 text-secondary"></i><span th:text="${fb.category}"></span></span>
+                                    <span><i class="fas fa-calendar-alt me-1 text-secondary"></i><span th:text="${fb.createdAt != null ? #temporals.format(fb.createdAt, 'HH:mm - dd/MM/yyyy') : 'N/A'}"></span></span>
+                                </div>
+                                
+                                <p class="text-muted mb-3" th:text="${fb.content}"></p>
+                                
+                                <div th:if="${fb.imageUrl}" class="mb-3">
+                                    <img th:src="${fb.imageUrl}" class="img-fluid rounded-3 shadow-sm" style="max-height: 150px; cursor: pointer;" 
+                                         onclick="window.open(this.src)" title="Click để phóng to" />
+                                </div>
+
+                                <!-- Satisfaction Rating if status is DONE -->
+                                <div th:if="${fb.status != null and fb.status.name() == 'DONE'}" class="rating-section p-3 bg-light rounded-3 mb-3">
+                                    <div th:if="${fb.rating == null}">
+                                        <h6 class="fw-bold mb-2">Đánh giá chất lượng xử lý</h6>
+                                        <form th:action="@{/resident/feedbacks/rate/{id}(id=${fb.id})}" method="post">
+                                            <div class="star-rating mb-2">
+                                                <input type="radio" th:name="rating" value="5" th:id="|star5-${fb.id}|" required="required" />
+                                                <label th:for="|star5-${fb.id}|"><i class="fas fa-star"></i></label>
+                                                
+                                                <input type="radio" th:name="rating" value="4" th:id="|star4-${fb.id}|" />
+                                                <label th:for="|star4-${fb.id}|"><i class="fas fa-star"></i></label>
+                                                
+                                                <input type="radio" th:name="rating" value="3" th:id="|star3-${fb.id}|" />
+                                                <label th:for="|star3-${fb.id}|"><i class="fas fa-star"></i></label>
+                                                
+                                                <input type="radio" th:name="rating" value="2" th:id="|star2-${fb.id}|" />
+                                                <label th:for="|star2-${fb.id}|"><i class="fas fa-star"></i></label>
+                                                
+                                                <input type="radio" th:name="rating" value="1" th:id="|star1-${fb.id}|" />
+                                                <label th:for="|star1-${fb.id}|"><i class="fas fa-star"></i></label>
+                                            </div>
+                                            <textarea name="ratingComment" class="form-control form-control-sm mb-2" placeholder="Nhận xét của bạn..." rows="2"></textarea>
+                                            <button type="submit" class="btn btn-sm btn-success px-3">Gửi đánh giá</button>
+                                        </form>
+                                    </div>
+                                    <div th:if="${fb.rating != null}">
+                                        <div class="d-flex align-items-center mb-1">
+                                            <span class="fw-bold me-2">Đánh giá:</span>
+                                            <span class="text-warning">
+                                                <span th:text="${fb.rating}">0</span> <i class="fas fa-star"></i>
+                                            </span>
+                                        </div>
+                                        <p class="small text-muted mb-0 fst-italic" th:text="${fb.ratingComment}"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Section -->
+                                <div class="chat-toggle">
+                                    <button class="btn btn-link btn-sm p-0 text-decoration-none" type="button" data-bs-toggle="collapse" th:data-bs-target="|#chat-${fb.id}|">
+                                        <i class="fas fa-comments me-1"></i> Trao đổi (<span th:text="${fb.messages != null ? #lists.size(fb.messages) : 0}">0</span>)
+                                    </button>
+                                </div>
+
+                                <div class="collapse mt-2" th:id="|chat-${fb.id}|">
+                                    <div class="chat-container bg-white border rounded-3 p-3 overflow-auto" style="max-height: 250px;">
+                                        <div th:if="${fb.messages == null or #lists.isEmpty(fb.messages)}" class="text-center py-3 text-muted small">Chưa có nội dung trao đổi.</div>
+                                        <div th:each="msg : ${fb.messages}" class="mb-3 d-flex flex-column" th:classappend="${msg.sender != null and msg.sender.role == 'RESIDENT' ? 'align-items-end' : 'align-items-start'}">
+                                            <div class="chat-bubble p-2 rounded-3 px-3 shadow-sm"
+                                                 th:classappend="${msg.sender != null and msg.sender.role == 'RESIDENT' ? 'bg-primary text-white border-primary' : 'bg-light border'}"
+                                                 style="max-width: 85%;">
+                                                <div class="fw-bold fs-7 mb-1" th:text="${msg.sender != null ? (msg.sender.role == 'ADMIN' ? 'Ban Quản Lý' : 'Cư dân') : 'Hệ thống'}"></div>
+                                                <div th:text="${msg.content}"></div>
+                                                <div class="small opacity-50 text-end" style="font-size: 0.65rem;" th:text="${msg.createdAt != null ? #temporals.format(msg.createdAt, 'HH:mm dd/MM') : ''}"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <form th:action="@{/resident/feedbacks/chat/{id}(id=${fb.id})}" method="post" class="mt-2">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" name="content" class="form-control" placeholder="Gửi tin nhắn..." required="required" />
+                                            <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<style>
+    .fw-600 { font-weight: 600; }
+    .timeline { position: relative; }
+    .feedback-item { 
+        border-color: #e2e8f0 !important;
+        transition: all 0.2s ease;
+    }
+    .feedback-item:hover {
+        background-color: rgba(0,0,0,0.02);
+    }
+    .feedback-status-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        left: -8.5px;
+        top: 5px;
+        border: 2px solid white;
+    }
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+    }
+    .star-rating input { display: none; }
+    .star-rating label {
+        color: #ddd;
+        font-size: 1.25rem;
+        padding: 0 2px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #ffc107;
+    }
+    .chat-bubble {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    .fs-7 { font-size: 0.8rem; }
+    .fs-xs { font-size: 0.7rem; }
+</style>
+</html>

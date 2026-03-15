@@ -15,11 +15,55 @@ public class AdminService {
     private final UserRepository userRepository;
     private final ResidentRepository residentRepository;
     private final ApartmentRepository apartmentRepository;
+    private final FeedbackRepository feedbackRepository;
+    private final AnnouncementRepository announcementRepository;
+    private final FeedbackMessageRepository feedbackMessageRepository;
     private final PasswordEncoder passwordEncoder;
 
     public java.util.List<RegistrationRequest> getPendingRegistrations() {
         return registrationRequestRepository.findByStatus("PENDING");
     }
+
+    // Feedback methods
+    public java.util.List<Feedback> getAllFeedbacks() {
+        return feedbackRepository.findAll();
+    }
+
+    public Feedback getFeedbackById(Long id) {
+        return feedbackRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy phản ánh!"));
+    }
+
+    @Transactional
+    public void updateFeedbackStatus(Long feedbackId, Feedback.FeedbackStatus status) {
+        Feedback feedback = feedbackRepository.findById(feedbackId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy phản ánh!"));
+        feedback.setStatus(status);
+        feedbackRepository.save(feedback);
+    }
+
+    @Transactional
+    public void saveFeedbackMessage(Long feedbackId, String content, String adminUsername) {
+        Feedback feedback = getFeedbackById(feedbackId);
+        User admin = userRepository.findByUsername(adminUsername)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy admin!"));
+        
+        FeedbackMessage message = new FeedbackMessage();
+        message.setFeedback(feedback);
+        message.setSender(admin);
+        message.setContent(content);
+        feedbackMessageRepository.save(message);
+    }
+
+    // Announcement methods
+    public void saveAnnouncement(Announcement announcement) {
+        announcementRepository.save(announcement);
+    }
+
+    public java.util.List<Announcement> getAllAnnouncements() {
+        return announcementRepository.findAll();
+    }
+
 
     public long countPendingRegistrations() {
         return registrationRequestRepository.countByStatus("PENDING");
@@ -74,7 +118,7 @@ public class AdminService {
         resident.setApartment(apartment);
         resident.setApartmentNumber(request.getRoomNumber());
         resident.setUser(user);
-        resident.setIsOwner(true);
+        resident.setOwner(true);
         residentRepository.save(resident);
 
         // 7. *** CẬP NHẬT TRẠNG THÁI CĂN HỘ THÀNH "OCCUPIED" ***
