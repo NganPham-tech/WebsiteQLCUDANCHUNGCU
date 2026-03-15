@@ -1,0 +1,46 @@
+package KiemThu.Nhom3_Zoo.service;
+
+import KiemThu.Nhom3_Zoo.entity.Feedback;
+import KiemThu.Nhom3_Zoo.entity.Resident;
+import KiemThu.Nhom3_Zoo.repository.FeedbackRepository;
+import KiemThu.Nhom3_Zoo.repository.ResidentRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class FeedbackService {
+
+    private final FeedbackRepository feedbackRepository;
+    private final ResidentRepository residentRepository;
+
+    public Feedback submitFeedback(Resident resident, String title, Feedback.FeedbackCategory category, String content) {
+        Feedback feedback = new Feedback();
+        feedback.setResident(resident);
+        feedback.setTitle(title);
+        feedback.setCategory(category);
+        feedback.setContent(content);
+        feedback.setStatus(Feedback.FeedbackStatus.PENDING);
+        return feedbackRepository.save(feedback);
+    }
+
+    public List<Feedback> getFeedbacksByResident(Resident resident) {
+        return feedbackRepository.findAllByResidentOrderByCreatedAtDesc(resident);
+    }
+
+    public List<Feedback> getAllFeedbacks() {
+        return feedbackRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    public Feedback getFeedbackById(Long id) {
+        return feedbackRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Invalid feedback Id:" + id));
+    }
+
+    public void updateFeedbackStatus(Long id, Feedback.FeedbackStatus status) {
+        Feedback feedback = getFeedbackById(id);
+        feedback.setStatus(status);
+        feedbackRepository.save(feedback);
+    }
+}

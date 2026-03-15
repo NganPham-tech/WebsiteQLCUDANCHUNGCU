@@ -24,6 +24,10 @@ public class Feedback {
     private String content;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private FeedbackCategory category;
+
+    @Enumerated(EnumType.STRING)
     private FeedbackStatus status = FeedbackStatus.PENDING;
 
     @Column(name = "created_at")
@@ -31,5 +35,9 @@ public class Feedback {
 
     public enum FeedbackStatus {
         PENDING, PROCESSING, DONE
+    }
+
+    public enum FeedbackCategory {
+        ELECTRICITY, WATER, SANITATION, OTHER
     }
 }

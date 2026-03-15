@@ -27,6 +27,10 @@ public class ResidentService {
         return announcementRepository.findFirstByOrderByCreatedAtDesc();
     }
 
+    public java.util.List<Announcement> getAllAnnouncements() {
+        return announcementRepository.findAllByOrderByCreatedAtDesc();
+    }
+
     public Optional<Feedback> getLatestFeedback(Resident resident) {
         return feedbackRepository.findFirstByResidentOrderByCreatedAtDesc(resident);
     }

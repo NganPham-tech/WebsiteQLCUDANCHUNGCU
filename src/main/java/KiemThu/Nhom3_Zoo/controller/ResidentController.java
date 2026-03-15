@@ -41,4 +41,11 @@ public class ResidentController {
 
         return "resident/home";
     }
+
+    @GetMapping("/announcements")
+    public String residentAnnouncements(Model model, Principal principal) {
+        if (principal == null) return "redirect:/auth/login";
+        model.addAttribute("announcements", residentService.getAllAnnouncements());
+        return "resident/announcement/list";
+    }
 }
