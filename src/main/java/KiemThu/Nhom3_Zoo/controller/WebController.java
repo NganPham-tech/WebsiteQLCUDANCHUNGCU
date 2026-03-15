@@ -10,9 +10,4 @@ public class WebController {
     public String index() {
         return "index";
     }
-
-    @GetMapping("/resident/home")
-    public String residentHome() {
-        return "resident/home";
-    }
 }
