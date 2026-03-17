@@ -46,10 +46,16 @@
                         <p class="text-muted mb-0">Danh sách và thông tin các căn hộ trong tòa nhà</p>
                     </div>
                     <div class="header-actions">
-                        <form th:action="@{/admin/apartments}" method="get" class="d-flex gap-2">
-                            <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Tìm theo số phòng..."/>
-                            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
-                        </form>
+                        <div class="d-flex gap-2">
+                            <select id="buildingFilter" class="form-select" style="width: auto;">
+                                <option value="">Tất cả tòa</option>
+                                <option value="A-" th:selected="${building == 'A-'}">Tòa A</option>
+                                <option value="B-" th:selected="${building == 'B-'}">Tòa B</option>
+                                <option value="C-" th:selected="${building == 'C-'}">Tòa C</option>
+                            </select>
+                            <input type="text" id="searchInput" th:value="${search}" class="form-control" placeholder="Tìm theo số phòng..."/>
+                            <button type="button" onclick="searchApartments()" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -76,7 +82,7 @@
                                     <th class="py-3 text-center">Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="apartmentTableBody">
                                 <tr th:each="apartment : ${apartments.content}">
                                     <td class="px-4" th:text="${apartment.id}"></td>
                                     <td class="fw-bold" th:text="${apartment.roomNumber}"></td>
@@ -117,7 +123,7 @@
                 </div>
 
                 <!-- Pagination -->
-                <div class="d-flex justify-content-between align-items-center mt-4" th:if="${totalPages > 0}">
+                <div id="paginationContainer" class="d-flex justify-content-between align-items-center mt-4" th:if="${totalPages > 0}">
                     <div class="text-muted small">
                         Trang <span class="fw-bold text-dark" th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
                     </div>
