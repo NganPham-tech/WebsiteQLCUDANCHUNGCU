@@ -4,6 +4,7 @@ import KiemThu.Nhom3_Zoo.dto.ApartmentDTO;
 import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.service.AdminService;
 import KiemThu.Nhom3_Zoo.service.ApartmentService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,15 +29,18 @@ public class ApartmentController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String search,
+            @RequestParam(required = false) String building,
             Model model) {
         
         Page<Apartment> apartments = apartmentService.getAllApartments(
                 search, 
+                building,
                 PageRequest.of(page, size, Sort.by("roomNumber").ascending())
         );
         
         model.addAttribute("apartments", apartments);
         model.addAttribute("search", search);
+        model.addAttribute("building", building);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", apartments.getTotalPages());
         
@@ -47,36 +51,38 @@ public class ApartmentController {
         return "admin/apartments";
     }
 
+    @GetMapping("/search")
+    @ResponseBody
+    public ResponseEntity<?> searchApartments(@RequestParam(required = false) String keyword,
+                                            @RequestParam(required = false) String building,
+                                            @RequestParam(defaultValue = "0") int page,
+                                            @RequestParam(defaultValue = "10") int size) {
+        Page<Apartment> apartments = apartmentService.getAllApartments(
+                keyword, 
+                building,
+                PageRequest.of(page, size, Sort.by("roomNumber").ascending())
+        );
+        return ResponseEntity.ok(apartments);
+    }
+
     @PostMapping("/add")
     @ResponseBody
-    public ResponseEntity<?> addApartment(@RequestBody ApartmentDTO dto) {
-        try {
-            Apartment saved = apartmentService.addApartment(dto);
-            return ResponseEntity.ok(Map.of("message", "Thêm căn hộ thành công!", "data", saved));
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        }
+    public ResponseEntity<?> addApartment(@Valid @RequestBody ApartmentDTO dto) {
+        Apartment saved = apartmentService.addApartment(dto);
+        return ResponseEntity.ok(Map.of("message", "Thêm căn hộ thành công!", "data", saved));
     }
 
     @PutMapping("/update/{id}")
     @ResponseBody
-    public ResponseEntity<?> updateApartment(@PathVariable Long id, @RequestBody ApartmentDTO dto) {
-        try {
-            Apartment updated = apartmentService.updateApartment(id, dto);
-            return ResponseEntity.ok(Map.of("message", "Cập nhật căn hộ thành công!", "data", updated));
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        }
+    public ResponseEntity<?> updateApartment(@PathVariable Long id, @Valid @RequestBody ApartmentDTO dto) {
+        Apartment updated = apartmentService.updateApartment(id, dto);
+        return ResponseEntity.ok(Map.of("message", "Cập nhật căn hộ thành công!", "data", updated));
     }
 
     @DeleteMapping("/delete/{id}")
     @ResponseBody
     public ResponseEntity<?> deleteApartment(@PathVariable Long id) {
-        try {
-            apartmentService.deleteApartment(id);
-            return ResponseEntity.ok(Map.of("message", "Xóa căn hộ thành công!"));
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        }
+        apartmentService.deleteApartment(id);
+        return ResponseEntity.ok(Map.of("message", "Xóa căn hộ thành công!"));
     }
 }

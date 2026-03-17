@@ -1,16 +1,17 @@
 package KiemThu.Nhom3_Zoo.service;
 
+import KiemThu.Nhom3_Zoo.dto.ApartmentDTO;
 import KiemThu.Nhom3_Zoo.entity.Apartment;
-import KiemThu.Nhom3_Zoo.entity.Resident;
+import KiemThu.Nhom3_Zoo.exception.CustomException;
 import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
 import KiemThu.Nhom3_Zoo.repository.ResidentRepository;
-import KiemThu.Nhom3_Zoo.dto.ApartmentDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -20,8 +21,15 @@ public class ApartmentService {
     private final ApartmentRepository apartmentRepository;
     private final ResidentRepository residentRepository;
 
-    public Page<Apartment> getAllApartments(String search, Pageable pageable) {
-        if (search != null && !search.isEmpty()) {
+    public Page<Apartment> getAllApartments(String search, String building, Pageable pageable) {
+        boolean hasSearch = search != null && !search.isEmpty();
+        boolean hasBuilding = building != null && !building.isEmpty();
+
+        if (hasBuilding && hasSearch) {
+            return apartmentRepository.findByRoomNumberStartingWithAndRoomNumberContaining(building, search, pageable);
+        } else if (hasBuilding) {
+            return apartmentRepository.findByRoomNumberStartingWith(building, pageable);
+        } else if (hasSearch) {
             return apartmentRepository.findByRoomNumberContaining(search, pageable);
         }
         return apartmentRepository.findAll(pageable);
@@ -29,9 +37,10 @@ public class ApartmentService {
 
     @Transactional
     public Apartment addApartment(ApartmentDTO dto) {
-        if (apartmentRepository.findByRoomNumber(dto.getRoomNumber()).isPresent()) {
-            throw new RuntimeException("Số phòng " + dto.getRoomNumber() + " đã tồn tại!");
+        if (apartmentRepository.existsByRoomNumber(dto.getRoomNumber())) {
+            throw new CustomException("Mã phòng này đã tồn tại trong hệ thống");
         }
+        
         Apartment apartment = new Apartment();
         apartment.setRoomNumber(dto.getRoomNumber());
         apartment.setFloor(dto.getFloor());
@@ -43,12 +52,12 @@ public class ApartmentService {
     @Transactional
     public Apartment updateApartment(Long id, ApartmentDTO dto) {
         Apartment apartment = apartmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy căn hộ ID: " + id));
+                .orElseThrow(() -> new CustomException("Không tìm thấy căn hộ ID: " + id));
         
         // Không cho phép đổi roomNumber trùng với phòng khác
         if (!apartment.getRoomNumber().equals(dto.getRoomNumber())) {
-            if (apartmentRepository.findByRoomNumber(dto.getRoomNumber()).isPresent()) {
-                throw new RuntimeException("Số phòng " + dto.getRoomNumber() + " đã tồn tại!");
+            if (apartmentRepository.existsByRoomNumber(dto.getRoomNumber())) {
+                throw new CustomException("Mã phòng này đã tồn tại trong hệ thống");
             }
         }
 
@@ -62,10 +71,10 @@ public class ApartmentService {
     @Transactional
     public void deleteApartment(Long id) {
         Apartment apartment = apartmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy căn hộ ID: " + id));
+                .orElseThrow(() -> new CustomException("Không tìm thấy căn hộ ID: " + id));
         
-        if (residentRepository.existsByApartmentId(id)) {
-            throw new RuntimeException("Không thể xóa căn hộ đang có cư dân sinh sống!");
+        if ("OCCUPIED".equals(apartment.getStatus())) {
+            throw new CustomException("Không thể xóa căn hộ đang có cư dân!");
         }
         
         apartmentRepository.delete(apartment);
