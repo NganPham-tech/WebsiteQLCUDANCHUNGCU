@@ -66,8 +66,8 @@
                         <h5 class="fw-bold mb-1">Hóa đơn cần thanh toán</h5>
                         <div th:if="${latestInvoice != null}">
                             <div class="h3 fw-bold mt-3 text-danger" th:text="${#numbers.formatDecimal(latestInvoice.amount, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">500,000 VNĐ</div>
-                            <p class="text-muted small mb-0" th:text="'Tháng ' + ${latestInvoice.billingMonth} + '/' + ${latestInvoice.billingYear} + ' - Loại: ' + ${latestInvoice.type}">Tháng 03/2026</p>
-                            <a href="#" class="btn btn-danger w-100 mt-3 rounded-3 py-2 fw-600">Thanh toán ngay</a>
+                            <p class="text-muted small mb-0" th:text="'Tháng ' + ${latestInvoice.billingMonth} + '/' + ${latestInvoice.billingYear}">Tháng 03/2026</p>
+                            <a th:href="@{'/resident/invoices/' + ${latestInvoice.id}}" class="btn btn-danger w-100 mt-3 rounded-3 py-2 fw-600">Thanh toán ngay</a>
                         </div>
                         <div th:unless="${latestInvoice != null}">
                             <div class="h3 fw-bold mt-3 text-success">0 VNĐ</div>
