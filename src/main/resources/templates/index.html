@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Apartment - Cổng thông tin cư dân cao cấp</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-building logo-icon"></i>
+                <span class="logo-text">Luxury Apartment</span>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-menu">
+                    <li><a href="#trang-chu" class="nav-link">Trang chủ</a></li>
+                    <li><a href="#dich-vu" class="nav-link">Dịch vụ</a></li>
+                    <li><a href="#tien-ich" class="nav-link">Tiện ích</a></li>
+                    <li><a href="#lien-he" class="nav-link">Liên hệ</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <a href="/auth/login" class="nav-btn login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </a>
+                    <a href="/auth/register" class="nav-btn register-btn">
+                        <i class="fas fa-user-plus"></i> Đăng ký
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="trang-chu" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Chào mừng đến với <br>Khu căn hộ cao cấp</h1>
+                <p>Trải nghiệm cuộc sống đẳng cấp với hệ thống quản lý thông minh, tiện ích hiện đại và dịch vụ chuyên nghiệp 24/7</p>
+                <div class="hero-buttons">
+                    <a href="/auth/register" class="btn btn-primary">Đăng ký ngay</a>
+                    <a href="#dich-vu" class="btn btn-outline">Khám phá</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Luxury Apartment">
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tại sao chọn chúng tôi?</h2>
+                <p>Trải nghiệm đẳng cấp với những tiện ích vượt trội</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>An ninh 24/7</h3>
+                    <p>Hệ thống camera an ninh và bảo vệ chuyên nghiệp hoạt động liên tục</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Internet tốc độ cao</h3>
+                    <p>Hệ thống cáp quang tốc độ cao được lắp đặt sẵn tại mọi căn hộ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3>Hồ bơi & Gym</h3>
+                    <p>Khu thể thao đa năng, hồ bơi và phòng gym hiện đại miễn phí</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3>Bãi đỗ xe thông minh</h3>
+                    <p>Hệ thống đỗ xe tự động, an toàn và tiện lợi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="dich-vu" class="services section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dịch vụ nổi bật</h2>
+                <p>Đa dạng dịch vụ tiện ích phục vụ mọi nhu cầu của cư dân</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Quản lý hóa đơn">
+                    </div>
+                    <div class="service-content">
+                        <h3>Quản lý hóa đơn</h3>
+                        <p>Thanh toán điện, nước, dịch vụ trực tuyến nhanh chóng, theo dõi lịch sử và nhận thông báo tự động</p>
+                        <a href="#" class="service-link">Xem chi tiết <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Phản ánh khiếu nại">
+                    </div>
+                    <div class="service-content">
+                        <h3>Phản ánh & Khiếu nại</h3>
+                        <p>Gửi yêu cầu hỗ trợ, phản ánh sự cố và theo dõi tiến độ xử lý trực tuyến</p>
+                        <a href="#" class="service-link">Xem chi tiết <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Tiện ích cộng đồng">
+                    </div>
+                    <div class="service-content">
+                        <h3>Tiện ích cộng đồng</h3>
+                        <p>Đặt phòng sinh hoạt chung, đăng ký tham gia sự kiện và kết nối với hàng xóm</p>
+                        <a href="#" class="service-link">Xem chi tiết <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p>Căn hộ</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="1200">0</h3>
+                    <p>Cư dân</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Tiện ích</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p>% Hài lòng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTRATION SECTION -->
+    <section id="dang-ky" class="registration section-padding">
+        <div class="container registration-container">
+            <div class="registration-content">
+                <h2>Đăng ký tài khoản cư dân</h2>
+                <p>Tham gia cộng đồng cư dân để trải nghiệm đầy đủ các tiện ích và dịch vụ</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Quản lý hóa đơn tập trung</h4>
+                            <p>Xem và thanh toán mọi hóa đơn chỉ trong một ứng dụng</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Kết nối cộng đồng</h4>
+                            <p>Tham gia các sự kiện, hoạt động chung của tòa nhà</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Hỗ trợ khẩn cấp 24/7</h4>
+                            <p>Liên hệ ban quản lý bất cứ lúc nào bạn cần</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="registration-form">
+                <h3 style="margin-bottom: 24px; text-align: center;">Thông tin đăng ký</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="fullName">Họ và tên *</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Nhập họ và tên" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại *</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="Nhập số điện thoại" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="identityCard">Số CCCD/CMND *</label>
+                        <input type="text" class="form-control" id="identityCard" placeholder="Nhập số CCCD" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomNumber">Mã căn hộ *</label>
+                        <input type="text" class="form-control" id="roomNumber" placeholder="VD: A-10-05" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mật khẩu *</label>
+                        <input type="password" class="form-control" id="password" placeholder="Tối thiểu 8 ký tự" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Xác nhận mật khẩu *</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">Tôi đồng ý với <a href="#">điều khoản dịch vụ</a> và <a href="#">chính sách bảo mật</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Gửi yêu cầu đăng ký
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cư dân nói gì về chúng tôi</h2>
+                <p>Những trải nghiệm thực tế từ cộng đồng cư dân</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Tôi rất hài lòng với dịch vụ quản lý tại đây. Mọi thủ tục đều được xử lý nhanh chóng và chuyên nghiệp. Đặc biệt là ứng dụng quản lý rất tiện lợi."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Nguyễn Thị Hương">
+                        </div>
+                        <div class="author-info">
+                            <h4>Nguyễn Thị Hương</h4>
+                            <p>Căn hộ A-12-08</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"An ninh rất tốt, không gian sống trong lành và yên tĩnh. Ban quản lý luôn hỗ trợ nhiệt tình mỗi khi tôi cần. Sẽ giới thiệu cho bạn bè."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Trần Văn Nam">
+                        </div>
+                        <div class="author-info">
+                            <h4>Trần Văn Nam</h4>
+                            <p>Căn hộ B-05-12</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Tiện ích đa dạng, từ hồ bơi, gym đến khu vui chơi trẻ em. Gia đình tôi rất thích không gian sống ở đây. Dịch vụ bảo trì, sửa chữa rất nhanh."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Lê Thị Mai">
+                        </div>
+                        <div class="author-info">
+                            <h4>Lê Thị Mai</h4>
+                            <p>Căn hộ C-08-15</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <h2>Trở thành cư dân của chúng tôi</h2>
+            <p>Đăng ký ngay hôm nay để nhận ưu đãi đặc biệt và trải nghiệm cuộc sống đẳng cấp</p>
+            <a href="/auth/register" class="btn btn-primary pulse">Đăng ký ngay</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="lien-he" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo" style="margin-bottom: 24px;">
+                        <i class="fas fa-building" style="color: var(--white);"></i>
+                        <span style="color: var(--white);">Luxury Apartment</span>
+                    </div>
+                    <p>Khu căn hộ cao cấp với hệ thống quản lý thông minh, mang đến trải nghiệm sống hiện đại và tiện nghi cho cư dân.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#trang-chu">Trang chủ</a></li>
+                        <li><a href="#dich-vu">Dịch vụ</a></li>
+                        <li><a href="#tien-ich">Tiện ích</a></li>
+                        <li><a href="#lien-he">Liên hệ</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Dịch vụ</h3>
+                    <ul>
+                        <li><a href="#">Quản lý hóa đơn</a></li>
+                        <li><a href="#">Phản ánh khiếu nại</a></li>
+                        <li><a href="#">Đặt tiện ích</a></li>
+                        <li><a href="#">Thông báo</a></li>
+                        <li><a href="#">Sự kiện cộng đồng</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Thông tin liên hệ</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> (028) 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@luxuryapartment.com</li>
+                        <li><i class="fas fa-clock"></i> 24/7 (Phòng bảo vệ)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxury Apartment. Đã đăng ký bản quyền. Thiết kế bởi Nhóm 3.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">
+        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="toast-message">Đăng ký thành công!</div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="/js/script.js"></script>
+</body>
+</html>
