@@ -1,7 +1,8 @@
 package KiemThu.Nhom3_Zoo.controller;
 
-import KiemThu.Nhom3_Zoo.entity.RegistrationRequest;
+import KiemThu.Nhom3_Zoo.entity.*;
 import KiemThu.Nhom3_Zoo.service.AdminService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,6 +17,14 @@ import java.util.List;
 public class AdminController {
 
     private final AdminService adminService;
+
+    @ModelAttribute
+    public void addAttributes(Model model) {
+        model.addAttribute("pendingRequestsCount", adminService.countPendingRegistrations());
+        // Có thể lấy tên admin từ SecurityContext nếu cần, tạm thời để mặc định
+        model.addAttribute("adminName", "Quản trị viên");
+    }
+
     
     @GetMapping("/dashboard")
     public String dashboard() {
@@ -58,5 +67,25 @@ public class AdminController {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/registrations";
+    }
+
+    // --- Module Phản ánh ---
+    // GET /admin/feedbacks và POST /admin/feedbacks/update-status
+    // đã chuyển sang FeedbackController.java
+
+    // --- Module Thông báo ---
+    // Đã chuyển sang AnnouncementController.java
+
+    @PostMapping("/feedbacks/chat/{id}")
+    public String sendChatMessage(@PathVariable Long id, 
+                                  @RequestParam("content") String content, 
+                                  java.security.Principal principal,
+                                  RedirectAttributes redirectAttributes) {
+        try {
+            adminService.saveFeedbackMessage(id, content, principal.getName());
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/admin/feedbacks";
     }
 }

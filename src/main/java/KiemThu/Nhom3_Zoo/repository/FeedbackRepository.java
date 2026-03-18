@@ -9,5 +9,6 @@ import java.util.Optional;
 public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
     Optional<Feedback> findFirstByResidentOrderByCreatedAtDesc(Resident resident);
     List<Feedback> findAllByResidentOrderByCreatedAtDesc(Resident resident);
+    List<Feedback> findByResidentOrderByCreatedAtDesc(Resident resident);
     List<Feedback> findAllByOrderByCreatedAtDesc();
 }

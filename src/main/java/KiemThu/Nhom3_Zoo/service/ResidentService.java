@@ -4,6 +4,7 @@ import KiemThu.Nhom3_Zoo.entity.*;
 import KiemThu.Nhom3_Zoo.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -13,6 +14,7 @@ public class ResidentService {
     private final InvoiceRepository invoiceRepository;
     private final AnnouncementRepository announcementRepository;
     private final FeedbackRepository feedbackRepository;
+    private final FeedbackMessageRepository feedbackMessageRepository;
 
     public Optional<Resident> findByPhone(String phone) {
         return residentRepository.findByPhone(phone);
@@ -27,11 +29,27 @@ public class ResidentService {
         return announcementRepository.findFirstByOrderByCreatedAtDesc();
     }
 
-    public java.util.List<Announcement> getAllAnnouncements() {
+    public List<Announcement> getAllAnnouncements() {
         return announcementRepository.findAllByOrderByCreatedAtDesc();
     }
 
     public Optional<Feedback> getLatestFeedback(Resident resident) {
         return feedbackRepository.findFirstByResidentOrderByCreatedAtDesc(resident);
+    }
+
+    public List<Feedback> getFeedbacksByResident(Resident resident) {
+        return feedbackRepository.findByResidentOrderByCreatedAtDesc(resident);
+    }
+
+    public void saveFeedback(Feedback feedback) {
+        feedbackRepository.save(feedback);
+    }
+
+    public Optional<Feedback> getFeedbackById(Long id) {
+        return feedbackRepository.findById(id);
+    }
+
+    public void saveFeedbackMessage(FeedbackMessage message) {
+        feedbackMessageRepository.save(message);
     }
 }

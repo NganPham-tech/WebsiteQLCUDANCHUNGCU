@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý thông báo - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('announcements')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Thông báo tòa nhà</h1>
+                    <p>Đăng tin tức và thông báo cho cư dân</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-create" data-bs-toggle="modal" data-bs-target="#addAnnouncementModal">
+                        <i class="fas fa-plus me-2"></i>Tạo thông báo mới
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 mb-4" role="alert">
+                    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="row g-4">
+                    <div th:each="ann : ${announcements}" class="col-md-6 col-lg-4">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="small text-primary fw-bold" th:text="${#temporals.format(ann.createdAt, 'dd/MM/yyyy')}"></div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-link link-secondary p-0" data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash-alt me-2"></i>Xóa</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <h5 class="fw-bold mb-3" th:text="${ann.title}">Tiêu đề thông báo</h5>
+                                <p class="text-muted small" th:text="${ann.content}">Nội dung tóm tắt...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${#lists.isEmpty(announcements)}" class="col-12 text-center py-5">
+                        <i class="fas fa-bullhorn fa-4x text-light mb-3"></i>
+                        <p class="text-muted">Chưa có thông báo nào được đăng.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Announcement Modal -->
+    <div class="modal fade" id="addAnnouncementModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold">Tạo thông báo mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form th:action="@{/admin/announcements/add}" th:object="${newAnnouncement}" method="post">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tiêu đề</label>
+                            <input type="text" th:field="*{title}" class="form-control rounded-3" placeholder="VD: Thông báo bảo trì bể bơi" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nội dung</label>
+                            <textarea th:field="*{content}" class="form-control rounded-3" rows="6" placeholder="Nhập nội dung thông báo đầy đủ..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Đăng thông báo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

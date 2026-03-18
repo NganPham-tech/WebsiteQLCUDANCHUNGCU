@@ -33,3 +33,7 @@ build/
 .vscode/
 
 **/application-local.properties
+
+### Custom ignores ###
+uploads/
+server_log.txt

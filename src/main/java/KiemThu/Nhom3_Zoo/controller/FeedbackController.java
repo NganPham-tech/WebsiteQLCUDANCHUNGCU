@@ -1,6 +1,7 @@
 package KiemThu.Nhom3_Zoo.controller;
 
 import KiemThu.Nhom3_Zoo.entity.Feedback;
+import KiemThu.Nhom3_Zoo.entity.FeedbackReply;
 import KiemThu.Nhom3_Zoo.entity.Resident;
 import KiemThu.Nhom3_Zoo.service.FeedbackService;
 import KiemThu.Nhom3_Zoo.service.ResidentService;
@@ -18,25 +19,11 @@ public class FeedbackController {
     private final FeedbackService feedbackService;
     private final ResidentService residentService;
 
-    // --- Resident Endpoints ---
-    @GetMapping("/resident/feedbacks")
-    public String residentFeedbacks(Model model, Principal principal) {
-        if (principal == null) return "redirect:/auth/login";
-        
-        Resident resident = residentService.findByPhone(principal.getName())
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy cư dân"));
-                
-        List<Feedback> feedbacks = feedbackService.getFeedbacksByResident(resident);
-        model.addAttribute("feedbacks", feedbacks);
-        return "resident/feedback/list";
-    }
-
+    // --- Resident Endpoints (premium template) ---
     @GetMapping("/resident/feedbacks/create")
     public String showCreateFeedbackForm(Model model, Principal principal) {
         if (principal == null) return "redirect:/auth/login";
-        
         model.addAttribute("feedback", new Feedback());
-        model.addAttribute("categories", Feedback.FeedbackCategory.values());
         return "resident/feedback/create";
     }
 
@@ -51,6 +38,18 @@ public class FeedbackController {
         return "redirect:/resident/feedbacks?success";
     }
 
+    // Resident reply to admin
+    @PostMapping("/resident/feedbacks/reply")
+    public String residentReply(@RequestParam Long feedbackId, @RequestParam String message, Principal principal) {
+        if (principal == null) return "redirect:/auth/login";
+        
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy cư dân"));
+
+        feedbackService.addReply(feedbackId, message, FeedbackReply.SenderRole.RESIDENT, resident.getFullName());
+        return "redirect:/resident/feedbacks?replied";
+    }
+
     // --- Admin Endpoints ---
     @GetMapping("/admin/feedbacks")
     public String adminFeedbacks(Model model) {
@@ -60,8 +59,17 @@ public class FeedbackController {
     }
 
     @PostMapping("/admin/feedbacks/update-status")
-    public String updateFeedbackStatus(@RequestParam Long id, @RequestParam Feedback.FeedbackStatus status) {
-        feedbackService.updateFeedbackStatus(id, status);
+    public String updateFeedbackStatus(@RequestParam Long id, 
+                                        @RequestParam Feedback.FeedbackStatus status,
+                                        @RequestParam(required = false) String adminNote) {
+        feedbackService.updateFeedbackStatus(id, status, adminNote);
         return "redirect:/admin/feedbacks?success";
+    }
+
+    // Admin reply to resident
+    @PostMapping("/admin/feedbacks/reply")
+    public String adminReply(@RequestParam Long feedbackId, @RequestParam String message) {
+        feedbackService.addReply(feedbackId, message, FeedbackReply.SenderRole.ADMIN, "Ban Quản Lý");
+        return "redirect:/admin/feedbacks?replied";
     }
 }

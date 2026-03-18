@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
  */
 @Entity
 @Table(name = "residents")
-@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Resident {
@@ -36,7 +35,7 @@ public class Resident {
     private String email;
 
     @Column(name = "is_owner")
-    private Boolean isOwner = true;
+    private Boolean owner = true;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", referencedColumnName = "user_id")
@@ -44,4 +43,32 @@ public class Resident {
 
     @Column(name = "apartment_number")
     private String apartmentNumber; 
+
+    // Manual Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getIdentityCard() { return identityCard; }
+    public void setIdentityCard(String identityCard) { this.identityCard = identityCard; }
+
+    public Apartment getApartment() { return apartment; }
+    public void setApartment(Apartment apartment) { this.apartment = apartment; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public Boolean getOwner() { return owner; }
+    public void setOwner(Boolean owner) { this.owner = owner; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+
+    public String getApartmentNumber() { return apartmentNumber; }
+    public void setApartmentNumber(String apartmentNumber) { this.apartmentNumber = apartmentNumber; }
 }
