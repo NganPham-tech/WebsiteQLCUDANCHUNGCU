@@ -1,0 +1,112 @@
+package KiemThu.Nhom3_Zoo.service;
+
+import KiemThu.Nhom3_Zoo.entity.*;
+import KiemThu.Nhom3_Zoo.repository.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+public class AdminService {
+
+    private final RegistrationRequestRepository registrationRequestRepository;
+    private final UserRepository userRepository;
+    private final ResidentRepository residentRepository;
+    private final ApartmentRepository apartmentRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public java.util.List<RegistrationRequest> getPendingRegistrations() {
+        return registrationRequestRepository.findByStatus("PENDING");
+    }
+
+    public long countPendingRegistrations() {
+        return registrationRequestRepository.countByStatus("PENDING");
+    }
+
+    public long countTotalResidents() {
+        return residentRepository.count();
+    }
+
+    public long countEmptyApartments() {
+        return apartmentRepository.countByStatus("EMPTY");
+    }
+
+    /**
+     * Duyệt yêu cầu đăng ký.
+     * Toàn bộ giao dịch sẽ rollback nếu bất kỳ bước nào thất bại.
+     */
+    @Transactional
+    public void approveRegistration(Long requestId) {
+
+        // 1. Tìm và kiểm tra yêu cầu đăng ký
+        RegistrationRequest request = registrationRequestRepository.findById(requestId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy yêu cầu đăng ký với ID: " + requestId));
+
+        if (!"PENDING".equals(request.getStatus())) {
+            throw new RuntimeException("Yêu cầu này đã được xử lý trước đó (Trạng thái: " + request.getStatus() + ")");
+        }
+
+        // 2. Tìm và kiểm tra căn hộ
+        Apartment apartment = apartmentRepository.findByRoomNumber(request.getRoomNumber())
+                .orElseThrow(() -> new RuntimeException("Căn hộ '" + request.getRoomNumber() + "' không tồn tại trong hệ thống!"));
+
+        if ("OCCUPIED".equals(apartment.getStatus())) {
+            throw new RuntimeException("Căn hộ '" + request.getRoomNumber() + "' đã có người ở. Không thể phê duyệt!");
+        }
+
+        // 3. Kiểm tra CCCD đã được sử dụng chưa
+        if (residentRepository.findByIdentityCard(request.getIdentityCard()).isPresent()) {
+            throw new RuntimeException("Số CCCD " + request.getIdentityCard() + " đã được sử dụng bởi cư dân khác!");
+        }
+
+        // 4. Kiểm tra SĐT (username) đã tồn tại chưa
+        if (userRepository.findByUsername(request.getPhone()).isPresent()) {
+            throw new RuntimeException("Số điện thoại " + request.getPhone() + " đã được đăng ký tài khoản!");
+        }
+
+        // 5. Tạo mới User
+        User user = new User();
+        user.setUsername(request.getPhone());
+        user.setPassword(request.getPassword()); // Password đã được mã hóa BCrypt từ lúc đăng ký
+        user.setRole("RESIDENT");
+        user.setStatus(1);
+        user = userRepository.save(user);
+
+        // 6. Tạo mới Resident liên kết với User và Apartment
+        Resident resident = new Resident();
+        resident.setFullName(request.getFullName());
+        resident.setPhone(request.getPhone());
+        resident.setIdentityCard(request.getIdentityCard());
+        resident.setApartment(apartment);
+        resident.setApartmentNumber(request.getRoomNumber());
+        resident.setUser(user);
+        resident.setIsOwner(true);
+        residentRepository.save(resident);
+
+        // 7. *** CẬP NHẬT TRẠNG THÁI CĂN HỘ THÀNH "OCCUPIED" ***
+        apartment.setStatus("OCCUPIED");
+        apartmentRepository.save(apartment);
+
+        // 8. Cập nhật trạng thái yêu cầu đăng ký thành "APPROVED"
+        request.setStatus("APPROVED");
+        registrationRequestRepository.save(request);
+    }
+
+    /**
+     * Từ chối yêu cầu đăng ký
+     */
+    @Transactional
+    public void rejectRegistration(Long requestId) {
+        RegistrationRequest request = registrationRequestRepository.findById(requestId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy yêu cầu đăng ký với ID: " + requestId));
+
+        if (!"PENDING".equals(request.getStatus())) {
+            throw new RuntimeException("Yêu cầu này đã được xử lý trước đó (Trạng thái: " + request.getStatus() + ")");
+        }
+
+        request.setStatus("REJECTED");
+        registrationRequestRepository.save(request);
+    }
+}
