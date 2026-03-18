@@ -108,10 +108,32 @@
         <a th:href="@{/resident/feedbacks}" class="menu-item" th:classappend="${activePage == 'feedbacks' ? 'active' : ''}">
             <i class="fas fa-comment-alt"></i>
             <span>Phản ánh</span>
+            <span class="badge bg-danger ms-auto rounded-pill" th:if="${unreadResidentFeedbackCount != null && unreadResidentFeedbackCount > 0}" th:text="${unreadResidentFeedbackCount}">0</span>
         </a>
     </div>
     <div style="position: absolute; bottom: 30px; width: calc(100% - 40px);">
-        <a th:href="@{/auth/logout}" class="menu-item text-danger">
+        <div class="dropdown dropup mb-2 ms-2">
+            <div class="menu-item position-relative d-inline-block p-2" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer; width: auto; background: none; color: white;">
+                <i class="fas fa-bell fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" th:if="${residentNotifications != null && residentNotifications.size() > 0}"></span>
+            </div>
+            <ul class="dropdown-menu shadow" style="width: 320px; max-height: 400px; overflow-y:auto; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); left: 10px;">
+                <li><h6 class="dropdown-header fw-bold text-dark fs-6 pb-2 border-bottom">Thông báo mới</h6></li>
+                <li th:each="notif : ${residentNotifications}">
+                    <a class="dropdown-item py-3 border-bottom text-wrap" th:href="${notif.link}" style="white-space: normal;">
+                        <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                            <span class="badge bg-danger ms-1" th:if="${notif.isUnread}">Mới</span>
+                            <small class="text-muted ms-auto" th:text="${#temporals.format(notif.time, 'HH:mm dd/MM')}">Time</small>
+                        </div>
+                        <p class="mb-0 text-dark" style="font-size: 0.9rem; line-height: 1.4;" th:text="${notif.message}">Message</p>
+                    </a>
+                </li>
+                <li th:if="${residentNotifications == null || residentNotifications.isEmpty()}">
+                    <span class="dropdown-item text-center text-muted py-4">Không có thông báo mới</span>
+                </li>
+            </ul>
+        </div>
+        <a th:href="@{/auth/logout}" class="menu-item text-danger w-100">
             <i class="fas fa-sign-out-alt"></i>
             <span>Đăng xuất</span>
         </a>

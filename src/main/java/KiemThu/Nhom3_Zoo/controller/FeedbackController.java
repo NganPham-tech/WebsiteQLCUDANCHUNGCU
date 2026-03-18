@@ -53,6 +53,7 @@ public class FeedbackController {
     // --- Admin Endpoints ---
     @GetMapping("/admin/feedbacks")
     public String adminFeedbacks(Model model) {
+        feedbackService.markAllResidentRepliesAsReadByAdmin();
         List<Feedback> feedbacks = feedbackService.getAllFeedbacks();
         model.addAttribute("feedbacks", feedbacks);
         return "admin/feedback/list";

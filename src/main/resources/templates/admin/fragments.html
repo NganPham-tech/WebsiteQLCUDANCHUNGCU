@@ -43,6 +43,7 @@
             <a th:href="@{/admin/feedbacks}" class="menu-item text-decoration-none" th:classappend="${activePage == 'feedbacks' ? 'active' : ''}">
                 <i class="fas fa-comment"></i>
                 <span>Phản ánh</span>
+                <span class="badge" th:if="${unreadAdminFeedbackCount != null && unreadAdminFeedbackCount > 0}" th:text="${unreadAdminFeedbackCount}">0</span>
             </a>
             <a th:href="@{/admin/apartments}" class="menu-item text-decoration-none" th:classappend="${activePage == 'apartments' ? 'active' : ''}">
                 <i class="fas fa-door-open"></i>
@@ -55,11 +56,27 @@
         </div>
 
         <div class="sidebar-footer">
-            <div class="admin-info">
-                <div class="admin-avatar">
-                    <i class="fas fa-user-circle"></i>
+            <div class="admin-info d-flex align-items-center dropdown dropup">
+                <div class="admin-avatar position-relative" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                    <i class="fas fa-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" th:if="${adminNotifications != null && adminNotifications.size() > 0}"></span>
                 </div>
-                <div class="admin-details">
+                <ul class="dropdown-menu shadow" style="width: 320px; max-height: 400px; overflow-y:auto; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1);">
+                    <li><h6 class="dropdown-header fw-bold text-dark fs-6 pb-2 border-bottom">Thông báo mới</h6></li>
+                    <li th:each="notif : ${adminNotifications}">
+                        <a class="dropdown-item py-3 border-bottom text-wrap" th:href="${notif.link}" style="white-space: normal;">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                <span class="badge bg-danger ms-1" th:if="${notif.isUnread}">Mới</span>
+                                <small class="text-muted ms-auto" th:text="${#temporals.format(notif.time, 'HH:mm dd/MM')}">Time</small>
+                            </div>
+                            <p class="mb-0 text-dark" style="font-size: 0.9rem; line-height: 1.4;" th:text="${notif.message}">Message</p>
+                        </a>
+                    </li>
+                    <li th:if="${adminNotifications == null || adminNotifications.isEmpty()}">
+                        <span class="dropdown-item text-center text-muted py-4">Không có thông báo mới</span>
+                    </li>
+                </ul>
+                <div class="admin-details ms-3">
                     <span class="admin-name" th:text="${adminName != null ? adminName : 'Admin'}">Admin</span>
                     <span class="admin-role">Quản trị viên</span>
                 </div>

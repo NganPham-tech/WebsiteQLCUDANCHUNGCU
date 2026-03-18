@@ -11,4 +11,6 @@ public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
     List<Feedback> findAllByResidentOrderByCreatedAtDesc(Resident resident);
     List<Feedback> findByResidentOrderByCreatedAtDesc(Resident resident);
     List<Feedback> findAllByOrderByCreatedAtDesc();
+    long countByStatus(Feedback.FeedbackStatus status);
+    List<Feedback> findByStatusOrderByCreatedAtDesc(Feedback.FeedbackStatus status);
 }

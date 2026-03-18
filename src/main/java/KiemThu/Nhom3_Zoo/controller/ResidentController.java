@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class ResidentController {
 
     private final ResidentService residentService;
+    private final KiemThu.Nhom3_Zoo.service.FeedbackService feedbackService;
 
     @GetMapping("/home")
     public String home(Model model, Principal principal) {
@@ -61,6 +62,9 @@ public class ResidentController {
         String phone = principal.getName();
         Resident resident = residentService.findByPhone(phone)
                 .orElseThrow(() -> new RuntimeException("Cư dân không tồn tại!"));
+        
+        // Cập nhật trạng thái đã đọc
+        feedbackService.markAllAdminRepliesAsReadByResident(resident);
         
         model.addAttribute("feedbacks", residentService.getFeedbacksByResident(resident));
         model.addAttribute("resident", resident);
@@ -131,31 +135,4 @@ public class ResidentController {
         return "redirect:/resident/feedbacks";
     }
 
-    @PostMapping("/feedbacks/chat/{id}")
-    public String sendChatMessage(@PathVariable Long id,
-                                  @RequestParam("content") String content,
-                                  Principal principal,
-                                  RedirectAttributes redirectAttributes) {
-        if (principal == null) {
-            return "redirect:/auth/login";
-        }
-        try {
-            Feedback feedback = residentService.getFeedbackById(id)
-                    .orElseThrow(() -> new RuntimeException("Không tìm thấy phản ánh!"));
-            
-            String phone = principal.getName();
-            Resident resident = residentService.findByPhone(phone)
-                    .orElseThrow(() -> new RuntimeException("Cư dân không tồn tại!"));
-
-            FeedbackMessage message = new FeedbackMessage();
-            message.setFeedback(feedback);
-            message.setSender(resident.getUser());
-            message.setContent(content);
-            
-            residentService.saveFeedbackMessage(message);
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("error", "Lỗi: " + e.getMessage());
-        }
-        return "redirect:/resident/feedbacks";
-    }
 }

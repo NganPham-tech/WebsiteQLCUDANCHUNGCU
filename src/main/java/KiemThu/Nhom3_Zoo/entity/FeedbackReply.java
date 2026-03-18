@@ -30,6 +30,9 @@ public class FeedbackReply {
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column(name = "is_read")
+    private Boolean isRead = false;
+
     public enum SenderRole {
         ADMIN, RESIDENT
     }

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +19,14 @@ public class FeedbackService {
     private final FeedbackRepository feedbackRepository;
     private final FeedbackReplyRepository feedbackReplyRepository;
     private final ResidentRepository residentRepository;
+
+    public void markAllResidentRepliesAsReadByAdmin() {
+        feedbackReplyRepository.markAllAsReadByRole(FeedbackReply.SenderRole.RESIDENT);
+    }
+    
+    public void markAllAdminRepliesAsReadByResident(Resident resident) {
+        feedbackReplyRepository.markAllAsReadForResident(resident, FeedbackReply.SenderRole.ADMIN);
+    }
 
     public Feedback submitFeedback(Resident resident, String title, String category, String content) {
         Feedback feedback = new Feedback();
