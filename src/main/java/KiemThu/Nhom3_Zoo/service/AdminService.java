@@ -69,6 +69,14 @@ public class AdminService {
         return registrationRequestRepository.countByStatus("PENDING");
     }
 
+    public long countTotalResidents() {
+        return residentRepository.count();
+    }
+
+    public long countEmptyApartments() {
+        return apartmentRepository.countByStatus("EMPTY");
+    }
+
     /**
      * Duyệt yêu cầu đăng ký.
      * Toàn bộ giao dịch sẽ rollback nếu bất kỳ bước nào thất bại.

@@ -15,6 +15,8 @@ public class ResidentService {
     private final AnnouncementRepository announcementRepository;
     private final FeedbackRepository feedbackRepository;
     private final FeedbackMessageRepository feedbackMessageRepository;
+    private final UserRepository userRepository;
+    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     public Optional<Resident> findByPhone(String phone) {
         return residentRepository.findByPhone(phone);
@@ -51,5 +53,30 @@ public class ResidentService {
 
     public void saveFeedbackMessage(FeedbackMessage message) {
         feedbackMessageRepository.save(message);
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void updateProfile(Resident resident, String newPhone, String newEmail) {
+        if (!resident.getPhone().equals(newPhone)) {
+            if (residentRepository.findByPhone(newPhone).isPresent()) {
+                throw new RuntimeException("Số điện thoại này đã được sử dụng!");
+            }
+            User user = resident.getUser();
+            user.setUsername(newPhone);
+            userRepository.save(user);
+        }
+        resident.setPhone(newPhone);
+        resident.setEmail(newEmail);
+        residentRepository.save(resident);
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void changePassword(Resident resident, String oldPassword, String newPassword) {
+        User user = resident.getUser();
+        if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+            throw new RuntimeException("Mật khẩu cũ không chính xác!");
+        }
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
     }
 }

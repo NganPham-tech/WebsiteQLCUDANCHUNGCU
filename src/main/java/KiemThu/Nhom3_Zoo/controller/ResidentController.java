@@ -135,4 +135,51 @@ public class ResidentController {
         return "redirect:/resident/feedbacks";
     }
 
+    @GetMapping("/profile")
+    public String profile(Model model, Principal principal) {
+        if (principal == null) return "redirect:/auth/login";
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thông tin cư dân!"));
+        model.addAttribute("resident", resident);
+        model.addAttribute("apartment", resident.getApartment());
+        return "resident/profile";
+    }
+
+    @PostMapping("/profile/update")
+    public String updateProfile(
+            @RequestParam String phone,
+            @RequestParam String email,
+            Principal principal,
+            RedirectAttributes redirectAttributes) {
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thông tin cư dân!"));
+        try {
+            residentService.updateProfile(resident, phone, email);
+            if (!principal.getName().equals(phone)) {
+                redirectAttributes.addFlashAttribute("success", "Đổi số điện thoại thành công. Vui lòng đăng nhập lại!");
+                return "redirect:/auth/logout";
+            }
+            redirectAttributes.addFlashAttribute("success", "Cập nhật thông tin thành công!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/resident/profile";
+    }
+
+    @PostMapping("/profile/change-password")
+    public String changePassword(
+            @RequestParam String oldPassword,
+            @RequestParam String newPassword,
+            Principal principal,
+            RedirectAttributes redirectAttributes) {
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thông tin cư dân!"));
+        try {
+            residentService.changePassword(resident, oldPassword, newPassword);
+            redirectAttributes.addFlashAttribute("success", "Đổi mật khẩu thành công!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/resident/profile";
+    }
 }

@@ -2,7 +2,6 @@ package KiemThu.Nhom3_Zoo.controller;
 
 import KiemThu.Nhom3_Zoo.entity.*;
 import KiemThu.Nhom3_Zoo.service.AdminService;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,9 +17,10 @@ public class AdminController {
 
     private final AdminService adminService;
 
-
     @GetMapping("/dashboard")
-    public String dashboard() {
+    public String dashboard(Model model) {
+        model.addAttribute("totalResidents", adminService.countTotalResidents());
+        model.addAttribute("emptyApartments", adminService.countEmptyApartments());
         return "admin/dashboard";
     }
 
@@ -68,5 +68,4 @@ public class AdminController {
 
     // --- Module Thông báo ---
     // Đã chuyển sang AnnouncementController.java
-
 }

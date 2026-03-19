@@ -22,9 +22,9 @@
                         <div class="fw-bold" th:text="${resident.fullName}">Họ và Tên</div>
                         <div class="small text-muted" th:text="'Căn hộ: ' + ${resident.apartmentNumber}">P.101</div>
                     </div>
-                    <div class="bg-white rounded-circle shadow-sm p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <a th:href="@{/resident/profile}" class="bg-white rounded-circle shadow-sm p-3 text-decoration-none" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" title="Vào Trang cá nhân">
                         <i class="fas fa-user-circle fa-2x text-primary"></i>
-                    </div>
+                    </a>
                 </div>
             </header>
 
@@ -107,8 +107,13 @@
                         <div th:if="${latestFeedback != null}">
                             <div class="mt-3">
                                 <span class="badge rounded-pill px-3 py-2 mb-2" 
+<<<<<<< HEAD
                                       th:classappend="${latestFeedback.status.name() == 'DONE' ? 'bg-success' : (latestFeedback.status.name() == 'PROCESSING' ? 'bg-primary' : 'bg-warning')}"
                                       th:text="${latestFeedback.status.name() == 'DONE' ? 'Hoàn thành' : (latestFeedback.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Chờ xử lý')}">Đang xử lý</span>
+=======
+                                      th:classappend="${latestFeedback.status == 'PROCESSED' ? 'bg-success' : 'bg-warning'}"
+                                      th:text="${latestFeedback.status == 'PROCESSED' ? 'Đã xử lý' : 'Đang xử lý'}">Đang xử lý</span>
+>>>>>>> origin/feature/apartment-profile
                             </div>
                             <div class="fw-bold text-dark text-truncate" th:text="${latestFeedback.title}">Nước rỉ ở hầm xe</div>
                             <p class="text-muted small mt-2" th:text="'Ngày gửi: ' + ${#temporals.format(latestFeedback.createdAt, 'dd/MM/yyyy')}">14/03/2026</p>
