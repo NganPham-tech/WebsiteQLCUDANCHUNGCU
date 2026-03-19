@@ -1,5 +1,6 @@
 package KiemThu.Nhom3_Zoo.repository;
 
+import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -7,9 +8,17 @@ import java.util.List;
 import java.util.Optional;
 
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
-    List<Invoice> findByResident(Resident resident);
 
-    // Lấy hóa đơn UNPAID mới nhất của cư dân (sắp xếp theo year giảm dần, month giảm dần)
+    List<Invoice> findAllByOrderByBillingYearDescBillingMonthDesc();
+
+    List<Invoice> findByStatusOrderByBillingYearDescBillingMonthDesc(Invoice.InvoiceStatus status);
+
+    List<Invoice> findByResidentOrderByBillingYearDescBillingMonthDesc(Resident resident);
+
+    Optional<Invoice> findByApartmentAndBillingMonthAndBillingYear(Apartment apartment, Integer billingMonth, Integer billingYear);
+
     Optional<Invoice> findFirstByResidentAndStatusOrderByBillingYearDescBillingMonthDesc(
             Resident resident, Invoice.InvoiceStatus status);
+
+    List<Invoice> findByResident(Resident resident);
 }
