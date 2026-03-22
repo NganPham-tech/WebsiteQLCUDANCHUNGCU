@@ -107,13 +107,8 @@
                         <div th:if="${latestFeedback != null}">
                             <div class="mt-3">
                                 <span class="badge rounded-pill px-3 py-2 mb-2" 
-<<<<<<< HEAD
                                       th:classappend="${latestFeedback.status.name() == 'DONE' ? 'bg-success' : (latestFeedback.status.name() == 'PROCESSING' ? 'bg-primary' : 'bg-warning')}"
                                       th:text="${latestFeedback.status.name() == 'DONE' ? 'Hoàn thành' : (latestFeedback.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Chờ xử lý')}">Đang xử lý</span>
-=======
-                                      th:classappend="${latestFeedback.status == 'PROCESSED' ? 'bg-success' : 'bg-warning'}"
-                                      th:text="${latestFeedback.status == 'PROCESSED' ? 'Đã xử lý' : 'Đang xử lý'}">Đang xử lý</span>
->>>>>>> origin/feature/apartment-profile
                             </div>
                             <div class="fw-bold text-dark text-truncate" th:text="${latestFeedback.title}">Nước rỉ ở hầm xe</div>
                             <p class="text-muted small mt-2" th:text="'Ngày gửi: ' + ${#temporals.format(latestFeedback.createdAt, 'dd/MM/yyyy')}">14/03/2026</p>

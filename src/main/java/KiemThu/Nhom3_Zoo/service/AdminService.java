@@ -6,6 +6,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +22,7 @@ public class AdminService {
     private final FeedbackRepository feedbackRepository;
     private final AnnouncementRepository announcementRepository;
     private final FeedbackMessageRepository feedbackMessageRepository;
+    private final InvoiceRepository invoiceRepository;
     private final PasswordEncoder passwordEncoder;
 
     public java.util.List<RegistrationRequest> getPendingRegistrations() {
@@ -75,6 +80,38 @@ public class AdminService {
 
     public long countEmptyApartments() {
         return apartmentRepository.countByStatus("EMPTY");
+    }
+
+    public long countOccupiedApartments() {
+        return apartmentRepository.countByStatus("OCCUPIED");
+    }
+
+    public long countPendingFeedbacks() {
+        return feedbackRepository.countByStatus(Feedback.FeedbackStatus.PENDING);
+    }
+
+    /** Tổng tiền hóa đơn chưa thanh toán — trả về 0 nếu chưa có dữ liệu */
+    public BigDecimal sumUnpaidInvoiceAmount() {
+        BigDecimal result = invoiceRepository.sumUnpaidAmount();
+        return result != null ? result : BigDecimal.ZERO;
+    }
+
+    /**
+     * Doanh thu 6 tháng gần nhất (hóa đơn PAID).
+     * Keys: "MM/yyyy" theo thứ tự từ cũ đến mới.
+     * Values: tổng tiền, 0 nếu không có hóa đơn.
+     */
+    public Map<String, BigDecimal> getRevenueLastSixMonths() {
+        Map<String, BigDecimal> result = new LinkedHashMap<>();
+        LocalDate today = LocalDate.now();
+        for (int i = 5; i >= 0; i--) {
+            LocalDate month = today.minusMonths(i);
+            BigDecimal revenue = invoiceRepository.sumPaidByMonthAndYear(
+                    month.getMonthValue(), month.getYear());
+            String label = String.format("%02d/%d", month.getMonthValue(), month.getYear());
+            result.put(label, revenue != null ? revenue : BigDecimal.ZERO);
+        }
+        return result;
     }
 
     /**

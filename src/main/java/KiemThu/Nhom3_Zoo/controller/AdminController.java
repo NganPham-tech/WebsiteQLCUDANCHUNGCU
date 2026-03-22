@@ -18,9 +18,7 @@ public class AdminController {
     private final AdminService adminService;
 
     @GetMapping("/dashboard")
-    public String dashboard(Model model) {
-        model.addAttribute("totalResidents", adminService.countTotalResidents());
-        model.addAttribute("emptyApartments", adminService.countEmptyApartments());
+    public String dashboard() {
         return "admin/dashboard";
     }
 
