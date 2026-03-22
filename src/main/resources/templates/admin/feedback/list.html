@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Phản ánh - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+    <style>
+        .admin-header { background: white; border-bottom: 2px solid #f8fafc; }
+        .feedback-table th {
+            text-transform: uppercase; font-size: 0.75rem; font-weight: 700;
+            color: #64748b; letter-spacing: 0.5px; padding: 18px 20px;
+        }
+        .feedback-table td { padding: 18px 20px; font-size: 0.9rem; color: #334155; }
+        .mini-avatar {
+            width: 38px; height: 38px; background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white; border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-weight: bold; font-size: 0.85rem;
+        }
+        .status-badge { padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-processing { background: #e0f2fe; color: #0369a1; }
+        .status-done { background: #dcfce7; color: #166534; }
+        .btn-detail {
+            background: #f1f5f9; color: #475569; border: none; border-radius: 10px;
+            padding: 8px 16px; font-weight: 600; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .btn-detail:hover { background: #0ea5e9; color: white; transform: translateY(-2px); }
+        .modal-content { border: none; border-radius: 24px; overflow: hidden; }
+        .modal-header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: 24px 30px; border: none; }
+        .modal-header .btn-close { filter: brightness(0) invert(1); opacity: 0.7; }
+        .modal-body { padding: 30px; }
+        .info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; margin-bottom: 6px; }
+        .info-value { font-size: 0.95rem; color: #1e293b; font-weight: 500; }
+        .feedback-content-box { background: #f8fafc; border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; }
+        .chat-area { max-height: 300px; overflow-y: auto; padding: 16px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0; }
+        .chat-bubble { padding: 12px 16px; border-radius: 16px; max-width: 85%; margin-bottom: 12px; }
+        .chat-bubble.admin { background: #dbeafe; margin-left: auto; border-bottom-right-radius: 4px; }
+        .chat-bubble.resident { background: white; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+        .chat-sender { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .chat-sender.admin { color: #2563eb; }
+        .chat-sender.resident { color: #059669; }
+        .chat-time { font-size: 0.7rem; color: #94a3b8; margin-top: 6px; }
+        .reply-input { border-radius: 14px; border: 2px solid #e2e8f0; padding: 12px 16px; transition: all 0.2s; resize: none; }
+        .reply-input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1); }
+        .rating-stars { color: #fbbf24; }
+        .rating-stars .empty { color: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="dashboard-container d-flex">
+        <div th:replace="~{admin/fragments :: sidebar('feedbacks')}"></div>
+        <main class="main-content w-100 h-100 overflow-auto">
+            <header class="admin-header p-4 p-md-5 d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-1 fw-bold text-dark">Quản lý phản ánh</h1>
+                    <p class="text-muted mb-0">Lắng nghe và giải đáp các vấn đề từ cư dân.</p>
+                </div>
+            </header>
+            <div class="content-area p-4 p-md-5">
+                <div th:if="${param.success}" class="alert alert-success alert-dismissible shadow-sm fade show rounded-4 border-0 p-4 mb-4" role="alert">
+                    <div class="d-flex align-items-center"><i class="fas fa-check-circle fs-4 text-success me-3"></i><span class="fw-bold">Cập nhật phản ánh thành công!</span></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <div th:if="${param.replied}" class="alert alert-info alert-dismissible shadow-sm fade show rounded-4 border-0 p-4 mb-4" role="alert">
+                    <div class="d-flex align-items-center"><i class="fas fa-reply fs-4 text-info me-3"></i><span class="fw-bold">Đã gửi tin nhắn phản hồi cho cư dân!</span></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <div th:if="${success}" class="alert alert-success alert-dismissible shadow-sm fade show rounded-4 border-0 p-4 mb-4" role="alert">
+                    <div class="d-flex align-items-center"><i class="fas fa-check-circle fs-4 text-success me-3"></i><span class="fw-bold" th:text="${success}">OK</span></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                    <div class="table-responsive">
+                        <table class="table feedback-table mb-0 table-hover align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Cư dân</th>
+                                    <th>Căn hộ</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Danh mục</th>
+                                    <th>Ngày gửi</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="feedback : ${feedbacks}">
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="mini-avatar" th:text="${feedback.anonymous == true ? '?' : #strings.substring(feedback.resident.fullName,0,1)}">C</div>
+                                            <div>
+                                                <span class="fw-bold" th:text="${feedback.anonymous == true ? 'Ẩn danh' : feedback.resident.fullName}">Họ Tên</span>
+                                                <div th:if="${feedback.anonymous == true}" class="small text-muted">🔒 Ẩn danh</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-3 fw-bold" th:text="${feedback.anonymous == true ? '***' : feedback.resident.apartmentNumber}">P.101</span></td>
+                                    <td>
+                                        <div class="fw-bold" th:text="${feedback.title}">Tiêu đề</div>
+                                        <div th:if="${feedback.rating != null}" class="small mt-1">
+                                            <span th:each="i : ${#numbers.sequence(1, 5)}" th:class="${i <= feedback.rating ? 'fas fa-star text-warning' : 'far fa-star text-muted'}" style="font-size: 0.7rem;"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-secondary bg-opacity-10 text-secondary px-3 py-2 rounded-3" th:text="${feedback.category}">Loại</span></td>
+                                    <td class="text-muted" th:text="${#temporals.format(feedback.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td>
+                                        <span class="status-badge"
+                                              th:classappend="${feedback.status.name() == 'PENDING' ? 'status-pending' : (feedback.status.name() == 'PROCESSING' ? 'status-processing' : 'status-done')}"
+                                              th:text="${feedback.status.name() == 'PENDING' ? 'Chờ xử lý' : (feedback.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Hoàn thành')}"></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn-detail" type="button" data-bs-toggle="modal" th:data-bs-target="'#feedbackModal' + ${feedback.id}">
+                                            <i class="fas fa-comments me-1"></i> Chi tiết
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(feedbacks)}">
+                                    <td colspan="7" class="text-center py-5 text-muted fs-5">Chưa nhận được phản ánh nào.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Feedback Detail Modals -->
+    <div th:each="feedback : ${feedbacks}">
+        <div class="modal fade" th:id="'feedbackModal' + ${feedback.id}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content shadow-lg">
+                    <div class="modal-header">
+                        <div>
+                            <h5 class="modal-title fw-bold mb-1">
+                                <i class="fas fa-clipboard-list me-2"></i>Phản ánh #<span th:text="${feedback.id}">1</span>
+                                <span th:if="${feedback.anonymous == true}" class="badge bg-dark rounded-pill ms-2" style="font-size: 0.65rem;">ẨN DANH</span>
+                            </h5>
+                            <span class="small opacity-75">Từ: <span th:text="${feedback.anonymous == true ? 'Cư dân ẩn danh' : feedback.resident.fullName}">Tên</span> — Phòng <span th:text="${feedback.anonymous == true ? '***' : feedback.resident.apartmentNumber}">P.101</span></span>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Info -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="info-label">Danh mục</div>
+                                <div class="info-value" th:text="${feedback.category}">Loại</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-label">Ngày gửi</div>
+                                <div class="info-value" th:text="${#temporals.format(feedback.createdAt, 'dd/MM/yyyy HH:mm')}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-label">Trạng thái</div>
+                                <span class="status-badge"
+                                      th:classappend="${feedback.status.name() == 'PENDING' ? 'status-pending' : (feedback.status.name() == 'PROCESSING' ? 'status-processing' : 'status-done')}"
+                                      th:text="${feedback.status.name() == 'PENDING' ? 'Chờ xử lý' : (feedback.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Hoàn thành')}"></span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Content -->
+                        <div class="feedback-content-box mb-4">
+                            <div class="info-label mb-2">Nội dung phản ánh</div>
+                            <h5 class="fw-bold text-dark mb-2" th:text="${feedback.title}">Tiêu đề</h5>
+                            <p class="mb-0 lh-lg" th:text="${feedback.content}">Nội dung...</p>
+                            <div th:if="${feedback.imageUrl != null}" class="mt-3">
+                                <img th:src="${feedback.imageUrl}" class="img-fluid rounded-3 shadow-sm" style="max-height: 200px; cursor: pointer;" onclick="window.open(this.src)" title="Click để phóng to" />
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div th:if="${feedback.rating != null}" class="p-3 rounded-3 mb-4" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #fbbf24;">
+                            <div class="info-label mb-1">Đánh giá từ cư dân</div>
+                            <div class="rating-stars mb-1">
+                                <i th:each="i : ${#numbers.sequence(1, 5)}" th:class="${i <= feedback.rating ? 'fas fa-star' : 'far fa-star empty'}"></i>
+                                <span class="text-dark ms-2 fw-bold" th:text="${feedback.rating} + '/5'">5/5</span>
+                            </div>
+                            <p th:if="${feedback.ratingComment != null}" class="mb-0 small text-muted fst-italic" th:text="${feedback.ratingComment}"></p>
+                        </div>
+
+                        <!-- Unified Conversation Thread (FeedbackReply only) -->
+                        <div class="info-label mb-2"><i class="fas fa-comments me-1"></i>Trao đổi với cư dân</div>
+                        <div class="chat-area mb-3" th:id="'chatArea' + ${feedback.id}">
+                            <div th:if="${feedback.replies == null or feedback.replies.isEmpty()}" class="text-center text-muted small py-3">
+                                <i class="fas fa-inbox me-1"></i> Chưa có tin nhắn trao đổi nào.
+                            </div>
+                            <div th:each="reply : ${feedback.replies}">
+                                <div class="chat-bubble" th:classappend="${reply.senderRole.name() == 'ADMIN' ? 'admin' : 'resident'}">
+                                    <div class="chat-sender" th:classappend="${reply.senderRole.name() == 'ADMIN' ? 'admin' : 'resident'}">
+                                        <i th:class="${reply.senderRole.name() == 'ADMIN' ? 'fas fa-user-shield' : 'fas fa-user'}" class="me-1"></i>
+                                        <span th:text="${reply.senderName}">Người gửi</span>
+                                    </div>
+                                    <div th:text="${reply.message}">Nội dung</div>
+                                    <div class="chat-time" th:text="${#temporals.format(reply.createdAt, 'dd/MM/yyyy HH:mm')}">15:30</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Quick Reply (unified: FeedbackReply) -->
+                        <form th:action="@{/admin/feedbacks/reply}" method="post" class="mb-4">
+                            <input type="hidden" name="feedbackId" th:value="${feedback.id}" />
+                            <div class="d-flex gap-2">
+                                <textarea name="message" class="form-control reply-input flex-grow-1" rows="2" placeholder="Nhập tin nhắn phản hồi cho cư dân..." required></textarea>
+                                <button type="submit" class="btn btn-primary rounded-3 px-4 align-self-end fw-bold">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <!-- Update Status -->
+                        <form th:action="@{/admin/feedbacks/update-status}" method="post">
+                            <input type="hidden" name="id" th:value="${feedback.id}" />
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-5">
+                                    <label class="info-label">Cập nhật trạng thái</label>
+                                    <select name="status" class="form-select rounded-3 fw-bold">
+                                        <option value="PENDING" th:selected="${feedback.status.name() == 'PENDING'}">⏳ Chờ xử lý</option>
+                                        <option value="PROCESSING" th:selected="${feedback.status.name() == 'PROCESSING'}">🔧 Đang xử lý</option>
+                                        <option value="DONE" th:selected="${feedback.status.name() == 'DONE'}">✅ Hoàn thành</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-7">
+                                    <label class="info-label">Ghi chú phản hồi (hiện cho cư dân)</label>
+                                    <input type="text" name="adminNote" class="form-control rounded-3" th:value="${feedback.adminNote}" placeholder="VD: Đã cử kỹ thuật viên đi kiểm tra...">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end mt-3">
+                                <button type="submit" class="btn btn-dark rounded-3 px-4 fw-bold">
+                                    <i class="fas fa-save me-2"></i>Lưu trạng thái
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auto-open Modal Script for Notifications -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const openModalId = urlParams.get('openModal');
+            if (openModalId) {
+                const targetModalBtn = document.querySelector(`button[data-bs-target="#feedbackModal${openModalId}"]`);
+                if (targetModalBtn) {
+                    targetModalBtn.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

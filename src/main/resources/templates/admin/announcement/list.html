@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Thông báo - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+    <style>
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; padding: 20px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('announcements')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="content-header p-4 bg-white rounded-3 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-1 fw-bold">Thông báo Ban Quản Lý</h1>
+                        <p class="text-muted mb-0">Quản lý các thông báo gửi đến cư dân</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="toolbar shadow-sm border-0 mb-4 bg-white p-3 rounded-3">
+                    <a th:href="@{/admin/announcements/create}" class="btn btn-primary shadow-sm">
+                        <i class="fas fa-plus-circle me-2"></i>Đăng thông báo mới
+                    </a>
+                </div>
+
+                <div th:if="${param.success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    Đăng thông báo thành công!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <!-- Table -->
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">ID</th>
+                                    <th class="py-3">Ngày đăng</th>
+                                    <th class="py-3">Tiêu đề</th>
+                                    <th class="py-3">Nội dung tóm tắt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="announcement : ${announcements}">
+                                    <td class="px-4" th:text="${announcement.id}"></td>
+                                    <td th:text="${#temporals.format(announcement.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td class="fw-bold" th:text="${announcement.title}"></td>
+                                    <td th:text="${#strings.abbreviate(announcement.content, 80)}"></td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(announcements)}">
+                                    <td colspan="4" class="text-center py-5 text-muted">
+                                        Chưa có thông báo nào.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
