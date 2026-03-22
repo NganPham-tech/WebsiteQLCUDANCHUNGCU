@@ -1,6 +1,0 @@
-﻿src/main/java/KiemThu/Nhom3_Zoo/controller/ResidentController.java: needs merge
-src/main/java/KiemThu/Nhom3_Zoo/entity/Feedback.java: needs merge
-src/main/java/KiemThu/Nhom3_Zoo/repository/FeedbackRepository.java: needs merge
-src/main/java/KiemThu/Nhom3_Zoo/service/ResidentService.java: needs merge
-The stash entry is kept in case you need it again.
-error: could not write index
