@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phản ánh - Luxury Apartment</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('feedbacks')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Danh sách phản ánh</h1>
+                    <p>Quản lý và giải quyết khiếu nại của cư dân</p>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 mb-4" role="alert">
+                    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 mb-4" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="table-responsive">
+                        <table class="data-table w-100">
+                            <thead>
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Cư dân</th>
+                                    <th>Phòng</th>
+                                    <th>Loại</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="fb : ${feedbacks}">
+                                    <td th:text="${#temporals.format(fb.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td>
+                                        <div th:if="${fb.resident != null}">
+                                            <div class="fw-bold">
+                                                <span th:text="${fb.anonymous == true ? 'Cư dân (Ẩn danh)' : fb.resident.fullName}"></span>
+                                            </div>
+                                            <div class="small text-muted" th:if="${fb.anonymous != true}" th:text="${fb.resident.phone}"></div>
+                                        </div>
+                                        <div th:if="${fb.resident == null}" class="text-muted">Ẩn danh</div>
+                                    </td>
+                                    <td>
+                                        <span th:if="${fb.resident != null}" class="room-badge" th:text="${fb.resident.apartmentNumber}"></span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary" th:text="${fb.category}"></span>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold" th:text="${fb.title}"></div>
+                                        <div class="small text-truncate mb-2" style="max-width: 200px;" th:text="${fb.content}"></div>
+                                        <div th:if="${fb.imageUrl}" class="mb-1">
+                                            <img th:src="${fb.imageUrl}" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover; cursor: pointer;" 
+                                                 data-bs-toggle="modal" th:data-bs-target="'#detailModal' + ${fb.id}">
+                                        </div>
+                                        <div th:if="${fb.rating != null}" class="small text-warning mt-1">
+                                            <i th:each="i : ${#numbers.sequence(1, 5)}" 
+                                               th:class="${i <= fb.rating} ? 'fas fa-star' : 'far fa-star text-muted'"></i>
+                                            <span class="text-muted ms-1" th:text="'(' + ${fb.rating} + ')'"></span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge" 
+                                              th:classappend="${fb.status != null ? (fb.status.name() == 'DONE' ? 'approved' : (fb.status.name() == 'PROCESSING' ? 'pending' : 'rejected')) : 'rejected'}"
+                                              th:text="${fb.status != null ? (fb.status.name() == 'DONE' ? 'Đã xong' : (fb.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Chờ xử lý')) : 'Chờ xử lý'}"></span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-light rounded-pill px-3" data-bs-toggle="modal" th:data-bs-target="'#detailModal' + ${fb.id}">
+                                                <i class="fas fa-eye me-1"></i>Xem
+                                            </button>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown">
+                                                    Sửa
+                                                </button>
+                                                <ul class="dropdown-menu shadow border-0">
+                                                    <li>
+                                                        <form th:action="@{/admin/feedbacks/update-status/{id}(id=${fb.id})}" method="post">
+                                                            <input type="hidden" name="status" value="PENDING">
+                                                            <button type="submit" class="dropdown-item">Chờ xử lý</button>
+                                                        </form>
+                                                    </li>
+                                                    <li>
+                                                        <form th:action="@{/admin/feedbacks/update-status/{id}(id=${fb.id})}" method="post">
+                                                            <input type="hidden" name="status" value="PROCESSING">
+                                                            <button type="submit" class="dropdown-item text-primary">Đang xử lý</button>
+                                                        </form>
+                                                    </li>
+                                                    <li>
+                                                        <form th:action="@{/admin/feedbacks/update-status/{id}(id=${fb.id})}" method="post">
+                                                            <input type="hidden" name="status" value="DONE">
+                                                            <button type="submit" class="dropdown-item text-success">Hoàn thành</button>
+                                                        </form>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(feedbacks)}">
+                                    <td colspan="7" class="text-center py-5 text-muted">Không có phản ánh nào.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modals -->
+    <div th:each="fb : ${feedbacks}" class="modal fade" th:id="'detailModal' + ${fb.id}" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Chi tiết phản ánh #<span th:text="${fb.id}"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <div class="card bg-light border-0 rounded-4 p-4 h-100">
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="small text-muted d-block">Cư dân</label>
+                                        <span class="fw-bold" th:text="${fb.anonymous == true ? 'Cư dân (Ẩn danh)' : (fb.resident != null ? fb.resident.fullName : 'Hệ thống')}"></span>
+                                        <span th:if="${fb.anonymous == true}" class="badge bg-dark rounded-pill fw-normal ms-1" style="font-size: 0.6rem;">ĐANG ẨN DANH</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="small text-muted d-block">Số phòng</label>
+                                        <span class="room-badge" th:text="${fb.anonymous == true ? '***' : (fb.resident != null ? fb.resident.apartmentNumber : 'N/A')}"></span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="small text-muted d-block">Tiêu đề</label>
+                                    <span class="fw-bold h5" th:text="${fb.title}"></span>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="small text-muted d-block">Nội dung</label>
+                                    <div class="p-3 bg-white rounded-3 mt-2 border border-opacity-10 shadow-sm" th:text="${fb.content}"></div>
+                                </div>
+                                <div th:if="${fb.imageUrl}">
+                                    <label class="small text-muted d-block mb-2">Hình ảnh đính kèm</label>
+                                    <img th:src="${fb.imageUrl}" class="img-fluid rounded-4 shadow-sm border" style="max-height: 250px;">
+                                </div>
+                                
+                                <div th:if="${fb.rating != null}" class="mt-4 p-3 bg-white rounded-3 border-start border-4 border-warning shadow-sm">
+                                    <label class="small text-muted d-block fw-bold text-uppercase" style="letter-spacing: 1px;">Đánh giá của cư dân</label>
+                                    <div class="text-warning my-2 h5">
+                                        <i th:each="i : ${#numbers.sequence(1, 5)}" 
+                                           th:class="${i <= fb.rating} ? 'fas fa-star' : 'far fa-star text-muted'"></i>
+                                    </div>
+                                    <p class="mb-0 fst-italic text-muted" th:text="${fb.ratingComment}"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="d-flex flex-column h-100">
+                                <h6 class="fw-bold mb-3"><i class="fas fa-comments me-2"></i>Trao đổi với cư dân</h6>
+                                <div class="chat-container flex-grow-1 bg-light rounded-4 p-3 mb-3 border border-opacity-10 overflow-auto shadow-inner" style="height: 400px;">
+                                    <div th:if="${#lists.isEmpty(fb.messages)}" class="text-center py-5 text-muted">
+                                        <i class="fas fa-comment-dots fa-3x mb-3 opacity-25"></i>
+                                        <p>Chưa có hội thoại.</p>
+                                    </div>
+                                    <div th:each="msg : ${fb.messages}" class="mb-3 d-flex flex-column" th:classappend="${msg.sender.role == 'ADMIN' ? 'align-items-end' : 'align-items-start'}">
+                                        <div class="chat-bubble p-2 rounded-3 px-3 shadow-sm"
+                                             th:classappend="${msg.sender.role == 'ADMIN' ? 'bg-primary text-white' : 'bg-white text-dark'}"
+                                             style="max-width: 85%;">
+                                            <div class="fw-bold small mb-1" th:text="${msg.sender.role == 'ADMIN' ? 'Bạn' : (fb.anonymous ? 'Cư dân (Ẩn danh)' : fb.resident.fullName)}"></div>
+                                            <div th:text="${msg.content}"></div>
+                                            <div class="text-end" style="font-size: 0.6rem;" th:classappend="${msg.sender.role == 'ADMIN' ? 'text-white-50' : 'text-muted'}"
+                                                 th:text="${#temporals.format(msg.createdAt, 'HH:mm dd/MM')}"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <form th:action="@{/admin/feedbacks/chat/{id}(id=${fb.id})}" method="post">
+                                    <div class="input-group">
+                                        <input type="text" name="content" class="form-control rounded-pill-start border-0 shadow-sm" placeholder="Nhập tin nhắn..." required style="padding-left: 1.5rem;">
+                                        <button class="btn btn-primary rounded-pill-end px-4 shadow-sm" type="submit">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
