@@ -257,6 +257,44 @@
                 chatArea.scrollTop = chatArea.scrollHeight;
             }
         }
+
+        // --- Nâng cấp: Xem trước hình ảnh (Preview) ---
+        const imageFileInput = document.querySelector('input[name="imageFile"]');
+        if (imageFileInput) {
+            const previewContainer = document.createElement('div');
+            previewContainer.id = 'imagePreviewContainer';
+            previewContainer.className = 'mt-3 d-none text-center position-relative';
+            previewContainer.innerHTML = `
+                <img id="imagePreview" src="#" alt="Preview" class="img-fluid rounded-4 shadow-sm" style="max-height: 200px; border: 2px solid #e2e8f0;">
+                <button type="button" id="removePreview" class="btn btn-sm btn-danger position-absolute top-0 end-0 rounded-circle" style="transform: translate(30%, -30%);">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            imageFileInput.parentNode.appendChild(previewContainer);
+
+            const previewImg = document.getElementById('imagePreview');
+            const removeBtn = document.getElementById('removePreview');
+
+            imageFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        previewContainer.classList.remove('d-none');
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    previewContainer.classList.add('d-none');
+                }
+            });
+
+            removeBtn.addEventListener('click', function() {
+                imageFileInput.value = '';
+                previewContainer.classList.add('d-none');
+            });
+        }
     </script>
 </body>
 </html>
+
