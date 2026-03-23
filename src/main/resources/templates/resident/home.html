@@ -124,8 +124,33 @@
         </main>
     </div>
 
+    <!-- Toast: quyền truy cập (sau redirect 403) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="accessDeniedToast" class="toast border-0 shadow-lg" role="alert" aria-live="polite" style="border-radius: 14px; min-width: 300px;">
+            <div class="toast-header border-0 text-white" style="background: linear-gradient(135deg, #0ea5e9, #0369a1); border-radius: 14px 14px 0 0;">
+                <i class="fas fa-shield-alt me-2"></i>
+                <strong class="me-auto">Thông báo</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Đóng"></button>
+            </div>
+            <div class="toast-body py-3 fw-medium text-dark">Bạn không có quyền truy cập.</div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('accessDenied') !== '1') return;
+        var el = document.getElementById('accessDeniedToast');
+        if (el) {
+            bootstrap.Toast.getOrCreateInstance(el, { delay: 5500, autohide: true }).show();
+        }
+        params.delete('accessDenied');
+        var q = params.toString();
+        window.history.replaceState({}, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+    })();
+    </script>
 </body>
 <style>
     .text-truncate-2 {

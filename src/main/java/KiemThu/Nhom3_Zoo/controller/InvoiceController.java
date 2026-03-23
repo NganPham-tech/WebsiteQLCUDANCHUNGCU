@@ -4,6 +4,7 @@ import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
 import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
+import KiemThu.Nhom3_Zoo.service.AuditLogService;
 import KiemThu.Nhom3_Zoo.service.InvoiceService;
 import KiemThu.Nhom3_Zoo.service.ResidentService;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ public class InvoiceController {
     private final InvoiceService invoiceService;
     private final ResidentService residentService;
     private final ApartmentRepository apartmentRepository;
+    private final AuditLogService auditLogService;
 
     // ======================== ADMIN ========================
 
@@ -88,8 +90,12 @@ public class InvoiceController {
             @RequestParam Integer waterNew,
             @RequestParam BigDecimal waterPrice,
             @RequestParam BigDecimal serviceFee,
+            Principal principal,
             RedirectAttributes redirectAttributes) {
 
+        if (principal == null) {
+            return "redirect:/auth/login";
+        }
         try {
             Apartment apartment = apartmentRepository.findById(apartmentId)
                     .orElseThrow(() -> new RuntimeException("Không tìm thấy căn hộ!"));
@@ -106,7 +112,10 @@ public class InvoiceController {
             invoice.setWaterPrice(waterPrice);
             invoice.setServiceFee(serviceFee);
 
-            invoiceService.createInvoice(invoice);
+            Invoice saved = invoiceService.createInvoice(invoice);
+            auditLogService.saveLog(principal.getName(), "INVOICE_CREATE",
+                    "Hóa đơn #" + saved.getId() + " — căn " + apartment.getRoomNumber()
+                            + " — kỳ " + billingMonth + "/" + billingYear);
             redirectAttributes.addFlashAttribute("success", "Tạo hóa đơn thành công!");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
@@ -120,9 +129,16 @@ public class InvoiceController {
      * Xác nhận đã thu tiền
      */
     @PostMapping("/admin/invoices/mark-paid/{id}")
-    public String markAsPaid(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String markAsPaid(@PathVariable Long id, Principal principal, RedirectAttributes redirectAttributes) {
+        if (principal == null) {
+            return "redirect:/auth/login";
+        }
         try {
             invoiceService.markAsPaid(id);
+            invoiceService.getInvoiceById(id).ifPresent(inv ->
+                    auditLogService.saveLog(principal.getName(), "INVOICE_MARK_PAID",
+                            "Hóa đơn #" + inv.getId() + " — căn " + inv.getApartment().getRoomNumber()
+                                    + " — kỳ " + inv.getBillingMonth() + "/" + inv.getBillingYear()));
             redirectAttributes.addFlashAttribute("success", "Đã xác nhận thu tiền thành công!");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());

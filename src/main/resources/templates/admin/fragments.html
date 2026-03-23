@@ -32,9 +32,13 @@
                 <span>Tổng quan</span>
             </a>
             <a th:href="@{/admin/registrations}" class="menu-item text-decoration-none" th:classappend="${activePage == 'registrations' ? 'active' : ''}">
-                <i class="fas fa-user-plus"></i>
-                <span>Duyệt cư dân</span>
+                <i class="fas fa-users"></i>
+                <span>Quản lý cư dân</span>
                 <span class="badge" id="pendingCount" th:if="${pendingRequestsCount != null && pendingRequestsCount > 0}" th:text="${pendingRequestsCount}">0</span>
+            </a>
+            <a th:href="@{/admin/users}" class="menu-item text-decoration-none" th:classappend="${activePage == 'users' ? 'active' : ''}">
+                <i class="fas fa-user-shield"></i>
+                <span>User &amp; phân quyền</span>
             </a>
             <a th:href="@{/admin/invoices}" class="menu-item text-decoration-none" th:classappend="${activePage == 'invoices' ? 'active' : ''}">
                 <i class="fas fa-file-invoice"></i>

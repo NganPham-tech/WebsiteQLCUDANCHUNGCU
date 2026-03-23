@@ -111,3 +111,13 @@ INSERT INTO apartments (room_number, floor, area, status) VALUES
 
 -- Kiểm tra lại danh sách
 SELECT * FROM apartments;
+
+-- Nhật ký hệ thống (Audit) — Admin thao tác
+-- Nếu dùng Hibernate ddl-auto=update, bảng có thể được tạo tự động từ entity.
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    admin_name VARCHAR(255) NOT NULL,
+    action VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

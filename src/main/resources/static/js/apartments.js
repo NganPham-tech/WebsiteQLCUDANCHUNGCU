@@ -1,6 +1,26 @@
-/* apartments.js - Xử lý AJAX cho Quản lý căn hộ */
+/* apartments.js - Xử lý AJAX cho Quản lý căn hộ
+ *
+ * Lỗi nghiệp vụ (400): GlobalExceptionHandler trả JSON { "message": "...", "error": "BUSINESS_RULE" }.
+ * Đọc body.message hiển thị SweetAlert2 (xử lý bên dưới).
+ *
+ * Thymeleaf (không Ajax): dùng th:errors hoặc th:if="${error}" trên trang + redirectAttributes.addFlashAttribute("error", msg).
+ */
 
 let currentPage = 0;
+
+function parseApiJson(res) {
+    return res.json().catch(function () { return {}; });
+}
+
+function showApiResult(res, body, successTitle) {
+    if (res.ok) {
+        Swal.fire(successTitle || 'Thành công', body.message || 'OK', 'success');
+        return true;
+    }
+    var msg = (body && body.message) ? body.message : ('HTTP ' + res.status);
+    Swal.fire('Lỗi', msg, 'error');
+    return false;
+}
 let currentSearch = '';
 let currentBuilding = '';
 
@@ -39,23 +59,25 @@ document.addEventListener('DOMContentLoaded', function() {
             const formData = new FormData(addForm);
             const data = Object.fromEntries(formData.entries());
             
+            var payload = {
+                roomNumber: (data.roomNumber || '').trim(),
+                floor: parseInt(data.floor, 10),
+                area: parseFloat(data.area)
+            };
             fetch('/admin/apartments/add', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
+                body: JSON.stringify(payload)
             })
-            .then(res => res.json().then(data => ({status: res.status, body: data})))
-            .then(res => {
-                if (res.status === 200) {
-                    Swal.fire('Thành công', res.body.message, 'success');
+            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
+            .then(function (x) {
+                if (showApiResult(x.res, x.body, 'Thành công')) {
                     bootstrap.Modal.getInstance(document.getElementById('addApartmentModal')).hide();
                     addForm.reset();
                     loadApartments();
-                } else {
-                    Swal.fire('Lỗi', res.body.message, 'error');
                 }
             })
-            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
+            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
         });
     }
 
@@ -65,25 +87,28 @@ document.addEventListener('DOMContentLoaded', function() {
         editForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(editForm);
-            const data = Object.fromEntries(formData.entries());
+            const raw = Object.fromEntries(formData.entries());
             const id = document.getElementById('editId').value;
-            
+            var payload = {
+                roomNumber: (raw.roomNumber || '').trim(),
+                floor: parseInt(raw.floor, 10),
+                area: parseFloat(raw.area),
+                status: raw.status
+            };
+
             fetch('/admin/apartments/update/' + id, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
+                body: JSON.stringify(payload)
             })
-            .then(res => res.json().then(data => ({status: res.status, body: data})))
-            .then(res => {
-                if (res.status === 200) {
-                    Swal.fire('Thành công', res.body.message, 'success');
+            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
+            .then(function (x) {
+                if (showApiResult(x.res, x.body, 'Thành công')) {
                     bootstrap.Modal.getInstance(document.getElementById('editApartmentModal')).hide();
                     loadApartments();
-                } else {
-                    Swal.fire('Lỗi', res.body.message, 'error');
                 }
             })
-            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
+            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
         });
     }
 });
@@ -222,16 +247,16 @@ function deleteApartment(id) {
             fetch('/admin/apartments/delete/' + id, {
                 method: 'DELETE'
             })
-            .then(res => res.json().then(data => ({status: res.status, body: data})))
-            .then(res => {
-                if (res.status === 200) {
-                    Swal.fire('Đã xóa!', res.body.message, 'success');
+            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
+            .then(function (x) {
+                if (x.res.ok) {
+                    Swal.fire('Đã xóa!', x.body.message || 'OK', 'success');
                     loadApartments();
                 } else {
-                    Swal.fire('Thất bại', res.body.message, 'error');
+                    Swal.fire('Thất bại', (x.body && x.body.message) ? x.body.message : 'Lỗi', 'error');
                 }
             })
-            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
+            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
         }
     });
 }
