@@ -24,7 +24,7 @@ public class Invoice {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private InvoiceType type; // ELECTRICITY, WATER, SERVICE, PARKING
+    private InvoiceType type = InvoiceType.SERVICE; // ELECTRICITY, WATER, SERVICE, PARKING
 
     @Column(nullable = false)
     private BigDecimal amount;

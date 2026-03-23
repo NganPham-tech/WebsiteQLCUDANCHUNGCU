@@ -111,6 +111,7 @@ public class InvoiceController {
             invoice.setWaterNew(waterNew);
             invoice.setWaterPrice(waterPrice);
             invoice.setServiceFee(serviceFee);
+            invoice.setType(Invoice.InvoiceType.SERVICE);
 
             Invoice saved = invoiceService.createInvoice(invoice);
             auditLogService.saveLog(principal.getName(), "INVOICE_CREATE",

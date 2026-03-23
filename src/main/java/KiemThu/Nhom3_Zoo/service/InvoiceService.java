@@ -53,6 +53,10 @@ public class InvoiceService {
      */
     @Transactional
     public Invoice createInvoice(Invoice invoice) {
+        if (invoice.getType() == null) {
+            invoice.setType(Invoice.InvoiceType.SERVICE);
+        }
+
         // Check trùng hóa đơn
         Optional<Invoice> existing = invoiceRepository.findByApartmentAndBillingMonthAndBillingYear(
                 invoice.getApartment(), invoice.getBillingMonth(), invoice.getBillingYear());
