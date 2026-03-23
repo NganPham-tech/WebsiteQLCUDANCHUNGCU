@@ -83,7 +83,7 @@
                                 </tr>
                             </thead>
                             <tbody id="apartmentTableBody">
-                                <tr th:each="apartment : ${apartments.content}">
+                                <tr th:each="apartment : ${apartments.content}" th:data-id="${apartment.id}">
                                     <td class="px-4" th:text="${apartment.id}"></td>
                                     <td class="fw-bold" th:text="${apartment.roomNumber}"></td>
                                     <td th:text="${apartment.floor}"></td>

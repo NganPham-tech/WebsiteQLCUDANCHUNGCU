@@ -119,7 +119,7 @@ function renderTable(apartments) {
     }
     
     tbody.innerHTML = apartments.map(apt => `
-        <tr>
+        <tr data-id="${apt.id}">
             <td class="px-4">${apt.id}</td>
             <td class="fw-bold">${apt.roomNumber}</td>
             <td>${apt.floor}</td>
@@ -243,3 +243,41 @@ function searchApartments() {
     currentPage = 0;
     loadApartments();
 }
+// Context Menu Support
+document.addEventListener('DOMContentLoaded', function() {
+    const menu = document.createElement('ul');
+    menu.className = 'context-menu';
+    menu.innerHTML = `
+        <li onclick="handleContextAction('edit')"><i class="fas fa-edit"></i> Chỉnh sửa</li>
+        <li onclick="handleContextAction('delete')" class="text-danger"><i class="fas fa-trash"></i> Xóa căn hộ</li>
+    `;
+    document.body.appendChild(menu);
+
+    let activeAptId = null;
+    let activeAptData = null;
+
+    document.addEventListener('contextmenu', function(e) {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) {
+            e.preventDefault();
+            activeAptId = tr.dataset.id;
+            activeAptData = tr.querySelector('button[data-id]').dataset;
+            
+            menu.style.display = 'block';
+            menu.style.left = e.pageX + 'px';
+            menu.style.top = e.pageY + 'px';
+        } else {
+            menu.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('click', () => menu.style.display = 'none');
+
+    window.handleContextAction = function(action) {
+        if (action === 'edit') {
+            editApartment(activeAptData.id, activeAptData.room, activeAptData.floor, activeAptData.area, activeAptData.status);
+        } else if (action === 'delete') {
+            deleteApartment(activeAptId);
+        }
+    }
+});
