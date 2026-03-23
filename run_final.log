@@ -1,0 +1,647 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Users/HP/.m2/wrapper/dists/apache-maven-3.9.6/0f95e7798d182e3371f3fee6d8202d3a56e6d71dfd3a2402139882ef2fbe7476/lib/jansi-2.4.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/HP/.m2/wrapper/dists/apache-maven-3.9.6/0f95e7798d182e3371f3fee6d8202d3a56e6d71dfd3a2402139882ef2fbe7476/lib/guava-32.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< KiemThu:Nhom3_Zoo >--------------------------
+[INFO] Building Nhom3_Zoo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ Nhom3_Zoo ---
+[INFO] Deleting D:\WebsiteQLCUDANCHUNGCU-develop\WebsiteQLCUDANCHUNGCU-develop\target
+[INFO] 
+[INFO] >>> spring-boot:3.4.2:run (default-cli) > test-compile @ Nhom3_Zoo >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Nhom3_Zoo ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 35 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Nhom3_Zoo ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 46 source files with javac [debug parameters release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[36,13] cannot find symbol
+  symbol:   variable log
+  location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[37,13] cannot find symbol
+  symbol:   variable log
+  location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[38,13] cannot find symbol
+  symbol:   variable log
+  location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[40,13] cannot find symbol
+  symbol:   variable log
+  location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[46,17] cannot find symbol
+  symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[128,38] cannot find symbol
+  symbol:   method getStatus()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[129,100] cannot find symbol
+  symbol:   method getStatus()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[133,75] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[134,77] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[136,40] cannot find symbol
+  symbol:   method getStatus()
+  location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[137,60] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[141,58] cannot find symbol
+  symbol:   method getIdentityCard()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[142,60] cannot find symbol
+  symbol:   method getIdentityCard()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[146,50] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[147,66] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[152,33] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[153,33] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[160,37] cannot find symbol
+  symbol:   method getFullName()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[161,34] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[162,41] cannot find symbol
+  symbol:   method getIdentityCard()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[164,44] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[170,18] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[174,16] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[186,38] cannot find symbol
+  symbol:   method getStatus()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[187,100] cannot find symbol
+  symbol:   method getStatus()
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[190,16] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AnnouncementService.java:[22,21] cannot find symbol
+  symbol:   method setTitle(java.lang.String)
+  location: variable announcement of type KiemThu.Nhom3_Zoo.entity.Announcement
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AnnouncementService.java:[23,21] cannot find symbol
+  symbol:   method setContent(java.lang.String)
+  location: variable announcement of type KiemThu.Nhom3_Zoo.entity.Announcement
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[40,55] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[45,36] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[46,31] cannot find symbol
+  symbol:   method getFloor()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[47,30] cannot find symbol
+  symbol:   method getArea()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[48,18] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[58,23] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[58,50] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[59,59] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[64,36] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[65,31] cannot find symbol
+  symbol:   method getFloor()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[66,30] cannot find symbol
+  symbol:   method getArea()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[67,32] cannot find symbol
+  symbol:   method getStatus()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[76,40] cannot find symbol
+  symbol:   method getStatus()
+  location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,16] cannot find symbol
+  symbol:   method getConfirmPassword()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,53] cannot find symbol
+  symbol:   method getPassword()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,78] cannot find symbol
+  symbol:   method getConfirmPassword()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[35,46] cannot find symbol
+  symbol:   method getPhone()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[40,32] cannot find symbol
+  symbol:   method getFullName()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[41,29] cannot find symbol
+  symbol:   method getPhone()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[42,36] cannot find symbol
+  symbol:   method getIdentityCard()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[43,34] cannot find symbol
+  symbol:   method getRoomNumber()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[44,55] cannot find symbol
+  symbol:   method getPassword()
+  location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[45,16] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,58] cannot find symbol
+  symbol:   method getTitle()
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,79] cannot find symbol
+  symbol:   method getCategory()
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,103] cannot find symbol
+  symbol:   method getContent()
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[33,17] cannot find symbol
+  symbol:   method setResident(KiemThu.Nhom3_Zoo.entity.Resident)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[34,17] cannot find symbol
+  symbol:   method setTitle(java.lang.String)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[35,17] cannot find symbol
+  symbol:   method setCategory(java.lang.String)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[36,17] cannot find symbol
+  symbol:   method setContent(java.lang.String)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[37,17] cannot find symbol
+  symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[55,17] cannot find symbol
+  symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[56,17] cannot find symbol
+  symbol:   method setAdminNote(java.lang.String)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[57,17] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[64,14] cannot find symbol
+  symbol:   method setFeedback(KiemThu.Nhom3_Zoo.entity.Feedback)
+  location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[65,14] cannot find symbol
+  symbol:   method setMessage(java.lang.String)
+  location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[66,14] cannot find symbol
+  symbol:   method setSenderRole(KiemThu.Nhom3_Zoo.entity.FeedbackReply.SenderRole)
+  location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[67,14] cannot find symbol
+  symbol:   method setSenderName(java.lang.String)
+  location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[48,51] cannot find symbol
+  symbol:   method getTitle()
+  location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[49,54] cannot find symbol
+  symbol:   method getId()
+  location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[50,22] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[59,38] cannot find symbol
+  symbol:   method getSenderName()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[60,54] cannot find symbol
+  symbol:   method getFeedback()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[61,22] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[67,47] cannot find symbol
+  symbol:   method getTime()
+  location: variable b of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[67,69] cannot find symbol
+  symbol:   method getTime()
+  location: variable a of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[86,52] cannot find symbol
+  symbol:   method getFeedback()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[87,65] cannot find symbol
+  symbol:   method getFeedback()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[88,30] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[93,58] cannot find symbol
+  symbol:   method getTime()
+  location: variable b of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[93,80] cannot find symbol
+  symbol:   method getTime()
+  location: variable a of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[59,49] cannot find symbol
+  symbol:   method getStatus()
+  location: variable a of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[98,20] cannot find symbol
+  symbol:   method setApartment(KiemThu.Nhom3_Zoo.entity.Apartment)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[99,20] cannot find symbol
+  symbol:   method setBillingMonth(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[100,20] cannot find symbol
+  symbol:   method setBillingYear(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[101,20] cannot find symbol
+  symbol:   method setElectricityOld(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[102,20] cannot find symbol
+  symbol:   method setElectricityNew(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[103,20] cannot find symbol
+  symbol:   method setElectricityPrice(java.math.BigDecimal)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[104,20] cannot find symbol
+  symbol:   method setWaterOld(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[105,20] cannot find symbol
+  symbol:   method setWaterNew(java.lang.Integer)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[106,20] cannot find symbol
+  symbol:   method setWaterPrice(java.math.BigDecimal)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[107,20] cannot find symbol
+  symbol:   method setServiceFee(java.math.BigDecimal)
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[165,21] cannot find symbol
+  symbol:   method getResident()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,24] cannot find symbol
+  symbol:   method getApartment()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,48] cannot find symbol
+  symbol:   method getBillingMonth()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,75] cannot find symbol
+  symbol:   method getBillingYear()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[60,66] cannot find symbol
+  symbol:   method getBillingMonth()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[60,100] cannot find symbol
+  symbol:   method getBillingYear()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[61,47] cannot find symbol
+  symbol:   method getApartment()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[66,74] cannot find symbol
+  symbol:   method getId()
+  location: class KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[66,97] cannot find symbol
+  symbol:   method getApartment()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[68,102] cannot find symbol
+  symbol:   method getApartment()
+  location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.599 s
+[INFO] Finished at: 2026-03-22T22:59:02+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project Nhom3_Zoo: Compilation failure: Compilation failure: 
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[36,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[37,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[38,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/config/DataInitializer.java:[40,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class KiemThu.Nhom3_Zoo.config.DataInitializer
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[46,17] cannot find symbol
+[ERROR]   symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[128,38] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[129,100] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[133,75] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[134,77] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[136,40] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[137,60] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[141,58] cannot find symbol
+[ERROR]   symbol:   method getIdentityCard()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[142,60] cannot find symbol
+[ERROR]   symbol:   method getIdentityCard()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[146,50] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[147,66] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[152,33] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[153,33] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[160,37] cannot find symbol
+[ERROR]   symbol:   method getFullName()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[161,34] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[162,41] cannot find symbol
+[ERROR]   symbol:   method getIdentityCard()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[164,44] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[170,18] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[174,16] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[186,38] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[187,100] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AdminService.java:[190,16] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AnnouncementService.java:[22,21] cannot find symbol
+[ERROR]   symbol:   method setTitle(java.lang.String)
+[ERROR]   location: variable announcement of type KiemThu.Nhom3_Zoo.entity.Announcement
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AnnouncementService.java:[23,21] cannot find symbol
+[ERROR]   symbol:   method setContent(java.lang.String)
+[ERROR]   location: variable announcement of type KiemThu.Nhom3_Zoo.entity.Announcement
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[40,55] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[45,36] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[46,31] cannot find symbol
+[ERROR]   symbol:   method getFloor()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[47,30] cannot find symbol
+[ERROR]   symbol:   method getArea()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[48,18] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[58,23] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[58,50] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[59,59] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[64,36] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[65,31] cannot find symbol
+[ERROR]   symbol:   method getFloor()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[66,30] cannot find symbol
+[ERROR]   symbol:   method getArea()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[67,32] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.ApartmentDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/ApartmentService.java:[76,40] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable apartment of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,16] cannot find symbol
+[ERROR]   symbol:   method getConfirmPassword()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,53] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[30,78] cannot find symbol
+[ERROR]   symbol:   method getConfirmPassword()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[35,46] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[40,32] cannot find symbol
+[ERROR]   symbol:   method getFullName()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[41,29] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[42,36] cannot find symbol
+[ERROR]   symbol:   method getIdentityCard()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[43,34] cannot find symbol
+[ERROR]   symbol:   method getRoomNumber()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[44,55] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable dto of type KiemThu.Nhom3_Zoo.dto.RegistrationRequestDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/AuthService.java:[45,16] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable request of type KiemThu.Nhom3_Zoo.entity.RegistrationRequest
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,58] cannot find symbol
+[ERROR]   symbol:   method getTitle()
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,79] cannot find symbol
+[ERROR]   symbol:   method getCategory()
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/FeedbackController.java:[37,103] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[33,17] cannot find symbol
+[ERROR]   symbol:   method setResident(KiemThu.Nhom3_Zoo.entity.Resident)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[34,17] cannot find symbol
+[ERROR]   symbol:   method setTitle(java.lang.String)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[35,17] cannot find symbol
+[ERROR]   symbol:   method setCategory(java.lang.String)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[36,17] cannot find symbol
+[ERROR]   symbol:   method setContent(java.lang.String)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[37,17] cannot find symbol
+[ERROR]   symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[55,17] cannot find symbol
+[ERROR]   symbol:   method setStatus(KiemThu.Nhom3_Zoo.entity.Feedback.FeedbackStatus)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[56,17] cannot find symbol
+[ERROR]   symbol:   method setAdminNote(java.lang.String)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[57,17] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable feedback of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[64,14] cannot find symbol
+[ERROR]   symbol:   method setFeedback(KiemThu.Nhom3_Zoo.entity.Feedback)
+[ERROR]   location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[65,14] cannot find symbol
+[ERROR]   symbol:   method setMessage(java.lang.String)
+[ERROR]   location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[66,14] cannot find symbol
+[ERROR]   symbol:   method setSenderRole(KiemThu.Nhom3_Zoo.entity.FeedbackReply.SenderRole)
+[ERROR]   location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/FeedbackService.java:[67,14] cannot find symbol
+[ERROR]   symbol:   method setSenderName(java.lang.String)
+[ERROR]   location: variable reply of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[48,51] cannot find symbol
+[ERROR]   symbol:   method getTitle()
+[ERROR]   location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[49,54] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[50,22] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable f of type KiemThu.Nhom3_Zoo.entity.Feedback
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[59,38] cannot find symbol
+[ERROR]   symbol:   method getSenderName()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[60,54] cannot find symbol
+[ERROR]   symbol:   method getFeedback()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[61,22] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[67,47] cannot find symbol
+[ERROR]   symbol:   method getTime()
+[ERROR]   location: variable b of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[67,69] cannot find symbol
+[ERROR]   symbol:   method getTime()
+[ERROR]   location: variable a of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[86,52] cannot find symbol
+[ERROR]   symbol:   method getFeedback()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[87,65] cannot find symbol
+[ERROR]   symbol:   method getFeedback()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[88,30] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable r of type KiemThu.Nhom3_Zoo.entity.FeedbackReply
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[93,58] cannot find symbol
+[ERROR]   symbol:   method getTime()
+[ERROR]   location: variable b of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/GlobalControllerAdvice.java:[93,80] cannot find symbol
+[ERROR]   symbol:   method getTime()
+[ERROR]   location: variable a of type KiemThu.Nhom3_Zoo.dto.NotificationDTO
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[59,49] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable a of type KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[98,20] cannot find symbol
+[ERROR]   symbol:   method setApartment(KiemThu.Nhom3_Zoo.entity.Apartment)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[99,20] cannot find symbol
+[ERROR]   symbol:   method setBillingMonth(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[100,20] cannot find symbol
+[ERROR]   symbol:   method setBillingYear(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[101,20] cannot find symbol
+[ERROR]   symbol:   method setElectricityOld(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[102,20] cannot find symbol
+[ERROR]   symbol:   method setElectricityNew(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[103,20] cannot find symbol
+[ERROR]   symbol:   method setElectricityPrice(java.math.BigDecimal)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[104,20] cannot find symbol
+[ERROR]   symbol:   method setWaterOld(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[105,20] cannot find symbol
+[ERROR]   symbol:   method setWaterNew(java.lang.Integer)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[106,20] cannot find symbol
+[ERROR]   symbol:   method setWaterPrice(java.math.BigDecimal)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[107,20] cannot find symbol
+[ERROR]   symbol:   method setServiceFee(java.math.BigDecimal)
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/controller/InvoiceController.java:[165,21] cannot find symbol
+[ERROR]   symbol:   method getResident()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,24] cannot find symbol
+[ERROR]   symbol:   method getApartment()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,48] cannot find symbol
+[ERROR]   symbol:   method getBillingMonth()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[58,75] cannot find symbol
+[ERROR]   symbol:   method getBillingYear()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[60,66] cannot find symbol
+[ERROR]   symbol:   method getBillingMonth()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[60,100] cannot find symbol
+[ERROR]   symbol:   method getBillingYear()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[61,47] cannot find symbol
+[ERROR]   symbol:   method getApartment()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[66,74] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: class KiemThu.Nhom3_Zoo.entity.Apartment
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[66,97] cannot find symbol
+[ERROR]   symbol:   method getApartment()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] /D:/WebsiteQLCUDANCHUNGCU-develop/WebsiteQLCUDANCHUNGCU-develop/src/main/java/KiemThu/Nhom3_Zoo/service/InvoiceService.java:[68,102] cannot find symbol
+[ERROR]   symbol:   method getApartment()
+[ERROR]   location: variable invoice of type KiemThu.Nhom3_Zoo.entity.Invoice
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Phản ánh của tôi - Luxury Apartment</title>
+    <th:block th:replace="~{resident/fragments :: header_links}"></th:block>
+    <style>
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; padding: 20px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{resident/fragments :: sidebar('feedbacks')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="content-header p-4 bg-white rounded-3 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-1 fw-bold">Phản ánh của tôi</h1>
+                        <p class="text-muted mb-0">Theo dõi thông tin và trạng thái phản ánh đã gửi</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="toolbar shadow-sm border-0 mb-4 bg-white p-3 rounded-3">
+                    <a th:href="@{/resident/feedbacks/create}" class="btn btn-primary shadow-sm">
+                        <i class="fas fa-plus-circle me-2"></i>Gửi phản ánh mới
+                    </a>
+                </div>
+
+                <div th:if="${param.success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    Thao tác thành công!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <!-- Table -->
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">Tiêu đề</th>
+                                    <th class="py-3">Danh mục</th>
+                                    <th class="py-3">Nội dung</th>
+                                    <th class="py-3">Ngày gửi</th>
+                                    <th class="py-3">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="feedback : ${feedbacks}">
+                                    <td class="px-4 fw-bold" th:text="${feedback.title}"></td>
+                                    <td th:text="${feedback.category}"></td>
+                                    <td th:text="${#strings.abbreviate(feedback.content, 50)}"></td>
+                                    <td th:text="${#temporals.format(feedback.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td>
+                                        <span class="badge" 
+                                              th:classappend="${feedback.status.name() == 'PENDING' ? 'bg-secondary' : (feedback.status.name() == 'PROCESSING' ? 'bg-warning' : 'bg-success')}"
+                                              th:text="${feedback.status.name() == 'PENDING' ? 'Chờ xử lý' : (feedback.status.name() == 'PROCESSING' ? 'Đang xử lý' : 'Đã xong')}">
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(feedbacks)}">
+                                    <td colspan="5" class="text-center py-5 text-muted">
+                                        Chưa có phản ánh nào.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

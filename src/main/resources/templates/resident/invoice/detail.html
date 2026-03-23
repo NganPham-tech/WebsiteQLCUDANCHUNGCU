@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi tiết hóa đơn - Luxury Apartment</title>
+    <th:block th:replace="~{resident/fragments :: header_links}"></th:block>
+    <style>
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .invoice-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .invoice-header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white;
+            padding: 30px;
+        }
+        .invoice-body { padding: 30px; }
+        .detail-table { width: 100%; }
+        .detail-table td {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .detail-table td:last-child { text-align: right; font-weight: 600; }
+        .detail-table tr.section-header td {
+            font-weight: 700;
+            color: #0ea5e9;
+            padding-top: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .total-row td {
+            font-size: 1.3rem;
+            font-weight: 700 !important;
+            color: #e74c3c;
+            padding-top: 16px !important;
+            border-top: 2px solid #1e293b;
+            border-bottom: none !important;
+        }
+        .total-row.paid td { color: #27ae60; }
+        .pay-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border: none;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231,76,60,0.3);
+            color: white;
+        }
+        .paid-badge {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container d-flex">
+        <!-- Sidebar -->
+        <div th:replace="~{resident/fragments :: sidebar('invoices')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content w-100">
+            <!-- Header -->
+            <header class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="fw-bold h2 mb-1">
+                        <i class="fas fa-receipt text-primary me-2"></i>Chi tiết hóa đơn
+                    </h1>
+                    <p class="text-muted" th:text="'Hóa đơn tháng ' + ${invoice.billingMonth} + '/' + ${invoice.billingYear}"></p>
+                </div>
+                <a th:href="@{/resident/invoices}" class="btn btn-outline-secondary rounded-pill">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                </a>
+            </header>
+
+            <!-- Success/Error Messages -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Invoice Detail Card -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="invoice-card">
+                        <!-- Invoice Header -->
+                        <div class="invoice-header">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h3 class="fw-bold mb-1">HÓA ĐƠN DỊCH VỤ</h3>
+                                    <p class="opacity-75 mb-0" th:text="'Tháng ' + ${invoice.billingMonth} + '/' + ${invoice.billingYear}"></p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="small opacity-75">Căn hộ</div>
+                                    <div class="h4 fw-bold mb-0" th:text="${invoice.apartment.roomNumber}"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-4 mt-3">
+                                <div>
+                                    <div class="small opacity-75">Cư dân</div>
+                                    <div class="fw-bold" th:text="${invoice.resident.fullName}"></div>
+                                </div>
+                                <div>
+                                    <div class="small opacity-75">Mã hóa đơn</div>
+                                    <div class="fw-bold" th:text="'#INV-' + ${invoice.id}"></div>
+                                </div>
+                                <div>
+                                    <div class="small opacity-75">Trạng thái</div>
+                                    <span class="badge rounded-pill px-3 py-1"
+                                          th:classappend="${invoice.status.name() == 'UNPAID' ? 'bg-warning text-dark' : 'bg-light text-success'}"
+                                          th:text="${invoice.status.name() == 'UNPAID' ? 'Chưa thanh toán' : 'Đã thanh toán'}"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Invoice Body -->
+                        <div class="invoice-body">
+                            <table class="detail-table">
+                                <!-- Điện -->
+                                <tr class="section-header">
+                                    <td colspan="2"><i class="fas fa-bolt me-2"></i>Tiền điện</td>
+                                </tr>
+                                <tr>
+                                    <td>Chỉ số cũ</td>
+                                    <td th:text="${invoice.electricityOld + ' kWh'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Chỉ số mới</td>
+                                    <td th:text="${invoice.electricityNew + ' kWh'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Tiêu thụ</td>
+                                    <td th:text="${invoice.electricityUsage + ' kWh'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Đơn giá</td>
+                                    <td th:text="${#numbers.formatDecimal(invoice.electricityPrice, 0, 'COMMA', 0, 'POINT') + ' ₫/kWh'}"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Thành tiền điện</td>
+                                    <td class="text-primary" th:text="${#numbers.formatDecimal(invoice.electricityCost, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                                </tr>
+
+                                <!-- Nước -->
+                                <tr class="section-header">
+                                    <td colspan="2"><i class="fas fa-tint me-2"></i>Tiền nước</td>
+                                </tr>
+                                <tr>
+                                    <td>Chỉ số cũ</td>
+                                    <td th:text="${invoice.waterOld + ' m³'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Chỉ số mới</td>
+                                    <td th:text="${invoice.waterNew + ' m³'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Tiêu thụ</td>
+                                    <td th:text="${invoice.waterUsage + ' m³'}"></td>
+                                </tr>
+                                <tr>
+                                    <td>Đơn giá</td>
+                                    <td th:text="${#numbers.formatDecimal(invoice.waterPrice, 0, 'COMMA', 0, 'POINT') + ' ₫/m³'}"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Thành tiền nước</td>
+                                    <td class="text-primary" th:text="${#numbers.formatDecimal(invoice.waterCost, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                                </tr>
+
+                                <!-- Phí dịch vụ -->
+                                <tr class="section-header">
+                                    <td colspan="2"><i class="fas fa-concierge-bell me-2"></i>Phí dịch vụ</td>
+                                </tr>
+                                <tr>
+                                    <td>Phí quản lý/dịch vụ</td>
+                                    <td th:text="${#numbers.formatDecimal(invoice.serviceFee, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                                </tr>
+
+                                <!-- Tổng cộng -->
+                                <tr class="total-row" th:classappend="${invoice.status.name() == 'PAID' ? 'paid' : ''}">
+                                    <td>TỔNG CỘNG</td>
+                                    <td th:text="${#numbers.formatDecimal(invoice.amount, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></td>
+                                </tr>
+                            </table>
+
+                            <!-- Payment Info (if paid) -->
+                            <div th:if="${invoice.status.name() == 'PAID'}" class="mt-4 p-3 bg-light rounded-3">
+                                <div class="d-flex align-items-center gap-2 text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span class="fw-bold">Đã thanh toán</span>
+                                    <span class="text-muted ms-2" th:text="'vào ' + ${#temporals.format(invoice.paymentDate, 'dd/MM/yyyy HH:mm')}"></span>
+                                </div>
+                            </div>
+
+                            <!-- Pay Button (if unpaid) -->
+                            <div th:if="${invoice.status.name() == 'UNPAID'}" class="text-center mt-4">
+                                <form th:action="@{'/resident/invoices/pay/' + ${invoice.id}}" method="post">
+                                    <button type="submit" class="pay-btn"
+                                            onclick="return confirm('Bạn có chắc chắn muốn thanh toán hóa đơn này?')">
+                                        <i class="fas fa-credit-card me-2"></i>Thanh toán ngay
+                                        <span th:text="${' — ' + #numbers.formatDecimal(invoice.amount, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></span>
+                                    </button>
+                                </form>
+                                <p class="text-muted small mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>Đây là thanh toán giả lập
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

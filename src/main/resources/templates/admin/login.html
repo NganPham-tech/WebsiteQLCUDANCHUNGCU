@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Luxury Apartment</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+            <!-- Left Column - Login Form -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                <div class="login-container">
+                    <!-- Logo -->
+                    <div class="text-center mb-4">
+                        <a th:href="@{/}" class="text-decoration-none">
+                            <i class="fas fa-building logo-icon"></i>
+                            <span class="logo-text">Luxury Apartment</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Success Message -->
+                    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <span th:text="${successMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <span th:text="${errorMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div class="card login-card">
+                        <div class="card-body p-5">
+                            <h2 class="text-center mb-4">Đăng nhập</h2>
+                            <p class="text-center text-muted mb-4">Đăng nhập để truy cập cổng thông tin cư dân</p>
+                            
+                            <form th:action="@{/login}" th:object="${loginRequest}" method="post" id="loginForm">
+                                <!-- CSRF Token (Spring Security tự động thêm) -->
+                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                                
+                                <!-- Phone Number Field -->
+                                <div class="mb-4">
+                                    <label for="username" class="form-label">Số điện thoại</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone-alt"></i></span>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="username" 
+                                               name="username" 
+                                               th:field="*{username}"
+                                               placeholder="Nhập số điện thoại"
+                                               required>
+                                    </div>
+                                    <div class="form-text text-danger" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                                </div>
+                                
+                                <!-- Password Field -->
+                                <div class="mb-4">
+                                    <label for="password" class="form-label">Mật khẩu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" 
+                                               class="form-control" 
+                                               id="password" 
+                                               name="password" 
+                                               th:field="*{password}"
+                                               placeholder="Nhập mật khẩu"
+                                               required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                                </div>
+                                
+                                <!-- Remember Me & Forgot Password -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe" name="remember-me">
+                                        <label class="form-check-label" for="rememberMe">Ghi nhớ đăng nhập</label>
+                                    </div>
+                                    <a href="#" class="forgot-password-link" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                                        Quên mật khẩu?
+                                    </a>
+                                </div>
+                                
+                                <!-- Login Button -->
+                                <button type="submit" class="btn btn-primary w-100 py-3 mb-4" id="loginBtn">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                                </button>
+                                
+                                <!-- Register Link -->
+                                <div class="text-center">
+                                    <p class="text-muted mb-0">Chưa có tài khoản?</p>
+                                    <a th:href="@{/register}" class="register-link">
+                                        Đăng ký ngay <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Back to Home -->
+                    <div class="text-center mt-4">
+                        <a th:href="@{/}" class="back-home-link">
+                            <i class="fas fa-arrow-left me-2"></i>Quay lại trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Hero Image -->
+            <div class="col-lg-6 d-none d-lg-block hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Chào mừng trở lại</h1>
+                    <p class="hero-subtitle">Đăng nhập để trải nghiệm đầy đủ các tiện ích và dịch vụ của chúng tôi</p>
+                    
+                    <!-- Features List -->
+                    <div class="features-list mt-5">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span>Quản lý hóa đơn điện, nước, dịch vụ</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span>Gửi phản ánh, khiếu nại trực tuyến</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span>Nhận thông báo từ ban quản lý</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span>Đặt lịch sử dụng tiện ích chung</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">Quên mật khẩu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Nhập số điện thoại của bạn để nhận hướng dẫn đặt lại mật khẩu.</p>
+                    <div class="mb-3">
+                        <label for="resetPhone" class="form-label">Số điện thoại</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-phone-alt"></i></span>
+                            <input type="text" class="form-control" id="resetPhone" placeholder="Nhập số điện thoại">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" id="sendResetLink">
+                        <i class="fas fa-paper-plane me-2"></i>Gửi yêu cầu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký cư dân - Luxury Apartment</title>
+    <!-- Sử dụng Bootstrap 5 cho giao diện hiện đại -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Inter', sans-serif; }
+        .register-container { max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .btn-primary { background-color: #0d6efd; border: none; padding: 12px; font-weight: 600; }
+        .form-label { font-weight: 500; }
+        .password-requirements { font-size: 0.8rem; margin-top: 10px; padding: 12px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; }
+        .requirement { color: #dc3545; transition: all 0.3s; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .requirement.valid { color: #198754; }
+        .requirement i { font-size: 0.8rem; width: 15px; text-align: center; }
+        .is-invalid { border-color: #dc3545 !important; }
+        .invalid-feedback { display: block; font-size: 0.8rem; color: #dc3545; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="register-container">
+        <h2 class="text-center mb-4">Đăng ký cư dân</h2>
+        <p class="text-center text-muted mb-4">Vui lòng điền thông tin chính xác để được phê duyệt</p>
+
+        <!-- Hiển thị thông báo lỗi từ Backend -->
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <span th:text="${error}">Thông báo lỗi ở đây</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <form id="registerForm" th:action="@{/auth/register}" th:object="${registrationRequest}" method="POST">
+            <!-- Họ và tên -->
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Họ và tên</label>
+                <input type="text" class="form-control" id="fullName" th:field="*{fullName}" required placeholder="Nguyễn Văn A">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+
+            <!-- Số điện thoại -->
+            <div class="mb-3">
+                <label for="phone" class="form-label">Số điện thoại</label>
+                <input type="tel" class="form-control" id="phone" th:field="*{phone}" required placeholder="Ví dụ: 0967 136 204">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                <div id="phoneError" class="invalid-feedback" style="display:none;">SĐT Việt Nam không hợp lệ (10 số, đầu 03, 05, 07, 08, 09)</div>
+            </div>
+
+            <!-- CCCD -->
+            <div class="mb-3">
+                <label for="identityCard" class="form-label">Số CCCD (12 chữ số)</label>
+                <input type="text" class="form-control" id="identityCard" th:field="*{identityCard}" required placeholder="Số định danh cá nhân">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('identityCard')}" th:errors="*{identityCard}"></div>
+                <div id="idError" class="text-danger small mt-1" style="display:none;">CCCD phải đủ 12 chữ số!</div>
+            </div>
+
+            <!-- Mã căn hộ -->
+            <div class="mb-3">
+                <label for="roomNumber" class="form-label">Số phòng</label>
+                <input type="text" class="form-control" id="roomNumber" th:field="*{roomNumber}" required placeholder="Ví dụ: A-12-08">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('roomNumber')}" th:errors="*{roomNumber}"></div>
+            </div>
+
+            <hr>
+
+            <!-- Mật khẩu -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <input type="password" class="form-control" id="password" th:field="*{password}" required placeholder="Nhập mật khẩu an toàn">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                
+                <!-- Password Requirements List -->
+                <div class="password-requirements" id="passwordRequirements">
+                    <div class="requirement" id="req-length"><i class="fas fa-times"></i> Tối thiểu 8 ký tự</div>
+                    <div class="requirement" id="req-upper"><i class="fas fa-times"></i> Ít nhất 1 chữ hoa</div>
+                    <div class="requirement" id="req-lower"><i class="fas fa-times"></i> Ít nhất 1 chữ thường</div>
+                    <div class="requirement" id="req-number"><i class="fas fa-times"></i> Ít nhất 1 chữ số</div>
+                    <div class="requirement" id="req-special"><i class="fas fa-times"></i> Ít nhất 1 ký tự đặc biệt (@, #, $, !, %)</div>
+                </div>
+            </div>
+
+            <!-- Xác nhận mật khẩu -->
+            <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                <input type="password" class="form-control" id="confirmPassword" th:field="*{confirmPassword}" required placeholder="Nhập lại mật khẩu">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3" id="submitBtn">
+                <i class="fas fa-user-plus me-2"></i> Đăng ký ngay
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p>Đã có tài khoản? <a th:href="@{/auth/login}" class="text-decoration-none">Đăng nhập</a></p>
+            <a th:href="@{/}" class="text-muted small text-decoration-none">Quay lại trang chủ</a>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript Validate Client-side -->
+<script>
+    const passwordInput = document.getElementById('password');
+    const phoneInput = document.getElementById('phone');
+    const submitBtn = document.getElementById('submitBtn');
+    const phoneError = document.getElementById('phoneError');
+    
+    const requirements = {
+        length: { el: document.getElementById('req-length'), regex: /.{8,}/ },
+        upper: { el: document.getElementById('req-upper'), regex: /[A-Z]/ },
+        lower: { el: document.getElementById('req-lower'), regex: /[a-z]/ },
+        number: { el: document.getElementById('req-number'), regex: /\d/ },
+        special: { el: document.getElementById('req-special'), regex: /[@#$%!%]/ }
+    };
+
+    // Luxury UX: Tự động định dạng SĐT khi nhập
+    phoneInput.addEventListener('input', function(e) {
+        let x = e.target.value.replace(/\D/g, '').match(/(\d{0,4})(\d{0,3})(\d{0,3})/);
+        e.target.value = !x[2] ? x[1] : x[1] + ' ' + x[2] + (x[3] ? ' ' + x[3] : '');
+        validateForm();
+    });
+
+    // Kiểm tra SĐT khi người dùng rời ô nhập (onblur)
+    phoneInput.addEventListener('blur', function() {
+        const rawPhone = this.value.replace(/\s/g, '');
+        const phonePattern = /^(03|05|07|08|09)\d{8}$/;
+        
+        if (rawPhone && !phonePattern.test(rawPhone)) {
+            phoneError.style.display = 'block';
+            this.classList.add('is-invalid');
+        } else {
+            phoneError.style.display = 'none';
+            this.classList.remove('is-invalid');
+        }
+    });
+
+    function validatePassword() {
+        const value = passwordInput.value;
+        let allValid = true;
+
+        for (const key in requirements) {
+            const req = requirements[key];
+            const isValid = req.regex.test(value);
+            
+            if (isValid) {
+                req.el.classList.add('valid');
+                req.el.querySelector('i').className = 'fas fa-check';
+            } else {
+                req.el.classList.remove('valid');
+                req.el.querySelector('i').className = 'fas fa-times';
+                allValid = false;
+            }
+        }
+        return allValid;
+    }
+
+    function validateForm() {
+        const isPasswordValid = validatePassword();
+        const rawPhone = phoneInput.value.replace(/\s/g, '');
+        const isPhoneValid = /^(03|05|07|08|09)\d{8}$/.test(rawPhone);
+        
+        submitBtn.disabled = !(isPasswordValid && isPhoneValid);
+    }
+
+    passwordInput.addEventListener('input', validateForm);
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        // Loại bỏ khoảng trắng trong SĐT trước khi gửi lên server
+        phoneInput.value = phoneInput.value.replace(/\s/g, '');
+        
+        const idCard = document.getElementById('identityCard').value;
+        const idError = document.getElementById('idError');
+        const idPattern = /^\d{12}$/;
+        
+        if (!idPattern.test(idCard)) {
+            e.preventDefault();
+            idError.style.display = 'block';
+            document.getElementById('identityCard').classList.add('is-invalid');
+            return false;
+        }
+    });
+
+    // Initial check
+    validateForm();
+
+    // CCCD logic
+    document.getElementById('identityCard').addEventListener('input', function() {
+        if (this.value.length === 12) {
+            document.getElementById('idError').style.display = 'none';
+            this.classList.remove('is-invalid');
+        }
+    });
+</script>
+
+</body>
+</html>

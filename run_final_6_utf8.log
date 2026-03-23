@@ -1,0 +1,205 @@
+﻿.\mvnw.cmd : WARNING: A 
+restricted method in 
+java.lang.System has been 
+called
+At line:1 char:1
++ .\mvnw.cmd clean 
+spring-boot:run > 
+run_final_6.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : 
+    NotSpecified: (WARNING:   
+  A rest...has been called:   
+ String) [], RemoteExcepti    
+on
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+WARNING: 
+java.lang.System::load has 
+been called by org.fusesource.
+jansi.internal.JansiLoader in 
+an unnamed module (file:/C:/Us
+ers/HP/.m2/wrapper/dists/apach
+e-maven-3.9.6/0f95e7798d182e33
+71f3fee6d8202d3a56e6d71dfd3a24
+02139882ef2fbe7476/lib/jansi-2
+.4.0.jar)
+WARNING: Use --enable-native-a
+ccess=ALL-UNNAMED to avoid a 
+warning for callers in this 
+module
+WARNING: Restricted methods 
+will be blocked in a future 
+release unless native access 
+is enabled
+
+WARNING: A terminally 
+deprecated method in 
+sun.misc.Unsafe has been 
+called
+WARNING: sun.misc.Unsafe::obje
+ctFieldOffset has been called 
+by com.google.common.util.conc
+urrent.AbstractFuture$UnsafeAt
+omicHelper (file:/C:/Users/HP/
+.m2/wrapper/dists/apache-maven
+-3.9.6/0f95e7798d182e3371f3fee
+6d8202d3a56e6d71dfd3a240213988
+2ef2fbe7476/lib/guava-32.0.1-j
+re.jar)
+WARNING: Please consider 
+reporting this to the 
+maintainers of class com.googl
+e.common.util.concurrent.Abstr
+actFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::obje
+ctFieldOffset will be removed 
+in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< KiemThu:Nhom3_Zoo >--------------------------
+[INFO] Building Nhom3_Zoo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ Nhom3_Zoo ---
+[INFO] Deleting D:\WebsiteQLCUDANCHUNGCU-develop\WebsiteQLCUDANCHUNGCU-develop\target
+[INFO] 
+[INFO] >>> spring-boot:3.4.2:run (default-cli) > test-compile @ Nhom3_Zoo >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Nhom3_Zoo ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 35 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Nhom3_Zoo ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 46 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Nhom3_Zoo ---
+[INFO] skip non existing resourceDirectory D:\WebsiteQLCUDANCHUNGCU-develop\WebsiteQLCUDANCHUNGCU-develop\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Nhom3_Zoo ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] <<< spring-boot:3.4.2:run (default-cli) < test-compile @ Nhom3_Zoo <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.4.2:run (default-cli) @ Nhom3_Zoo ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-03-23T14:40:02.938+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] KiemThu.Nhom3_Zoo.Nhom3ZooApplication    : Starting Nhom3ZooApplication using Java 25.0.2 with PID 22152 (D:\WebsiteQLCUDANCHUNGCU-develop\WebsiteQLCUDANCHUNGCU-develop\target\classes started by HP in D:\WebsiteQLCUDANCHUNGCU-develop\WebsiteQLCUDANCHUNGCU-develop)
+2026-03-23T14:40:02.942+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] KiemThu.Nhom3_Zoo.Nhom3ZooApplication    : The following 1 profile is active: "local"
+2026-03-23T14:40:03.008+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-23T14:40:03.008+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-23T14:40:03.879+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-23T14:40:04.012+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 109 ms. Found 9 JPA repository interfaces.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/HP/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.34/tomcat-embed-core-10.1.34.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-23T14:40:04.623+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-23T14:40:04.639+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-23T14:40:04.639+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-03-23T14:40:04.689+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-23T14:40:04.690+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1680 ms
+2026-03-23T14:40:04.853+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-23T14:40:04.903+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-03-23T14:40:04.930+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-23T14:40:05.187+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-23T14:40:05.208+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-23T14:40:05.323+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2897cdc1
+2026-03-23T14:40:05.325+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-23T14:40:05.398+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.4.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-23T14:40:06.272+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: alter table feedback_messages drop foreign key FKdsbsyokyoki2dtetd2y65889f
+Hibernate: alter table feedback_messages drop foreign key FKxguq0fkwedcydccdjhcuifwj
+Hibernate: alter table feedback_replies drop foreign key FKsdu6irhjj761gqal0am2ttr3s
+Hibernate: alter table feedbacks drop foreign key FK7tstvnlcpf2w0qfgrwha931oq
+Hibernate: alter table invoices drop foreign key FK7lccvtt6y0onp9e8fd3pqf2a9
+Hibernate: alter table invoices drop foreign key FKl97x2bloi4vesrw985f7t0xmp
+Hibernate: alter table residents drop foreign key FKgq3b1iv87p9nhnpvw6yrbwj14
+Hibernate: alter table residents drop foreign key FKg38luqcgm3qqs0s9lgjdfl9ov
+Hibernate: drop table if exists announcements
+Hibernate: drop table if exists apartments
+Hibernate: drop table if exists feedback_messages
+Hibernate: drop table if exists feedback_replies
+Hibernate: drop table if exists feedbacks
+Hibernate: drop table if exists invoices
+Hibernate: drop table if exists registration_requests
+Hibernate: drop table if exists residents
+Hibernate: drop table if exists users
+Hibernate: create table announcements (announcement_id bigint not null auto_increment, created_at datetime(6), content TEXT not null, title varchar(255) not null, primary key (announcement_id)) engine=InnoDB
+Hibernate: create table apartments (area decimal(5,2), floor integer not null, apartment_id bigint not null auto_increment, room_number varchar(255) not null, status varchar(255) not null, primary key (apartment_id)) engine=InnoDB
+Hibernate: create table feedback_messages (created_at datetime(6), feedback_id bigint, message_id bigint not null auto_increment, sender_id bigint, content TEXT not null, primary key (message_id)) engine=InnoDB
+Hibernate: create table feedback_replies (is_read bit, created_at datetime(6), feedback_id bigint not null, reply_id bigint not null auto_increment, message TEXT not null, sender_name varchar(255), sender_role enum ('ADMIN','RESIDENT') not null, primary key (reply_id)) engine=InnoDB
+Hibernate: create table feedbacks (is_anonymous bit, rating integer, created_at datetime(6), feedback_id bigint not null auto_increment, resident_id bigint, updated_at datetime(6), admin_note TEXT, category varchar(255) not null, content TEXT not null, image_url varchar(255), rating_comment TEXT, title varchar(255) not null, status enum ('DONE','PENDING','PROCESSING'), primary key (feedback_id)) engine=InnoDB
+Hibernate: create table invoices (amount decimal(38,2) not null, billing_month integer not null, billing_year integer not null, electricity_new integer, electricity_old integer, electricity_price decimal(38,2), service_fee decimal(38,2), water_new integer, water_old integer, water_price decimal(38,2), apartment_id bigint, created_at datetime(6), invoice_id bigint not null auto_increment, payment_date datetime(6), resident_id bigint, status enum ('PAID','UNPAID'), type enum ('ELECTRICITY','PARKING','SERVICE','WATER') not null, primary key (invoice_id)) engine=InnoDB
+Hibernate: create table registration_requests (created_at datetime(6), request_id bigint not null auto_increment, full_name varchar(255) not null, identity_card varchar(255) not null, password varchar(255) not null, phone varchar(255) not null, room_number varchar(255) not null, status varchar(255) not null, primary key (request_id)) engine=InnoDB
+Hibernate: create table residents (is_owner bit, apartment_id bigint, resident_id bigint not null auto_increment, user_id bigint, apartment_number varchar(255), email varchar(255), full_name varchar(255) not null, identity_card varchar(255) not null, phone varchar(255) not null, primary key (resident_id)) engine=InnoDB
+Hibernate: create table users (status integer not null, user_id bigint not null auto_increment, password varchar(255) not null, role varchar(255) not null, username varchar(255) not null, primary key (user_id)) engine=InnoDB
+Hibernate: alter table apartments add constraint UKac086b0m3xmm3tpjhkdn8jmym unique (room_number)
+Hibernate: alter table residents add constraint UKjsbnl61x7x3uqnnwd26akee7x unique (user_id)
+Hibernate: alter table residents add constraint UKjd1ouxhotegd8y7lnn7gvr2p7 unique (identity_card)
+Hibernate: alter table residents add constraint UKu79fjihk9y8ffvl02mgf5u93 unique (phone)
+Hibernate: alter table users add constraint UKr43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: alter table feedback_messages add constraint FKdsbsyokyoki2dtetd2y65889f foreign key (feedback_id) references feedbacks (feedback_id)
+Hibernate: alter table feedback_messages add constraint FKxguq0fkwedcydccdjhcuifwj foreign key (sender_id) references users (user_id)
+Hibernate: alter table feedback_replies add constraint FKsdu6irhjj761gqal0am2ttr3s foreign key (feedback_id) references feedbacks (feedback_id)
+Hibernate: alter table feedbacks add constraint FK7tstvnlcpf2w0qfgrwha931oq foreign key (resident_id) references residents (resident_id)
+Hibernate: alter table invoices add constraint FK7lccvtt6y0onp9e8fd3pqf2a9 foreign key (apartment_id) references apartments (apartment_id)
+Hibernate: alter table invoices add constraint FKl97x2bloi4vesrw985f7t0xmp foreign key (resident_id) references residents (resident_id)
+Hibernate: alter table residents add constraint FKgq3b1iv87p9nhnpvw6yrbwj14 foreign key (apartment_id) references apartments (apartment_id)
+Hibernate: alter table residents add constraint FKg38luqcgm3qqs0s9lgjdfl9ov foreign key (user_id) references users (user_id)
+2026-03-23T14:40:07.417+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-23T14:40:07.790+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-23T14:40:08.542+07:00  WARN 22152 --- [Nhom3_Zoo] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-23T14:40:08.565+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-03-23T14:40:08.619+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-03-23T14:40:09.046+07:00  WARN 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : Unable to start LiveReload server
+2026-03-23T14:40:09.067+07:00  WARN 22152 --- [Nhom3_Zoo] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-03-23T14:40:09.068+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-23T14:40:09.070+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-23T14:40:09.078+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-23T14:40:09.088+07:00  INFO 22152 --- [Nhom3_Zoo] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-23T14:40:09.100+07:00 ERROR 22152 --- [Nhom3_Zoo] [  restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.311 s
+[INFO] Finished at: 2026-03-23T14:40:09+07:00
+[INFO] ------------------------------------------------------------------------

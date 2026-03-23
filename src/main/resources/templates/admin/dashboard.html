@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Luxury Apartment</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('dashboard')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Thống kê tổng quan</h1>
+                    <p id="pageSubtitle">Xem tình hình hoạt động của chung cư</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Tìm kiếm..." id="searchInput">
+                    </div>
+                    <button class="btn-notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="btn-refresh" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard-page">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #2A7B9C, #4A9FC1)">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-residents">...</h3>
+                                <p>Tổng cư dân</p>
+                                <span class="stat-trend positive">
+                                    <i class="fas fa-database"></i> Thời gian thực
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #27AE60, #2ECC71)">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-empty">...</h3>
+                                <p>Căn hộ còn trống</p>
+                                <span class="stat-trend">
+                                    <i class="fas fa-building"></i> Thống kê hệ thống
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #F39C12, #F1C40F)">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-unpaid" style="font-size:1.1rem">...</h3>
+                                <p>Tổng nợ chưa thanh toán</p>
+                                <span class="stat-trend negative">
+                                    <i class="fas fa-exclamation-triangle"></i> Cần xử lý
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #E74C3C, #C0392B)">
+                                <i class="fas fa-comment-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-feedbacks">...</h3>
+                                <p>Phản ánh chờ xử lý</p>
+                                <span class="stat-trend">
+                                    <i class="fas fa-hourglass-half"></i> Chờ xử lý
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <!-- Pie: Tỷ lệ căn hộ -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-pie me-2 text-primary"></i>Tỷ lệ căn hộ</h3>
+                                <span class="badge bg-primary bg-opacity-10 text-primary" id="pie-total-label">Đang tải...</span>
+                            </div>
+                            <div class="chart-container" style="position:relative; max-height:280px; display:flex; align-items:center; justify-content:center;">
+                                <canvas id="apartmentPieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Bar: Doanh thu 6 tháng -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-bar me-2 text-success"></i>Doanh thu 6 tháng gần nhất</h3>
+                                <span class="badge bg-success bg-opacity-10 text-success">Hóa đơn đã thanh toán</span>
+                            </div>
+                            <div class="chart-container" style="position:relative; max-height:280px;">
+                                <canvas id="revenueBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="recent-activities">
+                        <h3>Hoạt động gần đây</h3>
+                        <div class="activity-list">
+                            <div class="activity-item" th:each="activity : ${recentActivities}">
+                                <div class="activity-icon" th:classappend="${activity.type}">
+                                    <i th:class="${activity.icon}"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p th:text="${activity.description}"></p>
+                                    <span th:text="${activity.time}"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Requests Page -->
+                <div class="page" id="requests-page">
+                    <div class="page-header">
+                        <h2>Danh sách yêu cầu đăng ký</h2>
+                        <div class="header-filters">
+                            <select class="form-select" id="statusFilter">
+                                <option value="PENDING">Đang chờ</option>
+                                <option value="APPROVED">Đã duyệt</option>
+                                <option value="REJECTED">Đã từ chối</option>
+                                <option value="ALL">Tất cả</option>
+                            </select>
+                            <button class="btn-export" onclick="exportRequests()">
+                                <i class="fas fa-download"></i> Xuất Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pending Requests Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Họ và tên</th>
+                                    <th>Số điện thoại</th>
+                                    <th>CCCD</th>
+                                    <th>Mã căn hộ</th>
+                                    <th>Ngày đăng ký</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <tr th:each="request : ${pendingRequests}">
+                                    <td th:text="${request.requestId}">1</td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <span th:text="${request.fullName}">Nguyễn Văn A</span>
+                                        </div>
+                                    </td>
+                                    <td th:text="${request.phone}">0901234567</td>
+                                    <td th:text="${request.identityCard}">123456789</td>
+                                    <td>
+                                        <span class="room-badge" th:text="${request.roomNumber}">A-10-05</span>
+                                    </td>
+                                    <td th:text="${#temporals.format(request.createdAt, 'dd/MM/yyyy')}">15/03/2024</td>
+                                    <td>
+                                        <span class="status-badge pending" th:if="${request.status == 'PENDING'}">Chờ duyệt</span>
+                                        <span class="status-badge approved" th:if="${request.status == 'APPROVED'}">Đã duyệt</span>
+                                        <span class="status-badge rejected" th:if="${request.status == 'REJECTED'}">Từ chối</span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" th:if="${request.status == 'PENDING'}">
+                                            <button class="btn-approve" 
+                                                    th:onclick="'approveRequest(' + ${request.requestId} + ')'"
+                                                    data-bs-toggle="tooltip" title="Duyệt yêu cầu">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn-reject" 
+                                                    th:onclick="'rejectRequest(' + ${request.requestId} + ')'"
+                                                    data-bs-toggle="tooltip" title="Từ chối yêu cầu">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="btn-view" 
+                                                    th:onclick="'viewRequestDetails(' + ${request.requestId} + ')'"
+                                                    data-bs-toggle="tooltip" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <span th:if="${request.status != 'PENDING'}" class="text-muted">
+                                            Đã xử lý
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container">
+                        <div class="pagination-info">
+                            Hiển thị <span id="startRecord">1</span> - <span id="endRecord">10</span> của <span id="totalRecords" th:text="${totalRequests}">0</span> yêu cầu
+                        </div>
+                        <div class="pagination">
+                            <button class="page-btn" disabled>&laquo;</button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn">&raquo;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoices Page -->
+                <div class="page" id="invoices-page">
+                    <div class="page-header">
+                        <h2>Quản lý hóa đơn</h2>
+                        <button class="btn-create" onclick="createInvoice()">
+                            <i class="fas fa-plus"></i> Tạo hóa đơn mới
+                        </button>
+                    </div>
+                    <!-- Invoice content will be loaded dynamically -->
+                </div>
+
+                <!-- Feedbacks Page -->
+                <div class="page" id="feedbacks-page">
+                    <div class="page-header">
+                        <h2>Phản ánh của cư dân</h2>
+                        <select class="form-select" style="width: 200px;">
+                            <option>Tất cả trạng thái</option>
+                            <option>Đang chờ</option>
+                            <option>Đang xử lý</option>
+                            <option>Hoàn thành</option>
+                        </select>
+                    </div>
+                    <!-- Feedback content will be loaded dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div class="modal fade" id="requestDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi tiết yêu cầu đăng ký</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="requestDetailsBody">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalTitle">Xác nhận</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody">
+                    Bạn có chắc chắn muốn thực hiện thao tác này?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" id="confirmActionBtn">Xác nhận</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong class="me-auto">Thông báo</strong>
+                <small>vừa xong</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Thao tác thành công!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script th:src="@{/js/admin.js}"></script>
+
+    <script>
+    // ============================================================
+    // Dashboard: Load stats cards & charts via AJAX
+    // ============================================================
+    (function () {
+
+        /** Helpers */
+        function setText(id, value) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        // ---------- 1. Stats cards ----------
+        function loadStats() {
+            fetch('/api/admin/stats', { credentials: 'same-origin' })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (d) {
+                    setText('stat-residents', d.totalResidents);
+                    setText('stat-empty',     d.emptyApartments);
+                    setText('stat-unpaid',    d.unpaidAmountFormatted);
+                    setText('stat-feedbacks', d.pendingFeedbacks);
+                })
+                .catch(function (err) {
+                    console.error('Stats load error:', err);
+                    ['stat-residents','stat-empty','stat-unpaid','stat-feedbacks']
+                        .forEach(function(id){ setText(id, '—'); });
+                });
+        }
+
+        // ---------- 2. Charts ----------
+        var pieChart = null;
+        var barChart = null;
+
+        function loadCharts() {
+            fetch('/api/admin/charts', { credentials: 'same-origin' })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (d) {
+                    renderPie(d.apartmentPie);
+                    renderBar(d.revenueBar);
+                })
+                .catch(function (err) {
+                    console.error('Charts load error:', err);
+                });
+        }
+
+        function renderPie(data) {
+            var total = (data.values[0] || 0) + (data.values[1] || 0);
+            var label = document.getElementById('pie-total-label');
+            if (label) label.textContent = 'Tổng: ' + total + ' căn hộ';
+
+            var ctx = document.getElementById('apartmentPieChart').getContext('2d');
+            if (pieChart) pieChart.destroy();
+            pieChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.values,
+                        backgroundColor: ['#0ea5e9', '#f59e0b'],
+                        borderColor: ['#fff', '#fff'],
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 16 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var pct = total > 0 ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+                                    return ' ' + ctx.label + ': ' + ctx.parsed + ' (' + pct + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderBar(data) {
+            var ctx = document.getElementById('revenueBarChart').getContext('2d');
+            if (barChart) barChart.destroy();
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Doanh thu (VNĐ)',
+                        data: data.values,
+                        backgroundColor: 'rgba(14,165,233,0.75)',
+                        borderColor: '#0284c7',
+                        borderWidth: 2,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(v) {
+                                    if (v >= 1000000) return (v / 1000000).toFixed(1) + 'M';
+                                    if (v >= 1000)    return (v / 1000).toFixed(0) + 'K';
+                                    return v;
+                                }
+                            },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    return ' ' + Number(ctx.parsed.y).toLocaleString('vi-VN') + ' VNĐ';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ---------- 3. Refresh button ----------
+        function refreshData() {
+            loadStats();
+            loadCharts();
+        }
+        window.refreshData = refreshData;  // expose for onclick
+
+        // ---------- 4. Boot ----------
+        loadStats();
+        loadCharts();
+    })();
+    </script>
+</body>
+</html>
