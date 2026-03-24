@@ -24,7 +24,6 @@ public class AdminService {
     private final FeedbackMessageRepository feedbackMessageRepository;
     private final InvoiceRepository invoiceRepository;
     private final PasswordEncoder passwordEncoder;
-    private final AuditLogService auditLogService;
 
     public java.util.List<RegistrationRequest> getPendingRegistrations() {
         return registrationRequestRepository.findByStatus("PENDING");
@@ -120,7 +119,7 @@ public class AdminService {
      * Toàn bộ giao dịch sẽ rollback nếu bất kỳ bước nào thất bại.
      */
     @Transactional
-    public void approveRegistration(Long requestId, String adminName) {
+    public void approveRegistration(Long requestId) {
 
         // 1. Tìm và kiểm tra yêu cầu đăng ký
         RegistrationRequest request = registrationRequestRepository.findById(requestId)
@@ -165,7 +164,6 @@ public class AdminService {
         resident.setApartmentNumber(request.getRoomNumber());
         resident.setUser(user);
         resident.setOwner(true);
-        resident.setResidentStatus(Resident.ResidentStatus.ACTIVE);
         residentRepository.save(resident);
 
         // 7. *** CẬP NHẬT TRẠNG THÁI CĂN HỘ THÀNH "OCCUPIED" ***
@@ -175,16 +173,13 @@ public class AdminService {
         // 8. Cập nhật trạng thái yêu cầu đăng ký thành "APPROVED"
         request.setStatus("APPROVED");
         registrationRequestRepository.save(request);
-
-        auditLogService.saveLog(adminName, "REGISTRATION_APPROVE",
-                "Phê duyệt đăng ký: " + request.getFullName() + " — " + request.getPhone() + " — căn " + request.getRoomNumber());
     }
 
     /**
      * Từ chối yêu cầu đăng ký
      */
     @Transactional
-    public void rejectRegistration(Long requestId, String adminName) {
+    public void rejectRegistration(Long requestId) {
         RegistrationRequest request = registrationRequestRepository.findById(requestId)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy yêu cầu đăng ký với ID: " + requestId));
 
@@ -194,8 +189,5 @@ public class AdminService {
 
         request.setStatus("REJECTED");
         registrationRequestRepository.save(request);
-
-        auditLogService.saveLog(adminName, "REGISTRATION_REJECT",
-                "Từ chối đăng ký: " + request.getFullName() + " — " + request.getPhone());
     }
 }
