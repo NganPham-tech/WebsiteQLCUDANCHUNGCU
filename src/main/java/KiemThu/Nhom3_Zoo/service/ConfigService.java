@@ -1,6 +1,8 @@
 package KiemThu.Nhom3_Zoo.service;
 
+import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.SystemConfig;
+import KiemThu.Nhom3_Zoo.repository.InvoiceRepository;
 import KiemThu.Nhom3_Zoo.repository.SystemConfigRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,9 +13,11 @@ import java.util.List;
 public class ConfigService {
 
     private final SystemConfigRepository configRepository;
+    private final InvoiceRepository invoiceRepository;
 
-    public ConfigService(SystemConfigRepository configRepository) {
+    public ConfigService(SystemConfigRepository configRepository, InvoiceRepository invoiceRepository) {
         this.configRepository = configRepository;
+        this.invoiceRepository = invoiceRepository;
     }
 
     public List<SystemConfig> getAllConfigs() {
@@ -26,6 +30,34 @@ public class ConfigService {
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy cấu hình: " + key));
         config.setConfigValue(value);
         configRepository.save(config);
+
+        // Cập nhật lại tất cả hóa đơn chưa thanh toán theo giá mới
+        updateUnpaidInvoices(key, value);
+    }
+
+    private void updateUnpaidInvoices(String key, BigDecimal newValue) {
+        List<Invoice> unpaidInvoices = invoiceRepository.findByStatusOrderByBillingYearDescBillingMonthDesc(Invoice.InvoiceStatus.UNPAID);
+        
+        for (Invoice invoice : unpaidInvoices) {
+            boolean changed = false;
+            
+            // So khớp với key để cập nhật từng loại giá cụ thể
+            if ("ELECTRICITY_PRICE".equals(key) || "ELECTRICITY".equals(key)) {
+                invoice.setElectricityPrice(newValue);
+                changed = true;
+            } else if ("WATER_PRICE".equals(key) || "WATER".equals(key)) {
+                invoice.setWaterPrice(newValue);
+                changed = true;
+            } else if ("SERVICE_FEE_PRICE".equals(key) || "SERVICE_FEE".equals(key)) {
+                invoice.setServiceFee(newValue);
+                changed = true;
+            }
+
+            if (changed) {
+                invoice.calculateAmount();
+                invoiceRepository.save(invoice);
+            }
+        }
     }
 
     public BigDecimal getElectricityPrice() {

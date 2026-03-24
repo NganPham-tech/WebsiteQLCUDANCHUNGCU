@@ -23,13 +23,16 @@ public class InvoiceController {
     private final InvoiceService invoiceService;
     private final ResidentService residentService;
     private final ApartmentRepository apartmentRepository;
+    private final KiemThu.Nhom3_Zoo.service.ConfigService configService;
 
     public InvoiceController(InvoiceService invoiceService, 
                              ResidentService residentService, 
-                             ApartmentRepository apartmentRepository) {
+                             ApartmentRepository apartmentRepository,
+                             KiemThu.Nhom3_Zoo.service.ConfigService configService) {
         this.invoiceService = invoiceService;
         this.residentService = residentService;
         this.apartmentRepository = apartmentRepository;
+        this.configService = configService;
     }
 
     // ======================== ADMIN ========================
@@ -67,10 +70,10 @@ public class InvoiceController {
                 .toList();
         model.addAttribute("apartments", apartments);
 
-        // Giá mặc định
-        model.addAttribute("defaultElectricityPrice", new BigDecimal("3500"));
-        model.addAttribute("defaultWaterPrice", new BigDecimal("15000"));
-        model.addAttribute("defaultServiceFee", new BigDecimal("500000"));
+        // Giá mặc định từ cấu hình hệ thống
+        model.addAttribute("defaultElectricityPrice", configService.getElectricityPrice());
+        model.addAttribute("defaultWaterPrice", configService.getWaterPrice());
+        model.addAttribute("defaultServiceFee", configService.getServiceFeePrice());
 
         // Tháng/năm hiện tại
         LocalDate now = LocalDate.now();
@@ -112,6 +115,7 @@ public class InvoiceController {
             invoice.setWaterNew(waterNew);
             invoice.setWaterPrice(waterPrice);
             invoice.setServiceFee(serviceFee);
+            invoice.setType(Invoice.InvoiceType.SERVICE); // Mặc định cho hóa đơn tổng hợp
 
             invoiceService.createInvoice(invoice);
             redirectAttributes.addFlashAttribute("success", "Tạo hóa đơn thành công!");

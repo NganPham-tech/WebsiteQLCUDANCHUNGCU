@@ -75,10 +75,16 @@ public class InvoiceService {
 
         invoice.setResident(resident);
 
-        // Lấy giá từ cấu hình hệ thống hiện tại
-        invoice.setElectricityPrice(configService.getElectricityPrice());
-        invoice.setWaterPrice(configService.getWaterPrice());
-        invoice.setServiceFee(configService.getServiceFeePrice());
+        // Lấy giá từ cấu hình hệ thống hiện tại nếu chưa có sẵn
+        if (invoice.getElectricityPrice() == null) {
+            invoice.setElectricityPrice(configService.getElectricityPrice());
+        }
+        if (invoice.getWaterPrice() == null) {
+            invoice.setWaterPrice(configService.getWaterPrice());
+        }
+        if (invoice.getServiceFee() == null) {
+            invoice.setServiceFee(configService.getServiceFeePrice());
+        }
 
         // Tính tổng tiền
         invoice.calculateAmount();
