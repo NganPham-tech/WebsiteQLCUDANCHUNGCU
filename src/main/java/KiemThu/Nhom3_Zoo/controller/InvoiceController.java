@@ -26,6 +26,7 @@ public class InvoiceController {
     private final ResidentService residentService;
     private final ApartmentRepository apartmentRepository;
     private final AuditLogService auditLogService;
+    private final java.util.Map<String, Object> responseMap = new java.util.HashMap<>();
 
     // ======================== ADMIN ========================
 
@@ -145,6 +146,15 @@ public class InvoiceController {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/invoices";
+    }
+
+    /**
+     * API lấy chỉ số cũ (điện, nước) của căn hộ
+     */
+    @GetMapping("/admin/invoices/latest-indices/{apartmentId}")
+    @ResponseBody
+    public java.util.Map<String, Integer> getLatestIndices(@PathVariable Long apartmentId) {
+        return invoiceService.getLatestIndicesByApartment(apartmentId);
     }
 
     // ======================== RESIDENT ========================

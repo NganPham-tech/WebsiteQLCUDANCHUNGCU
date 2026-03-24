@@ -3,6 +3,7 @@ package KiemThu.Nhom3_Zoo.service;
 import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
+import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
 import KiemThu.Nhom3_Zoo.repository.InvoiceRepository;
 import KiemThu.Nhom3_Zoo.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +11,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -19,6 +22,26 @@ public class InvoiceService {
 
     private final InvoiceRepository invoiceRepository;
     private final ResidentRepository residentRepository;
+    private final ApartmentRepository apartmentRepository;
+
+    /**
+     * Lấy chỉ số mới nhất (điện, nước) của căn hộ
+     */
+    public Map<String, Integer> getLatestIndicesByApartment(Long apartmentId) {
+        Map<String, Integer> result = new HashMap<>();
+        result.put("electricityOld", 0);
+        result.put("waterOld", 0);
+
+        apartmentRepository.findById(apartmentId).ifPresent(apartment -> {
+            invoiceRepository.findFirstByApartmentOrderByBillingYearDescBillingMonthDesc(apartment)
+                    .ifPresent(lastInvoice -> {
+                        result.put("electricityOld", lastInvoice.getElectricityNew() != null ? lastInvoice.getElectricityNew() : 0);
+                        result.put("waterOld", lastInvoice.getWaterNew() != null ? lastInvoice.getWaterNew() : 0);
+                    });
+        });
+
+        return result;
+    }
 
     /**
      * Lấy tất cả hóa đơn (mới nhất trước)
