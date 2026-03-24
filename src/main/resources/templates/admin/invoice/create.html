@@ -112,7 +112,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Đơn giá (₫/kWh)</label>
-                                        <input type="number" name="electricityPrice" class="form-control" id="electricityPrice" th:value="${defaultElectricityPrice}" min="0" required oninput="calculatePreview()"/>
+                                        <input type="number" name="electricityPrice" class="form-control" id="electricityPrice" th:value="${defaultElectricityPrice}" min="0" required readonly style="background-color: #f1f5f9; cursor: not-allowed;" oninput="calculatePreview()"/>
                                     </div>
                                 </div>
 
@@ -129,7 +129,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Đơn giá (₫/m³)</label>
-                                        <input type="number" name="waterPrice" class="form-control" id="waterPrice" th:value="${defaultWaterPrice}" min="0" required oninput="calculatePreview()"/>
+                                        <input type="number" name="waterPrice" class="form-control" id="waterPrice" th:value="${defaultWaterPrice}" min="0" required readonly style="background-color: #f1f5f9; cursor: not-allowed;" oninput="calculatePreview()"/>
                                     </div>
                                 </div>
 
@@ -138,7 +138,7 @@
                                 <div class="row g-3 mb-4">
                                     <div class="col-md-6">
                                         <label class="form-label fw-500">Phí quản lý/dịch vụ (₫)</label>
-                                        <input type="number" name="serviceFee" class="form-control" id="serviceFee" th:value="${defaultServiceFee}" min="0" required oninput="calculatePreview()"/>
+                                        <input type="number" name="serviceFee" class="form-control" id="serviceFee" th:value="${defaultServiceFee}" min="0" required readonly style="background-color: #f1f5f9; cursor: not-allowed;" oninput="calculatePreview()"/>
                                     </div>
                                 </div>
 
