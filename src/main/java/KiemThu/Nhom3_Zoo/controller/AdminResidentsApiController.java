@@ -66,7 +66,7 @@ public class AdminResidentsApiController {
     public ResponseEntity<Map<String, Object>> approveRegistration(
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetails principal) {
-        adminService.approveRegistration(id, principal.getUsername());
+        adminService.approveRegistration(id);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("message", "Đã phê duyệt và cấp tài khoản cho cư dân thành công!");
         return ResponseEntity.ok(body);
@@ -76,7 +76,7 @@ public class AdminResidentsApiController {
     public ResponseEntity<Map<String, Object>> rejectRegistration(
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetails principal) {
-        adminService.rejectRegistration(id, principal.getUsername());
+        adminService.rejectRegistration(id);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("message", "Đã từ chối yêu cầu đăng ký.");
         return ResponseEntity.ok(body);
