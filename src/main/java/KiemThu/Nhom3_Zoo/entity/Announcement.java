@@ -21,4 +21,8 @@ public class Announcement {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(name = "publish_date")
+    private java.time.LocalDate publishDate = java.time.LocalDate.now();
+    
 }

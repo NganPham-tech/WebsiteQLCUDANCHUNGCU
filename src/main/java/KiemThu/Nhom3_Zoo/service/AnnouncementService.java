@@ -17,10 +17,14 @@ public class AnnouncementService {
         return announcementRepository.findAllByOrderByCreatedAtDesc();
     }
 
-    public Announcement createAnnouncement(String title, String content) {
+    public Announcement createAnnouncement(String title, String content, java.time.LocalDate publishDate) {
+        if (publishDate == null || publishDate.isBefore(java.time.LocalDate.now())) {
+            throw new IllegalArgumentException("Ngày đăng thông báo phải là ngày hiện tại hoặc tương lai.");
+        }
         Announcement announcement = new Announcement();
         announcement.setTitle(title);
         announcement.setContent(content);
+        announcement.setPublishDate(publishDate);
         return announcementRepository.save(announcement);
     }
 

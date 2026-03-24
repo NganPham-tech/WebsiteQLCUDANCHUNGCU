@@ -37,6 +37,12 @@
                             <label class="form-label fw-bold">Nội dung chi tiết</label>
                             <textarea class="form-control" name="content" rows="6" required></textarea>
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ngày đăng</label>
+                            <input type="date" class="form-control" name="publishDate" 
+                                   th:value="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" required>
+                            <div class="form-text">Ngày đăng phải là ngày hiện tại hoặc tương lai.</div>
+                        </div>
                         <button type="submit" class="btn btn-primary px-4 py-2"><i class="fas fa-paper-plane me-2"></i>Đăng thông báo</button>
                     </form>
                 </div>

@@ -29,8 +29,10 @@ public class AnnouncementController {
     }
 
     @PostMapping("/create")
-    public String createAnnouncement(@RequestParam String title, @RequestParam String content) {
-        announcementService.createAnnouncement(title, content);
+    public String createAnnouncement(@RequestParam String title, 
+                                     @RequestParam String content,
+                                     @RequestParam("publishDate") @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate publishDate) {
+        announcementService.createAnnouncement(title, content, publishDate);
         return "redirect:/admin/announcements?success";
     }
 }

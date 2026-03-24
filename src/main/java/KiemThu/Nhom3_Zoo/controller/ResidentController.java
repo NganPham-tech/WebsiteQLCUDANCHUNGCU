@@ -66,7 +66,7 @@ public class ResidentController {
         // Cập nhật trạng thái đã đọc
         feedbackService.markAllAdminRepliesAsReadByResident(resident);
         
-        model.addAttribute("feedbacks", residentService.getFeedbacksByResident(resident));
+        model.addAttribute("feedbacks", feedbackService.getFeedbacksByResident(resident));
         model.addAttribute("resident", resident);
         model.addAttribute("newFeedback", new Feedback());
         return "resident/feedbacks";
@@ -85,26 +85,9 @@ public class ResidentController {
             Resident resident = residentService.findByPhone(phone)
                     .orElseThrow(() -> new RuntimeException("Cư dân không tồn tại!"));
             
-            feedback.setResident(resident);
+            feedbackService.submitFeedback(resident, feedback.getTitle(), feedback.getCategory(), 
+                                         feedback.getContent(), feedback.getAnonymous(), imageFile);
             
-            // Xử lý ẩn danh
-            if (feedback.getAnonymous() == null) {
-                feedback.setAnonymous(false);
-            }
-
-            if (imageFile != null && !imageFile.isEmpty()) {
-                String fileName = UUID.randomUUID().toString() + "_" + imageFile.getOriginalFilename();
-                Path uploadPath = Paths.get("uploads/");
-                if (!Files.exists(uploadPath)) {
-                    Files.createDirectories(uploadPath);
-                }
-                try (InputStream inputStream = imageFile.getInputStream()) {
-                    Files.copy(inputStream, uploadPath.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
-                }
-                feedback.setImageUrl("/uploads/" + fileName);
-            }
-            
-            residentService.saveFeedback(feedback);
             redirectAttributes.addFlashAttribute("success", "Gửi phản ánh thành công!");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Lỗi: " + e.getMessage());
@@ -115,19 +98,10 @@ public class ResidentController {
     @PostMapping("/feedbacks/rate/{id}")
     public String rateFeedback(@PathVariable Long id, 
                                @RequestParam("rating") Integer rating,
-                               @RequestParam("ratingComment") String ratingComment,
+                               @RequestParam(value = "ratingComment", required = false) String ratingComment,
                                RedirectAttributes redirectAttributes) {
         try {
-            Feedback feedback = residentService.getFeedbackById(id)
-                    .orElseThrow(() -> new RuntimeException("Không tìm thấy phản ánh!"));
-            
-            if (feedback.getStatus() != Feedback.FeedbackStatus.DONE) {
-                throw new RuntimeException("Chỉ có thể đánh giá phản ánh đã hoàn thành!");
-            }
-
-            feedback.setRating(rating);
-            feedback.setRatingComment(ratingComment);
-            residentService.saveFeedback(feedback);
+            feedbackService.addRating(id, rating, ratingComment);
             redirectAttributes.addFlashAttribute("success", "Cảm ơn bạn đã đánh giá!");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Lỗi: " + e.getMessage());
@@ -182,4 +156,16 @@ public class ResidentController {
         }
         return "redirect:/resident/profile";
     }
+
+    @PostMapping("/feedbacks/reply")
+    public String residentReply(@RequestParam Long feedbackId, @RequestParam String message, Principal principal) {
+        if (principal == null) return "redirect:/auth/login";
+        
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy cư dân"));
+
+        feedbackService.addReply(feedbackId, message, FeedbackReply.SenderRole.RESIDENT, resident.getFullName());
+        return "redirect:/resident/feedbacks?openModal=" + feedbackId;
+    }
+
 }

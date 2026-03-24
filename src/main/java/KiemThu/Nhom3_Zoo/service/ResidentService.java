@@ -32,7 +32,7 @@ public class ResidentService {
     }
 
     public List<Announcement> getAllAnnouncements() {
-        return announcementRepository.findAllByOrderByCreatedAtDesc();
+        return announcementRepository.findAllByPublishDateLessThanEqualOrderByPublishDateDescCreatedAtDesc(java.time.LocalDate.now());
     }
 
     public Optional<Feedback> getLatestFeedback(Resident resident) {
@@ -44,6 +44,9 @@ public class ResidentService {
     }
 
     public void saveFeedback(Feedback feedback) {
+        if (feedback.getTitle() == null || feedback.getTitle().trim().length() < 5) {
+            throw new IllegalArgumentException("Tiêu đề phản ánh phải có ít nhất 5 ký tự.");
+        }
         feedbackRepository.save(feedback);
     }
 
