@@ -12,7 +12,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class AdminService {
 
     private final RegistrationRequestRepository registrationRequestRepository;
@@ -24,6 +23,26 @@ public class AdminService {
     private final FeedbackMessageRepository feedbackMessageRepository;
     private final InvoiceRepository invoiceRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public AdminService(RegistrationRequestRepository registrationRequestRepository,
+                        UserRepository userRepository,
+                        ResidentRepository residentRepository,
+                        ApartmentRepository apartmentRepository,
+                        FeedbackRepository feedbackRepository,
+                        AnnouncementRepository announcementRepository,
+                        FeedbackMessageRepository feedbackMessageRepository,
+                        InvoiceRepository invoiceRepository,
+                        PasswordEncoder passwordEncoder) {
+        this.registrationRequestRepository = registrationRequestRepository;
+        this.userRepository = userRepository;
+        this.residentRepository = residentRepository;
+        this.apartmentRepository = apartmentRepository;
+        this.feedbackRepository = feedbackRepository;
+        this.announcementRepository = announcementRepository;
+        this.feedbackMessageRepository = feedbackMessageRepository;
+        this.invoiceRepository = invoiceRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public java.util.List<RegistrationRequest> getPendingRegistrations() {
         return registrationRequestRepository.findByStatus("PENDING");

@@ -5,7 +5,6 @@ import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.service.AdminService;
 import KiemThu.Nhom3_Zoo.service.ApartmentService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -18,11 +17,15 @@ import java.util.Map;
 
 @Controller
 @RequestMapping("/admin/apartments")
-@RequiredArgsConstructor
 public class ApartmentController {
 
     private final ApartmentService apartmentService;
     private final AdminService adminService;
+
+    public ApartmentController(ApartmentService apartmentService, AdminService adminService) {
+        this.apartmentService = apartmentService;
+        this.adminService = adminService;
+    }
 
     @GetMapping
     public String viewApartmentsPage(

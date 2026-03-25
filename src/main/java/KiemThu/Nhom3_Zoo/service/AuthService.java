@@ -15,7 +15,6 @@ import java.math.BigDecimal;
  * Service xử lý các logic liên quan đến xác thực và đăng ký cư dân
  */
 @Service
-@RequiredArgsConstructor
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -23,6 +22,18 @@ public class AuthService {
     private final ApartmentRepository apartmentRepository;
     private final RegistrationRequestRepository registrationRequestRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public AuthService(UserRepository userRepository,
+                       ResidentRepository residentRepository,
+                       ApartmentRepository apartmentRepository,
+                       RegistrationRequestRepository registrationRequestRepository,
+                       PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.residentRepository = residentRepository;
+        this.apartmentRepository = apartmentRepository;
+        this.registrationRequestRepository = registrationRequestRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Transactional
     public void submitRegistration(RegistrationRequestDTO dto) {

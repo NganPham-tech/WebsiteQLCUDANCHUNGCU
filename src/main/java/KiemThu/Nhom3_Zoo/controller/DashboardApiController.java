@@ -1,7 +1,6 @@
 package KiemThu.Nhom3_Zoo.controller;
 
 import KiemThu.Nhom3_Zoo.service.AdminService;
-import KiemThu.Nhom3_Zoo.service.AuditLogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -19,12 +18,14 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/admin")
-@RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")
 public class DashboardApiController {
 
     private final AdminService adminService;
-    private final AuditLogService auditLogService;
+
+    public DashboardApiController(AdminService adminService) {
+        this.adminService = adminService;
+    }
 
     /**
      * Trả về 4 con số cho 4 thẻ thống kê.
@@ -72,16 +73,6 @@ public class DashboardApiController {
         data.put("revenueBar", bar);
 
         return ResponseEntity.ok(data);
-    }
-
-    /**
-     * 5 bản ghi nhật ký mới nhất cho khung "Hoạt động gần đây" (Dashboard).
-     */
-    @GetMapping("/audit/recent")
-    public ResponseEntity<Map<String, Object>> getRecentAuditLogs() {
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("items", auditLogService.findRecentFiveForDashboard());
-        return ResponseEntity.ok(body);
     }
 
     private String formatVnd(BigDecimal amount) {

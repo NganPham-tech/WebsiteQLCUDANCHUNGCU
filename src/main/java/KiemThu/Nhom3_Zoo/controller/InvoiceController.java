@@ -4,7 +4,6 @@ import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
 import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
-import KiemThu.Nhom3_Zoo.service.AuditLogService;
 import KiemThu.Nhom3_Zoo.service.InvoiceService;
 import KiemThu.Nhom3_Zoo.service.ResidentService;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +18,22 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Controller
-@RequiredArgsConstructor
 public class InvoiceController {
 
     private final InvoiceService invoiceService;
     private final ResidentService residentService;
     private final ApartmentRepository apartmentRepository;
-    private final AuditLogService auditLogService;
+    private final KiemThu.Nhom3_Zoo.service.ConfigService configService;
+
+    public InvoiceController(InvoiceService invoiceService, 
+                             ResidentService residentService, 
+                             ApartmentRepository apartmentRepository,
+                             KiemThu.Nhom3_Zoo.service.ConfigService configService) {
+        this.invoiceService = invoiceService;
+        this.residentService = residentService;
+        this.apartmentRepository = apartmentRepository;
+        this.configService = configService;
+    }
 
     // ======================== ADMIN ========================
 
@@ -62,10 +70,10 @@ public class InvoiceController {
                 .toList();
         model.addAttribute("apartments", apartments);
 
-        // Giá mặc định
-        model.addAttribute("defaultElectricityPrice", new BigDecimal("3500"));
-        model.addAttribute("defaultWaterPrice", new BigDecimal("15000"));
-        model.addAttribute("defaultServiceFee", new BigDecimal("500000"));
+        // Giá mặc định từ cấu hình hệ thống
+        model.addAttribute("defaultElectricityPrice", configService.getElectricityPrice());
+        model.addAttribute("defaultWaterPrice", configService.getWaterPrice());
+        model.addAttribute("defaultServiceFee", configService.getServiceFeePrice());
 
         // Tháng/năm hiện tại
         LocalDate now = LocalDate.now();
@@ -90,12 +98,8 @@ public class InvoiceController {
             @RequestParam Integer waterNew,
             @RequestParam BigDecimal waterPrice,
             @RequestParam BigDecimal serviceFee,
-            Principal principal,
             RedirectAttributes redirectAttributes) {
 
-        if (principal == null) {
-            return "redirect:/auth/login";
-        }
         try {
             Apartment apartment = apartmentRepository.findById(apartmentId)
                     .orElseThrow(() -> new RuntimeException("Không tìm thấy căn hộ!"));
@@ -111,12 +115,9 @@ public class InvoiceController {
             invoice.setWaterNew(waterNew);
             invoice.setWaterPrice(waterPrice);
             invoice.setServiceFee(serviceFee);
-            invoice.setType(Invoice.InvoiceType.SERVICE);
+            invoice.setType(Invoice.InvoiceType.SERVICE); // Mặc định cho hóa đơn tổng hợp
 
-            Invoice saved = invoiceService.createInvoice(invoice);
-            auditLogService.saveLog(principal.getName(), "INVOICE_CREATE",
-                    "Hóa đơn #" + saved.getId() + " — căn " + apartment.getRoomNumber()
-                            + " — kỳ " + billingMonth + "/" + billingYear);
+            invoiceService.createInvoice(invoice);
             redirectAttributes.addFlashAttribute("success", "Tạo hóa đơn thành công!");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
@@ -130,16 +131,9 @@ public class InvoiceController {
      * Xác nhận đã thu tiền
      */
     @PostMapping("/admin/invoices/mark-paid/{id}")
-    public String markAsPaid(@PathVariable Long id, Principal principal, RedirectAttributes redirectAttributes) {
-        if (principal == null) {
-            return "redirect:/auth/login";
-        }
+    public String markAsPaid(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
             invoiceService.markAsPaid(id);
-            invoiceService.getInvoiceById(id).ifPresent(inv ->
-                    auditLogService.saveLog(principal.getName(), "INVOICE_MARK_PAID",
-                            "Hóa đơn #" + inv.getId() + " — căn " + inv.getApartment().getRoomNumber()
-                                    + " — kỳ " + inv.getBillingMonth() + "/" + inv.getBillingYear()));
             redirectAttributes.addFlashAttribute("success", "Đã xác nhận thu tiền thành công!");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());

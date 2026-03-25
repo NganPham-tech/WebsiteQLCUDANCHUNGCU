@@ -7,7 +7,6 @@ import KiemThu.Nhom3_Zoo.repository.FeedbackRepository;
 import KiemThu.Nhom3_Zoo.repository.FeedbackReplyRepository;
 import KiemThu.Nhom3_Zoo.service.AdminService;
 import KiemThu.Nhom3_Zoo.service.ResidentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,14 +16,20 @@ import org.springframework.ui.Model;
 @ControllerAdvice
 public class GlobalControllerAdvice {
     
-    @Autowired
-    private AdminService adminService;
-    @Autowired
-    private ResidentService residentService;
-    @Autowired
-    private FeedbackRepository feedbackRepo;
-    @Autowired
-    private FeedbackReplyRepository replyRepo;
+    private final AdminService adminService;
+    private final ResidentService residentService;
+    private final FeedbackRepository feedbackRepo;
+    private final FeedbackReplyRepository replyRepo;
+
+    public GlobalControllerAdvice(AdminService adminService,
+                                 ResidentService residentService,
+                                 FeedbackRepository feedbackRepo,
+                                 FeedbackReplyRepository replyRepo) {
+        this.adminService = adminService;
+        this.residentService = residentService;
+        this.feedbackRepo = feedbackRepo;
+        this.replyRepo = replyRepo;
+    }
 
     @ModelAttribute
     public void addGlobalAttributes(HttpServletRequest request, Principal principal, Model model) {

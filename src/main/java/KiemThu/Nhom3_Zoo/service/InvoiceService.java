@@ -14,11 +14,17 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class InvoiceService {
 
     private final InvoiceRepository invoiceRepository;
     private final ResidentRepository residentRepository;
+    private final ConfigService configService;
+
+    public InvoiceService(InvoiceRepository invoiceRepository, ResidentRepository residentRepository, ConfigService configService) {
+        this.invoiceRepository = invoiceRepository;
+        this.residentRepository = residentRepository;
+        this.configService = configService;
+    }
 
     /**
      * Lấy tất cả hóa đơn (mới nhất trước)
@@ -53,10 +59,6 @@ public class InvoiceService {
      */
     @Transactional
     public Invoice createInvoice(Invoice invoice) {
-        if (invoice.getType() == null) {
-            invoice.setType(Invoice.InvoiceType.SERVICE);
-        }
-
         // Check trùng hóa đơn
         Optional<Invoice> existing = invoiceRepository.findByApartmentAndBillingMonthAndBillingYear(
                 invoice.getApartment(), invoice.getBillingMonth(), invoice.getBillingYear());
@@ -72,6 +74,17 @@ public class InvoiceService {
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy cư dân cho căn hộ " + invoice.getApartment().getRoomNumber()));
 
         invoice.setResident(resident);
+
+        // Lấy giá từ cấu hình hệ thống hiện tại nếu chưa có sẵn
+        if (invoice.getElectricityPrice() == null) {
+            invoice.setElectricityPrice(configService.getElectricityPrice());
+        }
+        if (invoice.getWaterPrice() == null) {
+            invoice.setWaterPrice(configService.getWaterPrice());
+        }
+        if (invoice.getServiceFee() == null) {
+            invoice.setServiceFee(configService.getServiceFeePrice());
+        }
 
         // Tính tổng tiền
         invoice.calculateAmount();

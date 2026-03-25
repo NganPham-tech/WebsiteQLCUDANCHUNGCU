@@ -32,13 +32,9 @@
                 <span>Tổng quan</span>
             </a>
             <a th:href="@{/admin/registrations}" class="menu-item text-decoration-none" th:classappend="${activePage == 'registrations' ? 'active' : ''}">
-                <i class="fas fa-users"></i>
-                <span>Quản lý cư dân</span>
+                <i class="fas fa-user-plus"></i>
+                <span>Duyệt cư dân</span>
                 <span class="badge" id="pendingCount" th:if="${pendingRequestsCount != null && pendingRequestsCount > 0}" th:text="${pendingRequestsCount}">0</span>
-            </a>
-            <a th:href="@{/admin/users}" class="menu-item text-decoration-none" th:classappend="${activePage == 'users' ? 'active' : ''}">
-                <i class="fas fa-user-shield"></i>
-                <span>User &amp; phân quyền</span>
             </a>
             <a th:href="@{/admin/invoices}" class="menu-item text-decoration-none" th:classappend="${activePage == 'invoices' ? 'active' : ''}">
                 <i class="fas fa-file-invoice"></i>
@@ -53,9 +49,17 @@
                 <i class="fas fa-door-open"></i>
                 <span>Quản lý căn hộ</span>
             </a>
+            <a th:href="@{/admin/residents}" class="menu-item text-decoration-none" th:classappend="${activePage == 'residents' ? 'active' : ''}">
+                <i class="fas fa-users"></i>
+                <span>Quản lý cư dân</span>
+            </a>
             <a th:href="@{/admin/announcements}" class="menu-item text-decoration-none" th:classappend="${activePage == 'announcements' ? 'active' : ''}">
                 <i class="fas fa-bullhorn"></i>
                 <span>Thông báo</span>
+            </a>
+            <a th:href="@{/admin/settings}" class="menu-item text-decoration-none" th:classappend="${activePage == 'settings' ? 'active' : ''}">
+                <i class="fas fa-cog"></i>
+                <span>Cấu hình giá</span>
             </a>
         </div>
 

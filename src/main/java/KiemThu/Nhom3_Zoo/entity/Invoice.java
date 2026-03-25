@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "invoices")
-@Data
 public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,7 +23,7 @@ public class Invoice {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private InvoiceType type = InvoiceType.SERVICE; // ELECTRICITY, WATER, SERVICE, PARKING
+    private InvoiceType type; // ELECTRICITY, WATER, SERVICE, PARKING
 
     @Column(nullable = false)
     private BigDecimal amount;
@@ -67,6 +66,43 @@ public class Invoice {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    public Invoice() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Apartment getApartment() { return apartment; }
+    public void setApartment(Apartment apartment) { this.apartment = apartment; }
+    public Resident getResident() { return resident; }
+    public void setResident(Resident resident) { this.resident = resident; }
+    public InvoiceType getType() { return type; }
+    public void setType(InvoiceType type) { this.type = type; }
+    public BigDecimal getAmount() { return amount; }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public Integer getBillingMonth() { return billingMonth; }
+    public void setBillingMonth(Integer billingMonth) { this.billingMonth = billingMonth; }
+    public Integer getBillingYear() { return billingYear; }
+    public void setBillingYear(Integer billingYear) { this.billingYear = billingYear; }
+    public Integer getElectricityOld() { return electricityOld; }
+    public void setElectricityOld(Integer electricityOld) { this.electricityOld = electricityOld; }
+    public Integer getElectricityNew() { return electricityNew; }
+    public void setElectricityNew(Integer electricityNew) { this.electricityNew = electricityNew; }
+    public BigDecimal getElectricityPrice() { return electricityPrice; }
+    public void setElectricityPrice(BigDecimal electricityPrice) { this.electricityPrice = electricityPrice; }
+    public Integer getWaterOld() { return waterOld; }
+    public void setWaterOld(Integer waterOld) { this.waterOld = waterOld; }
+    public Integer getWaterNew() { return waterNew; }
+    public void setWaterNew(Integer waterNew) { this.waterNew = waterNew; }
+    public BigDecimal getWaterPrice() { return waterPrice; }
+    public void setWaterPrice(BigDecimal waterPrice) { this.waterPrice = waterPrice; }
+    public BigDecimal getServiceFee() { return serviceFee; }
+    public void setServiceFee(BigDecimal serviceFee) { this.serviceFee = serviceFee; }
+    public InvoiceStatus getStatus() { return status; }
+    public void setStatus(InvoiceStatus status) { this.status = status; }
+    public LocalDateTime getPaymentDate() { return paymentDate; }
+    public void setPaymentDate(LocalDateTime paymentDate) { this.paymentDate = paymentDate; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
     @PrePersist
     public void prePersist() {

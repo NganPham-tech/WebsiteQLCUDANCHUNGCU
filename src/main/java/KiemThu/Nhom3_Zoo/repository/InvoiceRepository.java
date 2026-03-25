@@ -25,8 +25,6 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 
     List<Invoice> findByResident(Resident resident);
 
-    boolean existsByResidentAndStatus(Resident resident, Invoice.InvoiceStatus status);
-
     long countByStatus(Invoice.InvoiceStatus status);
 
     /** Tổng doanh thu (PAID) theo từng tháng/năm cụ thể */

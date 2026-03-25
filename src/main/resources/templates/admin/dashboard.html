@@ -128,11 +128,19 @@
                         </div>
                     </div>
 
-                    <!-- Recent Activities: dữ liệu từ /api/admin/audit/recent (AJAX) -->
+                    <!-- Recent Activities -->
                     <div class="recent-activities">
                         <h3>Hoạt động gần đây</h3>
-                        <div class="activity-list" id="dashboardRecentActivities">
-                            <div class="text-muted small py-2 px-2" id="activityListLoading">Đang tải nhật ký...</div>
+                        <div class="activity-list">
+                            <div class="activity-item" th:each="activity : ${recentActivities}">
+                                <div class="activity-icon" th:classappend="${activity.type}">
+                                    <i th:class="${activity.icon}"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p th:text="${activity.description}"></p>
+                                    <span th:text="${activity.time}"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -311,36 +319,15 @@
                 Thao tác thành công!
             </div>
         </div>
-        <div id="accessDeniedToast" class="toast border-0 shadow-lg" role="alert" aria-live="polite" style="border-radius: 14px; min-width: 300px;">
-            <div class="toast-header border-0 text-white" style="background: linear-gradient(135deg, #2A7B9C, #1E5F7A); border-radius: 14px 14px 0 0;">
-                <i class="fas fa-shield-alt me-2"></i>
-                <strong class="me-auto">Thông báo</strong>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Đóng"></button>
-            </div>
-            <div class="toast-body py-3 fw-medium text-dark">Bạn không có quyền truy cập.</div>
-        </div>
     </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
     <script th:src="@{/js/admin.js}"></script>
-    <script>
-    (function () {
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('accessDenied') !== '1') return;
-        var el = document.getElementById('accessDeniedToast');
-        if (el) {
-            bootstrap.Toast.getOrCreateInstance(el, { delay: 5500, autohide: true }).show();
-        }
-        params.delete('accessDenied');
-        var q = params.toString();
-        window.history.replaceState({}, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
-    })();
-    </script>
 
     <script>
-   // ============================================================
+    // ============================================================
     // Dashboard: Load stats cards & charts via AJAX
     // ============================================================
     (function () {
@@ -474,60 +461,16 @@
             });
         }
 
-        // ---------- 3. Nhật ký hoạt động (audit) ----------
-        function loadRecentActivities() {
-            var container = document.getElementById('dashboardRecentActivities');
-            if (!container) return;
-            fetch('/api/admin/audit/recent', { credentials: 'same-origin' })
-                .then(function (res) {
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return res.json();
-                })
-                .then(function (data) {
-                    container.innerHTML = '';
-                    var items = data.items || [];
-                    if (items.length === 0) {
-                        container.innerHTML = '<div class="text-muted text-center py-4 px-2">Chưa có nhật ký hoạt động.</div>';
-                        return;
-                    }
-                    items.forEach(function (item) {
-                        var row = document.createElement('div');
-                        row.className = 'activity-item';
-                        var iconWrap = document.createElement('div');
-                        iconWrap.className = 'activity-icon ' + (item.activityType || 'info');
-                        var ic = document.createElement('i');
-                        ic.className = item.icon || 'fas fa-history';
-                        iconWrap.appendChild(ic);
-                        var details = document.createElement('div');
-                        details.className = 'activity-details';
-                        var p = document.createElement('p');
-                        p.textContent = item.description || '';
-                        var span = document.createElement('span');
-                        span.textContent = (item.timeFormatted || '') + ' · ' + (item.adminName || '');
-                        details.appendChild(p);
-                        details.appendChild(span);
-                        row.appendChild(iconWrap);
-                        row.appendChild(details);
-                        container.appendChild(row);
-                    });
-                })
-                .catch(function () {
-                    container.innerHTML = '<div class="text-danger small py-3 px-2">Không tải được nhật ký hoạt động.</div>';
-                });
-        }
-
-        // ---------- 4. Refresh button ----------
+        // ---------- 3. Refresh button ----------
         function refreshData() {
             loadStats();
             loadCharts();
-            loadRecentActivities();
         }
         window.refreshData = refreshData;  // expose for onclick
 
-        // ---------- 5. Boot ----------
+        // ---------- 4. Boot ----------
         loadStats();
         loadCharts();
-        loadRecentActivities();
     })();
     </script>
 </body>

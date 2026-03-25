@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý cư dân - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+    <style>
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; padding: 20px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('residents')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header p-4 bg-white rounded-3 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-1 fw-bold">Quản lý cư dân</h1>
+                        <p class="text-muted mb-0">Danh sách cư dân trong tòa nhà</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="d-flex gap-2">
+                            <input type="text" id="searchInput" th:value="${search}" class="form-control" placeholder="Tìm tên, SĐT hoặc CCCD..."/>
+                            <button type="button" onclick="loadResidents()" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">Họ tên</th>
+                                    <th class="py-3">Phòng</th>
+                                    <th class="py-3">Số điện thoại</th>
+                                    <th class="py-3">CCCD</th>
+                                    <th class="py-3">Email</th>
+                                    <th class="py-3 text-center">Vai trò</th>
+                                </tr>
+                            </thead>
+                            <tbody id="residentTableBody">
+                                <tr th:each="resident : ${residents.content}">
+                                    <td class="px-4 fw-bold" th:text="${resident.fullName}"></td>
+                                    <td th:text="${resident.apartment != null ? resident.apartment.roomNumber : resident.apartmentNumber}"></td>
+                                    <td th:text="${resident.phone}"></td>
+                                    <td th:text="${resident.identityCard}"></td>
+                                    <td th:text="${resident.email != null ? resident.email : '-'}"></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info text-dark" th:text="${resident.owner ? 'Chủ hộ' : 'Thành viên'}"></span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(residents.content)}">
+                                    <td colspan="6" class="text-center py-5 text-muted">Không có dữ liệu cư dân nào.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div id="paginationContainer" class="d-flex justify-content-between align-items-center mt-4" th:if="${totalPages > 0}">
+                    <div class="text-muted small">
+                        Trang <span class="fw-bold text-dark" th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
+                    </div>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0 shadow-sm">
+                            <li class="page-item" th:classappend="${currentPage == 0 ? 'disabled' : ''}">
+                                <a th:href="@{/admin/residents(page=${currentPage - 1}, search=${search})}" class="page-link">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage + 1 >= totalPages ? 'disabled' : ''}">
+                                <a th:href="@{/admin/residents(page=${currentPage + 1}, search=${search})}" class="page-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentPage = 0;
+        let currentSearch = '';
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            currentSearch = this.value;
+            currentPage = 0;
+            loadResidents();
+        });
+
+        function loadResidents() {
+            const url = `/admin/residents/api/search?keyword=${encodeURIComponent(currentSearch)}&page=${currentPage}&size=10`;
+            fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                renderTable(data.content);
+                renderPagination(data);
+            });
+        }
+
+        function renderTable(residents) {
+            const tbody = document.getElementById('residentTableBody');
+            if (residents.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5">Không tìm thấy cư dân khớp bộ lọc.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = residents.map(r => `
+                <tr>
+                    <td class="px-4 fw-bold">${r.fullName}</td>
+                    <td>${r.apartment ? r.apartment.roomNumber : r.apartmentNumber}</td>
+                    <td>${r.phone}</td>
+                    <td>${r.identityCard}</td>
+                    <td>${r.email || '-'}</td>
+                    <td class="text-center">
+                        <span class="badge bg-info text-dark">${r.owner ? 'Chủ hộ' : 'Thành viên'}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPagination(data) {
+            const container = document.getElementById('paginationContainer');
+            if (!container) return;
+            if (data.totalPages <= 0) { container.style.display = 'none'; return; }
+            container.style.display = 'flex';
+            container.innerHTML = `
+                <div class="text-muted small"> Trang <span class="fw-bold text-dark">${data.number + 1}</span> / <span>${data.totalPages}</span> </div>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0 shadow-sm">
+                        <li class="page-item ${data.first ? 'disabled' : ''}">
+                            <a href="javascript:void(0)" class="page-link" onclick="changePage(${data.number - 1})"><i class="fas fa-chevron-left"></i></a>
+                        </li>
+                        <li class="page-item ${data.last ? 'disabled' : ''}">
+                            <a href="javascript:void(0)" class="page-link" onclick="changePage(${data.number + 1})"><i class="fas fa-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+            `;
+        }
+
+        function changePage(page) {
+            if (page < 0) return;
+            currentPage = page;
+            loadResidents();
+        }
+    </script>
+</body>
+</html>

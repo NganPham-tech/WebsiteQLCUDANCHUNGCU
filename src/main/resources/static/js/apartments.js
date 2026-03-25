@@ -1,26 +1,6 @@
-/* apartments.js - Xử lý AJAX cho Quản lý căn hộ
- *
- * Lỗi nghiệp vụ (400): GlobalExceptionHandler trả JSON { "message": "...", "error": "BUSINESS_RULE" }.
- * Đọc body.message hiển thị SweetAlert2 (xử lý bên dưới).
- *
- * Thymeleaf (không Ajax): dùng th:errors hoặc th:if="${error}" trên trang + redirectAttributes.addFlashAttribute("error", msg).
- */
+/* apartments.js - Xử lý AJAX cho Quản lý căn hộ */
 
 let currentPage = 0;
-
-function parseApiJson(res) {
-    return res.json().catch(function () { return {}; });
-}
-
-function showApiResult(res, body, successTitle) {
-    if (res.ok) {
-        Swal.fire(successTitle || 'Thành công', body.message || 'OK', 'success');
-        return true;
-    }
-    var msg = (body && body.message) ? body.message : ('HTTP ' + res.status);
-    Swal.fire('Lỗi', msg, 'error');
-    return false;
-}
 let currentSearch = '';
 let currentBuilding = '';
 
@@ -59,25 +39,23 @@ document.addEventListener('DOMContentLoaded', function() {
             const formData = new FormData(addForm);
             const data = Object.fromEntries(formData.entries());
             
-            var payload = {
-                roomNumber: (data.roomNumber || '').trim(),
-                floor: parseInt(data.floor, 10),
-                area: parseFloat(data.area)
-            };
             fetch('/admin/apartments/add', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(data)
             })
-            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
-            .then(function (x) {
-                if (showApiResult(x.res, x.body, 'Thành công')) {
+            .then(res => res.json().then(data => ({status: res.status, body: data})))
+            .then(res => {
+                if (res.status === 200) {
+                    Swal.fire('Thành công', res.body.message, 'success');
                     bootstrap.Modal.getInstance(document.getElementById('addApartmentModal')).hide();
                     addForm.reset();
                     loadApartments();
+                } else {
+                    Swal.fire('Lỗi', res.body.message, 'error');
                 }
             })
-            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
+            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
         });
     }
 
@@ -87,28 +65,25 @@ document.addEventListener('DOMContentLoaded', function() {
         editForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(editForm);
-            const raw = Object.fromEntries(formData.entries());
+            const data = Object.fromEntries(formData.entries());
             const id = document.getElementById('editId').value;
-            var payload = {
-                roomNumber: (raw.roomNumber || '').trim(),
-                floor: parseInt(raw.floor, 10),
-                area: parseFloat(raw.area),
-                status: raw.status
-            };
-
+            
             fetch('/admin/apartments/update/' + id, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(data)
             })
-            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
-            .then(function (x) {
-                if (showApiResult(x.res, x.body, 'Thành công')) {
+            .then(res => res.json().then(data => ({status: res.status, body: data})))
+            .then(res => {
+                if (res.status === 200) {
+                    Swal.fire('Thành công', res.body.message, 'success');
                     bootstrap.Modal.getInstance(document.getElementById('editApartmentModal')).hide();
                     loadApartments();
+                } else {
+                    Swal.fire('Lỗi', res.body.message, 'error');
                 }
             })
-            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
+            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
         });
     }
 });
@@ -144,7 +119,7 @@ function renderTable(apartments) {
     }
     
     tbody.innerHTML = apartments.map(apt => `
-        <tr>
+        <tr data-id="${apt.id}">
             <td class="px-4">${apt.id}</td>
             <td class="fw-bold">${apt.roomNumber}</td>
             <td>${apt.floor}</td>
@@ -247,16 +222,16 @@ function deleteApartment(id) {
             fetch('/admin/apartments/delete/' + id, {
                 method: 'DELETE'
             })
-            .then(function (res) { return parseApiJson(res).then(function (body) { return { res: res, body: body }; }); })
-            .then(function (x) {
-                if (x.res.ok) {
-                    Swal.fire('Đã xóa!', x.body.message || 'OK', 'success');
+            .then(res => res.json().then(data => ({status: res.status, body: data})))
+            .then(res => {
+                if (res.status === 200) {
+                    Swal.fire('Đã xóa!', res.body.message, 'success');
                     loadApartments();
                 } else {
-                    Swal.fire('Thất bại', (x.body && x.body.message) ? x.body.message : 'Lỗi', 'error');
+                    Swal.fire('Thất bại', res.body.message, 'error');
                 }
             })
-            .catch(function () { Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'); });
+            .catch(err => Swal.fire('Lỗi', 'Không thể kết nối máy chủ', 'error'));
         }
     });
 }
@@ -268,3 +243,41 @@ function searchApartments() {
     currentPage = 0;
     loadApartments();
 }
+// Context Menu Support
+document.addEventListener('DOMContentLoaded', function() {
+    const menu = document.createElement('ul');
+    menu.className = 'context-menu';
+    menu.innerHTML = `
+        <li onclick="handleContextAction('edit')"><i class="fas fa-edit"></i> Chỉnh sửa</li>
+        <li onclick="handleContextAction('delete')" class="text-danger"><i class="fas fa-trash"></i> Xóa căn hộ</li>
+    `;
+    document.body.appendChild(menu);
+
+    let activeAptId = null;
+    let activeAptData = null;
+
+    document.addEventListener('contextmenu', function(e) {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) {
+            e.preventDefault();
+            activeAptId = tr.dataset.id;
+            activeAptData = tr.querySelector('button[data-id]').dataset;
+            
+            menu.style.display = 'block';
+            menu.style.left = e.pageX + 'px';
+            menu.style.top = e.pageY + 'px';
+        } else {
+            menu.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('click', () => menu.style.display = 'none');
+
+    window.handleContextAction = function(action) {
+        if (action === 'edit') {
+            editApartment(activeAptData.id, activeAptData.room, activeAptData.floor, activeAptData.area, activeAptData.status);
+        } else if (action === 'delete') {
+            deleteApartment(activeAptId);
+        }
+    }
+});

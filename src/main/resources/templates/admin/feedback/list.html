@@ -68,10 +68,6 @@
                     <div class="d-flex align-items-center"><i class="fas fa-check-circle fs-4 text-success me-3"></i><span class="fw-bold" th:text="${success}">OK</span></div>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
-                <div th:if="${error}" class="alert alert-danger alert-dismissible shadow-sm fade show rounded-4 border-0 p-4 mb-4" role="alert">
-                    <div class="d-flex align-items-center"><i class="fas fa-exclamation-circle fs-4 text-danger me-3"></i><span class="fw-bold" th:text="${error}">Lỗi</span></div>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
 
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
                     <div class="table-responsive">
@@ -220,9 +216,9 @@
                             <div class="row g-3 align-items-end">
                                 <div class="col-md-5">
                                     <label class="info-label">Cập nhật trạng thái</label>
-                                    <select name="status" class="form-select rounded-3 fw-bold" th:disabled="${feedback.status.name() == 'DONE'}">
-                                        <option value="PENDING" th:selected="${feedback.status.name() == 'PENDING'}" th:disabled="${feedback.status.ordinal() >= 1}">⏳ Chờ xử lý</option>
-                                        <option value="PROCESSING" th:selected="${feedback.status.name() == 'PROCESSING'}" th:disabled="${feedback.status.ordinal() >= 2}">🔧 Đang xử lý</option>
+                                    <select name="status" class="form-select rounded-3 fw-bold">
+                                        <option value="PENDING" th:selected="${feedback.status.name() == 'PENDING'}">⏳ Chờ xử lý</option>
+                                        <option value="PROCESSING" th:selected="${feedback.status.name() == 'PROCESSING'}">🔧 Đang xử lý</option>
                                         <option value="DONE" th:selected="${feedback.status.name() == 'DONE'}">✅ Hoàn thành</option>
                                     </select>
                                 </div>

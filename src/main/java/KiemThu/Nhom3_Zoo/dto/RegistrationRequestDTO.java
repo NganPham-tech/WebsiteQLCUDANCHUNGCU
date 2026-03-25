@@ -10,9 +10,6 @@ import lombok.NoArgsConstructor;
 /**
  * DTO hứng dữ liệu từ Form đăng ký cư dân
  */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class RegistrationRequestDTO {
     
     @NotBlank(message = "Họ tên không được để trống")
@@ -38,4 +35,28 @@ public class RegistrationRequestDTO {
     private String password;
 
     private String confirmPassword;
+
+    public RegistrationRequestDTO() {}
+
+    public RegistrationRequestDTO(String fullName, String phone, String identityCard, String roomNumber, String password, String confirmPassword) {
+        this.fullName = fullName;
+        this.phone = phone;
+        this.identityCard = identityCard;
+        this.roomNumber = roomNumber;
+        this.password = password;
+        this.confirmPassword = confirmPassword;
+    }
+
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getIdentityCard() { return identityCard; }
+    public void setIdentityCard(String identityCard) { this.identityCard = identityCard; }
+    public String getRoomNumber() { return roomNumber; }
+    public void setRoomNumber(String roomNumber) { this.roomNumber = roomNumber; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public String getConfirmPassword() { return confirmPassword; }
+    public void setConfirmPassword(String confirmPassword) { this.confirmPassword = confirmPassword; }
 }

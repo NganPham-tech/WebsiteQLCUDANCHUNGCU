@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cấu hình giá - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+</head>
+<body>
+    <div class="dashboard-container d-flex">
+        <!-- Sidebar -->
+        <div th:replace="~{admin/fragments :: sidebar('settings')}"></div>
+
+        <!-- Main Content -->
+        <main class="main-content flex-grow-1 p-4" style="background: #f8fafc;">
+            <header class="mb-4 bg-white p-4 rounded shadow-sm">
+                <h1 class="h3 mb-1 fw-bold">Cấu hình giá hệ thống</h1>
+                <p class="text-muted">Điều chỉnh đơn giá điện, nước và phí dịch vụ</p>
+            </header>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-4">Cài đặt đơn giá</h5>
+                            <div id="configList">
+                                <!-- Configs will be loaded here via AJAX -->
+                                <div class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-top">
+                                <p class="text-warning small"><i class="fas fa-exclamation-triangle me-2"></i> Lưu ý: Thay đổi giá sẽ áp dụng cho tất cả hóa đơn được tạo mới sau thời điểm này.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadConfigs);
+
+        function loadConfigs() {
+            fetch('/api/admin/configs')
+            .then(res => res.json())
+            .then(configs => {
+                const list = document.getElementById('configList');
+                list.innerHTML = configs.map(config => `
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">${config.description || config.configKey}</label>
+                        <div class="input-group">
+                            <input type="number" step="0.01" class="form-control" id="input-${config.configKey}" value="${config.configValue}">
+                            <span class="input-group-text">${config.configKey.includes('PRICE') ? 'VNĐ' : 'VNĐ'}</span>
+                            <button class="btn btn-primary" onclick="updateConfig('${config.configKey}')">Cập nhật</button>
+                        </div>
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                document.getElementById('configList').innerHTML = '<p class="text-danger">Không thể tải cấu hình.</p>';
+            });
+        }
+
+        function updateConfig(key) {
+            const value = document.getElementById('input-' + key).value;
+            fetch('/api/admin/configs/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ configKey: key, configValue: value })
+            })
+            .then(res => res.json())
+            .then(data => {
+                Swal.fire('Thành công', data.message, 'success');
+                loadConfigs();
+            })
+            .catch(err => Swal.fire('Lỗi', 'Không thể cập nhật cấu hình', 'error'));
+        }
+    </script>
+</body>
+</html>

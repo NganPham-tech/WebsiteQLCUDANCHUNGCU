@@ -10,10 +10,13 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/admin/announcements")
-@RequiredArgsConstructor
 public class AnnouncementController {
 
     private final AnnouncementService announcementService;
+
+    public AnnouncementController(AnnouncementService announcementService) {
+        this.announcementService = announcementService;
+    }
 
     @GetMapping
     public String adminAnnouncements(Model model) {
@@ -29,10 +32,8 @@ public class AnnouncementController {
     }
 
     @PostMapping("/create")
-    public String createAnnouncement(@RequestParam String title, 
-                                     @RequestParam String content,
-                                     @RequestParam("publishDate") @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate publishDate) {
-        announcementService.createAnnouncement(title, content, publishDate);
+    public String createAnnouncement(@RequestParam String title, @RequestParam String content) {
+        announcementService.createAnnouncement(title, content);
         return "redirect:/admin/announcements?success";
     }
 }

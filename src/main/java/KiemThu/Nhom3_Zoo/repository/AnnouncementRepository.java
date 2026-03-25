@@ -8,6 +8,5 @@ import java.util.Optional;
 public interface AnnouncementRepository extends JpaRepository<Announcement, Long> {
     Optional<Announcement> findFirstByOrderByCreatedAtDesc();
     List<Announcement> findAllByOrderByCreatedAtDesc();
-    List<Announcement> findAllByPublishDateLessThanEqualOrderByPublishDateDescCreatedAtDesc(java.time.LocalDate date);
 }
 
