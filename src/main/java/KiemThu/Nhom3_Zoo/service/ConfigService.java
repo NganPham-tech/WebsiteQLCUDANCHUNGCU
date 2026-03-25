@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
+import jakarta.annotation.PostConstruct;
+
 @Service
 public class ConfigService {
 
@@ -18,6 +20,15 @@ public class ConfigService {
     public ConfigService(SystemConfigRepository configRepository, InvoiceRepository invoiceRepository) {
         this.configRepository = configRepository;
         this.invoiceRepository = invoiceRepository;
+    }
+
+    @PostConstruct
+    public void initConfigs() {
+        if (configRepository.count() == 0) {
+            configRepository.save(new SystemConfig("ELECTRICITY_PRICE", new BigDecimal("3000"), "Đơn giá điện (đ/kWh)"));
+            configRepository.save(new SystemConfig("WATER_PRICE", new BigDecimal("10000"), "Đơn giá nước (đ/m³)"));
+            configRepository.save(new SystemConfig("SERVICE_FEE_PRICE", new BigDecimal("50000"), "Phí dịch vụ/quản lý (đ)"));
+        }
     }
 
     public List<SystemConfig> getAllConfigs() {
