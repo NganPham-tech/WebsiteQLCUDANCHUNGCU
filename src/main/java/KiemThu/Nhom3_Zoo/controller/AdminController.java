@@ -25,6 +25,11 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    @GetMapping("/settings")
+    public String settings() {
+        return "admin/settings";
+    }
+
     /**
      * Trang quản lý tài khoản & phân quyền (Thymeleaf).
      */
