@@ -128,8 +128,8 @@ public class ResidentController {
         Resident resident = residentService.findByPhone(principal.getName())
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy thông tin cư dân!"));
         try {
-            residentService.updateProfile(resident, phone, email);
-            if (!principal.getName().equals(phone)) {
+            boolean requireRelogin = residentService.updateProfile(resident, phone, email);
+            if (requireRelogin) {
                 redirectAttributes.addFlashAttribute("success", "Đổi số điện thoại thành công. Vui lòng đăng nhập lại!");
                 return "redirect:/auth/logout";
             }
@@ -144,12 +144,13 @@ public class ResidentController {
     public String changePassword(
             @RequestParam String oldPassword,
             @RequestParam String newPassword,
+            @RequestParam String confirmPassword,
             Principal principal,
             RedirectAttributes redirectAttributes) {
         Resident resident = residentService.findByPhone(principal.getName())
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy thông tin cư dân!"));
         try {
-            residentService.changePassword(resident, oldPassword, newPassword);
+            residentService.changePassword(resident, oldPassword, newPassword, confirmPassword);
             redirectAttributes.addFlashAttribute("success", "Đổi mật khẩu thành công!");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());

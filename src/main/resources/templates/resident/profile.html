@@ -92,14 +92,32 @@
         <main class="main-content w-100" style="background-color: #f8fafc; padding: 30px;">
             <div class="profile-container">
                 
-                <!-- Alerts -->
-                <div th:if="${success}" class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-4 mb-4" role="alert">
-                    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show border-0 shadow-sm rounded-4 mb-4" role="alert">
-                    <i class="fas fa-exclamation-triangle me-2"></i><span th:text="${error}"></span>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <!-- Global Alerts (Fixed at top) -->
+                <div style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px; max-width: 450px;">
+                    <div th:if="${success}" class="alert alert-success alert-dismissible fade show border-0 shadow-lg rounded-4 mb-3" role="alert" style="background: white; border-left: 5px solid #10b981 !important;">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong class="d-block text-dark">Thành công!</strong>
+                                <span class="text-muted small" th:text="${success}"></span>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show border-0 shadow-lg rounded-4 mb-3" role="alert" style="background: white; border-left: 5px solid #ef4444 !important;">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong class="d-block text-dark">Thông báo</strong>
+                                <span class="text-muted small" th:text="${error}"></span>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Profile Header -->
@@ -194,11 +212,11 @@
                                     <div class="row">
                                         <div class="col-md-6 mb-4">
                                             <label class="form-label">Mật khẩu mới</label>
-                                            <input type="password" class="form-control" name="newPassword" id="newPass" required minlength="6">
+                                            <input type="password" class="form-control" name="newPassword" id="newPass" required>
                                         </div>
                                         <div class="col-md-6 mb-4">
                                             <label class="form-label">Xác nhận lại mật khẩu</label>
-                                            <input type="password" class="form-control" id="confirmPass" required minlength="6">
+                                            <input type="password" class="form-control" name="confirmPassword" id="confirmPass" required>
                                         </div>
                                     </div>
                                     <button type="submit" class="btn btn-update w-100" style="background: #e11d48;">
@@ -218,14 +236,80 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function validatePassword(form) {
-            var newPass = document.getElementById('newPass').value;
-            var confirmPass = document.getElementById('confirmPass').value;
-            if (newPass !== confirmPass) {
-                alert("Mật khẩu xác nhận không khớp. Vui lòng thử lại!");
+            const oldPass = form.oldPassword.value;
+            const newPass = form.newPassword.value;
+            const confirmPass = form.confirmPassword.value;
+
+            if (!oldPass || !newPass || !confirmPass) {
+                showToast('Vui lòng nhập đầy đủ thông tin!', 'danger');
                 return false;
             }
+
+            if (newPass === oldPass) {
+                showToast('Mật khẩu mới không được trùng với mật khẩu cũ!', 'danger');
+                return false;
+            }
+
+            const hasUpper = /[A-Z]/.test(newPass);
+            const hasLower = /[a-z]/.test(newPass);
+            const hasNumber = /[0-9]/.test(newPass);
+            const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(newPass);
+
+            if (newPass.length < 8 || !hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+                showToast('Mật khẩu phải từ 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!', 'danger');
+                return false;
+            }
+
+            if (newPass !== confirmPass) {
+                showToast('Mật khẩu xác nhận không trùng khớp!', 'danger');
+                return false;
+            }
+
             return true;
         }
+
+        function showToast(message, type) {
+            const container = document.querySelector('div[style*="position: fixed"]');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show border-0 shadow-lg rounded-4 mb-3`;
+            alertDiv.style = `background: white; border-left: 5px solid ${type === 'success' ? '#10b981' : '#ef4444'} !important;`;
+            alertDiv.role = 'alert';
+            
+            const icon = type === 'success' ? 'fa-check' : 'fa-exclamation-triangle';
+            const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+            const title = type === 'success' ? 'Thành công!' : 'Thông báo';
+
+            alertDiv.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <div class="${bgClass} text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <strong class="d-block text-dark">${title}</strong>
+                        <span class="text-muted small">${message}</span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            container.appendChild(alertDiv);
+            
+            // Auto-dismiss
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alertDiv);
+                bsAlert.close();
+            }, 5000);
+        }
+
+        // Auto-dismiss existing alerts
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }, 5000);
+            });
+        });
     </script>
 </body>
 </html>
