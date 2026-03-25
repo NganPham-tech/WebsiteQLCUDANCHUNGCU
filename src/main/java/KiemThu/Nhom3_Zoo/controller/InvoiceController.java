@@ -24,15 +24,19 @@ public class InvoiceController {
     private final ResidentService residentService;
     private final ApartmentRepository apartmentRepository;
     private final KiemThu.Nhom3_Zoo.service.ConfigService configService;
+    private final KiemThu.Nhom3_Zoo.service.AuditLogService auditLogService;
+    private final java.util.Map<String, Object> responseMap = new java.util.HashMap<>();
 
     public InvoiceController(InvoiceService invoiceService, 
                              ResidentService residentService, 
                              ApartmentRepository apartmentRepository,
-                             KiemThu.Nhom3_Zoo.service.ConfigService configService) {
+                             KiemThu.Nhom3_Zoo.service.ConfigService configService,
+                             KiemThu.Nhom3_Zoo.service.AuditLogService auditLogService) {
         this.invoiceService = invoiceService;
         this.residentService = residentService;
         this.apartmentRepository = apartmentRepository;
         this.configService = configService;
+        this.auditLogService = auditLogService;
     }
 
     // ======================== ADMIN ========================
@@ -139,6 +143,15 @@ public class InvoiceController {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/invoices";
+    }
+
+    /**
+     * API lấy chỉ số cũ (điện, nước) của căn hộ
+     */
+    @GetMapping("/admin/invoices/latest-indices/{apartmentId}")
+    @ResponseBody
+    public java.util.Map<String, Integer> getLatestIndices(@PathVariable Long apartmentId) {
+        return invoiceService.getLatestIndicesByApartment(apartmentId);
     }
 
     // ======================== RESIDENT ========================

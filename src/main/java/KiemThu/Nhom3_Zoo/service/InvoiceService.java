@@ -3,14 +3,17 @@ package KiemThu.Nhom3_Zoo.service;
 import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
+import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
 import KiemThu.Nhom3_Zoo.repository.InvoiceRepository;
 import KiemThu.Nhom3_Zoo.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -19,11 +22,31 @@ public class InvoiceService {
     private final InvoiceRepository invoiceRepository;
     private final ResidentRepository residentRepository;
     private final ConfigService configService;
+    private final ApartmentRepository apartmentRepository;
 
-    public InvoiceService(InvoiceRepository invoiceRepository, ResidentRepository residentRepository, ConfigService configService) {
+    public InvoiceService(InvoiceRepository invoiceRepository, ResidentRepository residentRepository, ConfigService configService, ApartmentRepository apartmentRepository) {
         this.invoiceRepository = invoiceRepository;
         this.residentRepository = residentRepository;
         this.configService = configService;
+        this.apartmentRepository = apartmentRepository;
+    }
+    /**
+     * Lấy chỉ số mới nhất (điện, nước) của căn hộ
+     */
+    public Map<String, Integer> getLatestIndicesByApartment(Long apartmentId) {
+        Map<String, Integer> result = new HashMap<>();
+        result.put("electricityOld", 0);
+        result.put("waterOld", 0);
+
+        apartmentRepository.findById(apartmentId).ifPresent(apartment -> {
+            invoiceRepository.findFirstByApartmentOrderByBillingYearDescBillingMonthDesc(apartment)
+                    .ifPresent(lastInvoice -> {
+                        result.put("electricityOld", lastInvoice.getElectricityNew() != null ? lastInvoice.getElectricityNew() : 0);
+                        result.put("waterOld", lastInvoice.getWaterNew() != null ? lastInvoice.getWaterNew() : 0);
+                    });
+        });
+
+        return result;
     }
 
     /**
@@ -59,7 +82,33 @@ public class InvoiceService {
      */
     @Transactional
     public Invoice createInvoice(Invoice invoice) {
-        // Check trùng hóa đơn
+        if (invoice.getType() == null) {
+            invoice.setType(Invoice.InvoiceType.SERVICE);
+        }
+
+        // 1. Validation
+        if (invoice.getElectricityPrice() != null && invoice.getElectricityPrice().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Đơn giá điện phải là số dương!");
+        }
+        if (invoice.getWaterPrice() != null && invoice.getWaterPrice().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Đơn giá nước phải là số dương!");
+        }
+        if (invoice.getServiceFee() != null && invoice.getServiceFee().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Phí dịch vụ phải là số dương!");
+        }
+
+        if (invoice.getElectricityOld() != null && invoice.getElectricityNew() != null) {
+            if (invoice.getElectricityNew() < invoice.getElectricityOld()) {
+                throw new RuntimeException("Chỉ số điện mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        }
+        if (invoice.getWaterOld() != null && invoice.getWaterNew() != null) {
+            if (invoice.getWaterNew() < invoice.getWaterOld()) {
+                throw new RuntimeException("Chỉ số nước mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        }
+
+        // 2. Check trùng hóa đơn
         Optional<Invoice> existing = invoiceRepository.findByApartmentAndBillingMonthAndBillingYear(
                 invoice.getApartment(), invoice.getBillingMonth(), invoice.getBillingYear());
         if (existing.isPresent()) {
@@ -67,7 +116,7 @@ public class InvoiceService {
                     + " cho căn hộ " + invoice.getApartment().getRoomNumber() + " đã tồn tại!");
         }
 
-        // Tìm resident chính của căn hộ
+        // 3. Tìm resident chính của căn hộ
         Resident resident = residentRepository.findAll().stream()
                 .filter(r -> r.getApartment() != null && r.getApartment().getId().equals(invoice.getApartment().getId()))
                 .findFirst()
@@ -86,7 +135,7 @@ public class InvoiceService {
             invoice.setServiceFee(configService.getServiceFeePrice());
         }
 
-        // Tính tổng tiền
+        // 4. Tính tổng tiền
         invoice.calculateAmount();
 
         return invoiceRepository.save(invoice);

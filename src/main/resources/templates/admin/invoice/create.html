@@ -104,7 +104,7 @@
                                 <div class="row g-3 mb-4">
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Chỉ số cũ (kWh)</label>
-                                        <input type="number" name="electricityOld" class="form-control" id="electricityOld" value="0" min="0" required oninput="calculatePreview()"/>
+                                        <input type="number" name="electricityOld" class="form-control" id="electricityOld" value="0" min="0" required readonly oninput="calculatePreview()"/>
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Chỉ số mới (kWh)</label>
@@ -121,7 +121,7 @@
                                 <div class="row g-3 mb-4">
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Chỉ số cũ (m³)</label>
-                                        <input type="number" name="waterOld" class="form-control" id="waterOld" value="0" min="0" required oninput="calculatePreview()"/>
+                                        <input type="number" name="waterOld" class="form-control" id="waterOld" value="0" min="0" required readonly oninput="calculatePreview()"/>
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label fw-500">Chỉ số mới (m³)</label>
@@ -215,6 +215,43 @@
 
         // Calculate on page load
         calculatePreview();
+
+        // Fetch latest indices when apartment changes
+        document.getElementById('apartmentSelect').addEventListener('change', function() {
+            const apartmentId = this.value;
+            if (!apartmentId) {
+                document.getElementById('electricityOld').value = 0;
+                document.getElementById('waterOld').value = 0;
+                calculatePreview();
+                return;
+            }
+
+            fetch(`/admin/invoices/latest-indices/${apartmentId}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('electricityOld').value = data.electricityOld || 0;
+                    document.getElementById('waterOld').value = data.waterOld || 0;
+                    calculatePreview();
+                })
+                .catch(error => {
+                    console.error('Error fetching indices:', error);
+                });
+        });
+
+        // Clear 0 on focus for all number inputs
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                if (this.value === '0') {
+                    this.value = '';
+                }
+            });
+            input.addEventListener('blur', function() {
+                if (this.value === '') {
+                    this.value = '0';
+                    calculatePreview();
+                }
+            });
+        });
     </script>
 </body>
 </html>

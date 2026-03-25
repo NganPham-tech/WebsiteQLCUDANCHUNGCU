@@ -19,6 +19,8 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
     List<Invoice> findByResidentOrderByBillingYearDescBillingMonthDesc(Resident resident);
 
     Optional<Invoice> findByApartmentAndBillingMonthAndBillingYear(Apartment apartment, Integer billingMonth, Integer billingYear);
+    
+    Optional<Invoice> findFirstByApartmentOrderByBillingYearDescBillingMonthDesc(Apartment apartment);
 
     Optional<Invoice> findFirstByResidentAndStatusOrderByBillingYearDescBillingMonthDesc(
             Resident resident, Invoice.InvoiceStatus status);
