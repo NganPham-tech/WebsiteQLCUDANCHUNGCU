@@ -53,6 +53,10 @@
                 <i class="fas fa-users"></i>
                 <span>Quản lý cư dân</span>
             </a>
+            <a th:href="@{/admin/users}" class="menu-item text-decoration-none" th:classappend="${activePage == 'users' ? 'active' : ''}">
+                <i class="fas fa-user-shield"></i>
+                <span>User & phân quyền</span>
+            </a>
             <a th:href="@{/admin/announcements}" class="menu-item text-decoration-none" th:classappend="${activePage == 'announcements' ? 'active' : ''}">
                 <i class="fas fa-bullhorn"></i>
                 <span>Thông báo</span>
