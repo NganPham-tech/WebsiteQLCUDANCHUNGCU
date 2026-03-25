@@ -8,22 +8,23 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class AnnouncementService {
 
     private final AnnouncementRepository announcementRepository;
-
-    public AnnouncementService(AnnouncementRepository announcementRepository) {
-        this.announcementRepository = announcementRepository;
-    }
 
     public List<Announcement> getAllAnnouncements() {
         return announcementRepository.findAllByOrderByCreatedAtDesc();
     }
 
-    public Announcement createAnnouncement(String title, String content) {
+    public Announcement createAnnouncement(String title, String content, java.time.LocalDate publishDate) {
+        if (publishDate == null || publishDate.isBefore(java.time.LocalDate.now())) {
+            throw new IllegalArgumentException("Ngày đăng thông báo phải là ngày hiện tại hoặc tương lai.");
+        }
         Announcement announcement = new Announcement();
         announcement.setTitle(title);
         announcement.setContent(content);
+        announcement.setPublishDate(publishDate);
         return announcementRepository.save(announcement);
     }
 
