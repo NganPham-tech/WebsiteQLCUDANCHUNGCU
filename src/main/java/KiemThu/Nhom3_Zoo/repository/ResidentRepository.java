@@ -15,6 +15,9 @@ public interface ResidentRepository extends JpaRepository<Resident, Long> {
     java.util.Optional<Resident> findByIdentityCard(String identityCard);
     boolean existsByApartmentId(Long apartmentId);
 
+    org.springframework.data.domain.Page<Resident> findByFullNameContainingIgnoreCaseOrPhoneContainingOrIdentityCardContaining(
+            String fullName, String phone, String identityCard, org.springframework.data.domain.Pageable pageable);
+
     java.util.Optional<Resident> findByUser_Id(Long userId);
 
     /**
