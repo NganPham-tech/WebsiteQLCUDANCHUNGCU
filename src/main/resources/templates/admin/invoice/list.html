@@ -93,19 +93,41 @@
                                               th:text="${invoice.status.name() == 'UNPAID' ? 'Chưa thu' : 'Đã thu'}"></span>
                                     </td>
                                     <td>
-                                        <div th:if="${invoice.status.name() == 'UNPAID'}">
-                                            <form th:action="@{'/admin/invoices/mark-paid/' + ${invoice.id}}" method="post" style="display:inline;">
-                                                <button type="submit" class="btn btn-sm btn-success" title="Xác nhận đã thu tiền"
-                                                        onclick="return confirm('Xác nhận đã thu tiền hóa đơn #' + this.closest('tr').querySelector('td').textContent + '?')">
-                                                    <i class="fas fa-check me-1"></i>Đã thu
-                                                </button>
-                                            </form>
-                                        </div>
-                                        <div th:if="${invoice.status.name() == 'PAID'}">
-                                            <span class="text-muted small">
-                                                <i class="fas fa-clock me-1"></i>
-                                                <span th:text="${#temporals.format(invoice.paymentDate, 'dd/MM/yyyy HH:mm')}"></span>
-                                            </span>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <!-- Nút tải PDF (luôn hiển thị) -->
+                                            <a th:href="@{'/admin/invoices/' + ${invoice.id} + '/pdf'}"
+                                               class="btn btn-sm btn-outline-secondary" title="Tải hóa đơn PDF" target="_blank">
+                                                <i class="fas fa-file-pdf text-danger"></i>
+                                            </a>
+
+                                            <div th:if="${invoice.status.name() == 'UNPAID'}">
+                                                <form th:action="@{'/admin/invoices/mark-paid/' + ${invoice.id}}" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Xác nhận đã thu tiền"
+                                                            onclick="return confirm('Xác nhận đã thu tiền hóa đơn này?')">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                </form>
+
+                                                <a th:href="@{'/admin/invoices/edit/' + ${invoice.id}}" class="btn btn-sm btn-outline-primary" title="Chỉnh sửa">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+
+                                                <form th:action="@{'/admin/invoices/delete/' + ${invoice.id}}" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa hóa đơn"
+                                                            onclick="return confirm('CẢNH BÁO: Bạn có chắc chắn muốn xóa hóa đơn này? Hành động sẽ được ghi lại vào Nhật ký.')">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+
+                                            <div th:if="${invoice.status.name() == 'PAID'}">
+                                                <span class="badge bg-secondary-subtle text-danger small">
+                                                    <i class="fas fa-lock me-1"></i> Đã khóa
+                                                </span>
+                                                <div class="mt-1 small text-muted">
+                                                    <i class="fas fa-clock me-1"></i> <span th:text="${#temporals.format(invoice.paymentDate, 'dd/MM/yyyy HH:mm')}"></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>

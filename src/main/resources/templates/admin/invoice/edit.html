@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chỉnh sửa hóa đơn - Luxury Apartment</title>
+    <th:block th:replace="~{admin/fragments :: header_links}"></th:block>
+    <style>
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; padding: 20px; background: #f8fafc; }
+        .preview-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white; border-radius: 16px; padding: 24px;
+        }
+        .preview-card .preview-row {
+            display: flex; justify-content: space-between;
+            padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .preview-card .total-row {
+            font-size: 1.3rem; font-weight: 700;
+            padding-top: 12px; margin-top: 8px; border-top: 2px solid #38bdf8;
+        }
+        .form-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .section-title { font-weight: 600; color: #1e293b; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+        .readonly-field { background-color: #f1f5f9 !important; cursor: not-allowed; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div th:replace="~{admin/fragments :: sidebar('invoices')}"></div>
+
+        <main class="main-content">
+            <header class="content-header p-4 bg-white rounded-3 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-1 fw-bold"><i class="fas fa-edit text-warning me-2"></i>Chỉnh sửa hóa đơn #<span th:text="${invoice.id}"></span></h1>
+                        <p class="text-muted mb-0">Cập nhật chỉ số tiêu thụ cho hóa đơn chưa thanh toán</p>
+                    </div>
+                    <a th:href="@{/admin/invoices}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Hủy bỏ</a>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div th:if="${error}" class="alert alert-danger shadow-sm mb-4">
+                    <i class="fas fa-exclamation-triangle me-2"></i><span th:text="${error}"></span>
+                </div>
+
+                <form th:action="@{'/admin/invoices/edit/' + ${invoice.id}}" method="post">
+                    <div class="row g-4">
+                        <div class="col-lg-7">
+                            <div class="form-card">
+                                <div class="section-title"><i class="fas fa-info-circle me-2"></i>Thông tin cố định</div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Căn hộ</label>
+                                        <input type="text" class="form-control readonly-field" th:value="${invoice.apartment.roomNumber}" readonly>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Tháng/Năm</label>
+                                        <input type="text" class="form-control readonly-field" th:value="${invoice.billingMonth + '/' + invoice.billingYear}" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="section-title"><i class="fas fa-bolt me-2"></i>Chỉ số điện</div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Chỉ số cũ</label>
+                                        <input type="number" name="electricityOld" class="form-control readonly-field" id="electricityOld" th:value="${invoice.electricityOld}" readonly>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-primary fw-bold">Chỉ số mới *</label>
+                                        <input type="number" name="electricityNew" class="form-control border-primary" id="electricityNew" th:value="${invoice.electricityNew}" required oninput="calculatePreview()">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Đơn giá</label>
+                                        <input type="number" name="electricityPrice" class="form-control readonly-field" id="electricityPrice" th:value="${invoice.electricityPrice}" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="section-title"><i class="fas fa-tint me-2"></i>Chỉ số nước</div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Chỉ số cũ</label>
+                                        <input type="number" name="waterOld" class="form-control readonly-field" id="waterOld" th:value="${invoice.waterOld}" readonly>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-primary fw-bold">Chỉ số mới *</label>
+                                        <input type="number" name="waterNew" class="form-control border-primary" id="waterNew" th:value="${invoice.waterNew}" required oninput="calculatePreview()">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Đơn giá</label>
+                                        <input type="number" name="waterPrice" class="form-control readonly-field" id="waterPrice" th:value="${invoice.waterPrice}" readonly>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" name="serviceFee" id="serviceFee" th:value="${invoice.serviceFee}">
+
+                                <button type="submit" class="btn btn-warning btn-lg w-100 py-3 fw-bold shadow-sm">
+                                    <i class="fas fa-save me-2"></i>Lưu thay đổi & Ghi nhật ký
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5">
+                            <div class="preview-card position-sticky" style="top: 20px;">
+                                <h5 class="fw-bold mb-3"><i class="fas fa-calculator me-2"></i>Tính toán lại tổng tiền</h5>
+                                <div class="preview-row"><span>Tiêu thụ điện</span><span id="previewElecUsage">0 kWh</span></div>
+                                <div class="preview-row"><span>Thành tiền điện</span><span id="previewElecCost">0 ₫</span></div>
+                                <div class="preview-row"><span>Tiêu thụ nước</span><span id="previewWaterUsage">0 m³</span></div>
+                                <div class="preview-row"><span>Thành tiền nước</span><span id="previewWaterCost">0 ₫</span></div>
+                                <div class="preview-row"><span>Phí dịch vụ</span><span th:text="${#numbers.formatDecimal(invoice.serviceFee, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></span></div>
+                                <div class="preview-row total-row"><span>TỔNG MỚI</span><span id="previewTotal">0 ₫</span></div>
+                                <div class="mt-3 small text-info"><i class="fas fa-info-circle me-1"></i> Mọi thay đổi sẽ được lưu vết vào Audit Log của Admin.</div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script th:inline="javascript">
+        function formatCurrency(value) { return new Intl.NumberFormat('vi-VN').format(value) + ' ₫'; }
+
+        function calculatePreview() {
+            const elecOld = parseInt(document.getElementById('electricityOld').value) || 0;
+            const elecNew = parseInt(document.getElementById('electricityNew').value) || 0;
+            const elecPrice = parseFloat(document.getElementById('electricityPrice').value) || 0;
+            const waterOld = parseInt(document.getElementById('waterOld').value) || 0;
+            const waterNew = parseInt(document.getElementById('waterNew').value) || 0;
+            const waterPrice = parseFloat(document.getElementById('waterPrice').value) || 0;
+            const serviceFee = parseFloat(document.getElementById('serviceFee').value) || 0;
+
+            const elecUsage = Math.max(elecNew - elecOld, 0);
+            const waterUsage = Math.max(waterNew - waterOld, 0);
+            const total = (elecUsage * elecPrice) + (waterUsage * waterPrice) + serviceFee;
+
+            document.getElementById('previewElecUsage').textContent = elecUsage + ' kWh';
+            document.getElementById('previewElecCost').textContent = formatCurrency(elecUsage * elecPrice);
+            document.getElementById('previewWaterUsage').textContent = waterUsage + ' m³';
+            document.getElementById('previewWaterCost').textContent = formatCurrency(waterUsage * waterPrice);
+            document.getElementById('previewTotal').textContent = formatCurrency(total);
+        }
+        calculatePreview();
+    </script>
+</body>
+</html>

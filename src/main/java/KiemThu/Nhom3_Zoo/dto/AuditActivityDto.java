@@ -15,11 +15,11 @@ public class AuditActivityDto {
     private String action;
     private String description;
     /** Ví dụ: 14:30 · 22/03/2026 */
-    private String timeFormatted;
+    private String time;
     /** Lớp Font Awesome, ví dụ: fas fa-user-check */
     private String icon;
     /**
      * Hậu tố CSS cho {@code .activity-icon} (success | warning | info | danger).
      */
-    private String activityType;
+    private String type;
 }

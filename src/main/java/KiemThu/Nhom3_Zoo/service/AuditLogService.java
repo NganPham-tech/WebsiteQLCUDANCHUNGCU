@@ -27,12 +27,19 @@ public class AuditLogService {
      */
     @Transactional
     public void saveLog(String adminName, String action, String description) {
+        logAdminAction(adminName, action, description, "INFO", null);
+    }
+
+    @Transactional
+    public void logAdminAction(String adminName, String action, String description, String severity, String ipAddress) {
         String act = action != null ? action : "UNKNOWN";
         AuditLog log = new AuditLog(
-                adminName != null ? adminName : "—",
-                act,
+                null,
+                adminName != null ? adminName : "System",
                 act,
                 description,
+                severity,
+                ipAddress,
                 LocalDateTime.now()
         );
         auditLogRepository.save(log);
@@ -43,6 +50,14 @@ public class AuditLogService {
         return auditLogRepository.findTop5ByOrderByCreatedAtDesc().stream()
                 .map(this::toActivityDto)
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * API dành cho quản trị để xem toàn bộ lịch sử
+     */
+    @Transactional(readOnly = true)
+    public List<AuditLog> getAllAuditLogs() {
+        return auditLogRepository.findAll(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
     }
 
     private AuditActivityDto toActivityDto(AuditLog log) {

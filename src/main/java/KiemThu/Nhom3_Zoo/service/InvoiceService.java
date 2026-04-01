@@ -179,4 +179,78 @@ public class InvoiceService {
         invoice.setPaymentDate(LocalDateTime.now());
         invoiceRepository.save(invoice);
     }
+
+    /**
+     * Cập nhật hóa đơn
+     */
+    @Transactional
+    public Invoice updateInvoice(Long id, Invoice updatedInvoice) {
+        Invoice existingInvoice = invoiceRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn với ID: " + id));
+
+        if (existingInvoice.getStatus() == Invoice.InvoiceStatus.PAID) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, 
+                    "Không được phép chỉnh sửa hoặc xóa hóa đơn đã thanh toán");
+        }
+
+        if (updatedInvoice.getElectricityOld() != null && updatedInvoice.getElectricityNew() != null) {
+            if (updatedInvoice.getElectricityNew() < updatedInvoice.getElectricityOld()) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, 
+                        "Chỉ số điện mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        } else if (existingInvoice.getElectricityOld() != null && updatedInvoice.getElectricityNew() != null) {
+            if (updatedInvoice.getElectricityNew() < existingInvoice.getElectricityOld()) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, 
+                        "Chỉ số điện mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        }
+
+        if (updatedInvoice.getWaterOld() != null && updatedInvoice.getWaterNew() != null) {
+            if (updatedInvoice.getWaterNew() < updatedInvoice.getWaterOld()) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, 
+                        "Chỉ số nước mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        } else if (existingInvoice.getWaterOld() != null && updatedInvoice.getWaterNew() != null) {
+            if (updatedInvoice.getWaterNew() < existingInvoice.getWaterOld()) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, 
+                        "Chỉ số nước mới phải lớn hơn hoặc bằng chỉ số cũ!");
+            }
+        }
+
+        if (updatedInvoice.getElectricityOld() != null) existingInvoice.setElectricityOld(updatedInvoice.getElectricityOld());
+        if (updatedInvoice.getElectricityNew() != null) existingInvoice.setElectricityNew(updatedInvoice.getElectricityNew());
+        if (updatedInvoice.getWaterOld() != null) existingInvoice.setWaterOld(updatedInvoice.getWaterOld());
+        if (updatedInvoice.getWaterNew() != null) existingInvoice.setWaterNew(updatedInvoice.getWaterNew());
+        
+        if (updatedInvoice.getElectricityPrice() != null) existingInvoice.setElectricityPrice(updatedInvoice.getElectricityPrice());
+        if (updatedInvoice.getWaterPrice() != null) existingInvoice.setWaterPrice(updatedInvoice.getWaterPrice());
+        if (updatedInvoice.getServiceFee() != null) existingInvoice.setServiceFee(updatedInvoice.getServiceFee());
+        
+        existingInvoice.calculateAmount();
+
+        return invoiceRepository.save(existingInvoice);
+    }
+
+    /**
+     * Xóa mềm hóa đơn
+     */
+    @Transactional
+    public void deleteInvoice(Long id) {
+        Invoice existingInvoice = invoiceRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn với ID: " + id));
+
+        if (existingInvoice.getStatus() == Invoice.InvoiceStatus.PAID) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, 
+                    "Không được phép chỉnh sửa hoặc xóa hóa đơn đã thanh toán");
+        }
+
+        existingInvoice.setDeleted(true);
+        invoiceRepository.save(existingInvoice);
+    }
 }

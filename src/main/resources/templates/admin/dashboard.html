@@ -132,6 +132,10 @@
                     <div class="recent-activities">
                         <h3>Hoạt động gần đây</h3>
                         <div class="activity-list">
+                            <div th:if="${recentActivities == null or recentActivities.isEmpty()}" class="text-center text-muted p-4">
+                                <i class="fas fa-inbox fa-3x mb-3 text-light"></i>
+                                <p>Chưa có hoạt động nào được ghi nhận.</p>
+                            </div>
                             <div class="activity-item" th:each="activity : ${recentActivities}">
                                 <div class="activity-icon" th:classappend="${activity.type}">
                                     <i th:class="${activity.icon}"></i>

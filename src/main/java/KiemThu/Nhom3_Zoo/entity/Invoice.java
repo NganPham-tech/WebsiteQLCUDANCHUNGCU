@@ -5,13 +5,19 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.SQLRestriction;
+
 @Entity
 @Table(name = "invoices")
+@SQLRestriction("is_deleted = false")
 public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "invoice_id")
     private Long id;
+
+    @Column(name = "is_deleted", nullable = false)
+    private boolean isDeleted = false;
 
     @ManyToOne
     @JoinColumn(name = "apartment_id")
@@ -69,6 +75,8 @@ public class Invoice {
 
     public Invoice() {}
 
+    public boolean isDeleted() { return isDeleted; }
+    public void setDeleted(boolean isDeleted) { this.isDeleted = isDeleted; }
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Apartment getApartment() { return apartment; }

@@ -1,17 +1,22 @@
 package KiemThu.Nhom3_Zoo.controller;
 
+import KiemThu.Nhom3_Zoo.dto.InvoiceDTO;
 import KiemThu.Nhom3_Zoo.entity.Apartment;
 import KiemThu.Nhom3_Zoo.entity.Invoice;
 import KiemThu.Nhom3_Zoo.entity.Resident;
 import KiemThu.Nhom3_Zoo.repository.ApartmentRepository;
+import KiemThu.Nhom3_Zoo.service.InvoicePdfService;
 import KiemThu.Nhom3_Zoo.service.InvoiceService;
 import KiemThu.Nhom3_Zoo.service.ResidentService;
-import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.security.Principal;
 import java.time.LocalDate;
@@ -25,18 +30,21 @@ public class InvoiceController {
     private final ApartmentRepository apartmentRepository;
     private final KiemThu.Nhom3_Zoo.service.ConfigService configService;
     private final KiemThu.Nhom3_Zoo.service.AuditLogService auditLogService;
+    private final InvoicePdfService invoicePdfService;
     private final java.util.Map<String, Object> responseMap = new java.util.HashMap<>();
 
-    public InvoiceController(InvoiceService invoiceService, 
-                             ResidentService residentService, 
+    public InvoiceController(InvoiceService invoiceService,
+                             ResidentService residentService,
                              ApartmentRepository apartmentRepository,
                              KiemThu.Nhom3_Zoo.service.ConfigService configService,
-                             KiemThu.Nhom3_Zoo.service.AuditLogService auditLogService) {
+                             KiemThu.Nhom3_Zoo.service.AuditLogService auditLogService,
+                             InvoicePdfService invoicePdfService) {
         this.invoiceService = invoiceService;
         this.residentService = residentService;
         this.apartmentRepository = apartmentRepository;
         this.configService = configService;
         this.auditLogService = auditLogService;
+        this.invoicePdfService = invoicePdfService;
     }
 
     // ======================== ADMIN ========================
@@ -212,5 +220,189 @@ public class InvoiceController {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/resident/invoices/" + id;
+    }
+
+    // ======================== API Backend cho Update và Soft Delete ========================
+    @PutMapping("/admin/api/invoices/{id}")
+    @ResponseBody
+    public org.springframework.http.ResponseEntity<?> updateInvoice(@PathVariable Long id, @RequestBody Invoice updatedInvoice, 
+                                                                    java.security.Principal principal, 
+                                                                    jakarta.servlet.http.HttpServletRequest request) {
+        String adminName = principal != null ? principal.getName() : "Admin";
+        String ipAddress = request != null ? request.getRemoteAddr() : "Unknown";
+        try {
+            Invoice result = invoiceService.updateInvoice(id, updatedInvoice);
+            auditLogService.logAdminAction(adminName, "SỬA_HÓA_ĐƠN", "API cập nhật hóa đơn ID " + id, "INFO", ipAddress);
+            return org.springframework.http.ResponseEntity.ok(result);
+        } catch (org.springframework.web.server.ResponseStatusException ex) {
+            auditLogService.logAdminAction(adminName, "SỬA_HÓA_ĐƠN_BỊ_CHẶN", "Cảnh báo: Admin thử can thiệp dữ liệu tài chính đã chốt (Hóa đơn ID " + id + ")", "CRITICAL", ipAddress);
+            return org.springframework.http.ResponseEntity.status(ex.getStatusCode()).body(ex.getReason());
+        } catch (Exception ex) {
+            return org.springframework.http.ResponseEntity.badRequest().body(ex.getMessage());
+        }
+    }
+
+    @DeleteMapping("/admin/api/invoices/{id}")
+    @ResponseBody
+    public org.springframework.http.ResponseEntity<?> deleteInvoice(@PathVariable Long id, 
+                                                                    java.security.Principal principal, 
+                                                                    jakarta.servlet.http.HttpServletRequest request) {
+        String adminName = principal != null ? principal.getName() : "Admin";
+        String ipAddress = request != null ? request.getRemoteAddr() : "Unknown";
+        try {
+            invoiceService.deleteInvoice(id);
+            auditLogService.logAdminAction(adminName, "XÓA_HÓA_ĐƠN", "API xóa mềm hóa đơn ID " + id, "WARNING", ipAddress);
+            return org.springframework.http.ResponseEntity.ok().body(java.util.Map.of("message", "Xóa hóa đơn thành công!"));
+        } catch (org.springframework.web.server.ResponseStatusException ex) {
+            auditLogService.logAdminAction(adminName, "XÓA_HÓA_ĐƠN_BỊ_CHẶN", "Cảnh báo: Admin thử can thiệp dữ liệu tài chính đã chốt (Hóa đơn ID " + id + ")", "CRITICAL", ipAddress);
+            return org.springframework.http.ResponseEntity.status(ex.getStatusCode()).body(ex.getReason());
+        } catch (Exception ex) {
+            return org.springframework.http.ResponseEntity.badRequest().body(ex.getMessage());
+        }
+    }
+
+    // ======================== ENDPOINTS cho Form Giao Diện ========================
+    @GetMapping("/admin/invoices/edit/{id}")
+    public String showEditInvoiceForm(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
+        try {
+            Invoice invoice = invoiceService.getInvoiceById(id)
+                    .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn!"));
+            if (invoice.getStatus() == Invoice.InvoiceStatus.PAID) {
+                redirectAttributes.addFlashAttribute("error", "Không được phép chỉnh sửa hóa đơn đã thanh toán!");
+                return "redirect:/admin/invoices";
+            }
+            model.addAttribute("invoice", invoice);
+            return "admin/invoice/edit";
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi: " + e.getMessage());
+            return "redirect:/admin/invoices";
+        }
+    }
+
+    @PostMapping("/admin/invoices/edit/{id}")
+    public String updateInvoiceForm(@PathVariable Long id, @ModelAttribute Invoice updatedInvoice, 
+                                    java.security.Principal principal, 
+                                    jakarta.servlet.http.HttpServletRequest request,
+                                    RedirectAttributes redirectAttributes) {
+        String adminName = principal != null ? principal.getName() : "Admin";
+        String ipAddress = request != null ? request.getRemoteAddr() : "Unknown";
+        try {
+            invoiceService.updateInvoice(id, updatedInvoice);
+            auditLogService.logAdminAction(adminName, "SỬA_HÓA_ĐƠN", "Form cập nhật hóa đơn ID " + id, "INFO", ipAddress);
+            redirectAttributes.addFlashAttribute("success", "Cập nhật hóa đơn thành công!");
+        } catch (org.springframework.web.server.ResponseStatusException ex) {
+            auditLogService.logAdminAction(adminName, "SỬA_HÓA_ĐƠN_BỊ_CHẶN", "Cảnh báo: Admin thử can thiệp dữ liệu tài chính đã chốt (Hóa đơn ID " + id + ")", "CRITICAL", ipAddress);
+            redirectAttributes.addFlashAttribute("error", ex.getReason());
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/admin/invoices";
+    }
+
+    @PostMapping("/admin/invoices/delete/{id}")
+    public String deleteInvoiceForm(@PathVariable Long id, 
+                                    java.security.Principal principal, 
+                                    jakarta.servlet.http.HttpServletRequest request,
+                                    RedirectAttributes redirectAttributes) {
+        String adminName = principal != null ? principal.getName() : "Admin";
+        String ipAddress = request != null ? request.getRemoteAddr() : "Unknown";
+        try {
+            invoiceService.deleteInvoice(id);
+            auditLogService.logAdminAction(adminName, "XÓA_HÓA_ĐƠN", "Form xóa mềm hóa đơn ID " + id, "WARNING", ipAddress);
+            redirectAttributes.addFlashAttribute("success", "Xóa hóa đơn thành công!");
+        } catch (org.springframework.web.server.ResponseStatusException ex) {
+            auditLogService.logAdminAction(adminName, "XÓA_HÓA_ĐƠN_BỊ_CHẶN", "Cảnh báo: Admin thử can thiệp dữ liệu tài chính đã chốt (Hóa đơn ID " + id + ")", "CRITICAL", ipAddress);
+            redirectAttributes.addFlashAttribute("error", ex.getReason());
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/admin/invoices";
+    }
+
+    // ======================== PDF EXPORT ========================
+
+    /**
+     * Admin: tải xuống PDF hóa đơn theo ID.
+     * URL: GET /admin/invoices/{id}/pdf
+     */
+    @GetMapping("/admin/invoices/{id}/pdf")
+    @ResponseBody
+    public ResponseEntity<byte[]> adminDownloadInvoicePdf(@PathVariable Long id, Principal principal) {
+        Invoice invoice = invoiceService.getInvoiceById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn!"));
+
+        InvoiceDTO dto = buildInvoiceDTO(invoice);
+        ByteArrayInputStream pdfStream = invoicePdfService.exportInvoicePdf(dto);
+
+        String filename = "hoa-don-" + invoice.getApartment().getRoomNumber()
+                + "-" + invoice.getBillingMonth() + "-" + invoice.getBillingYear() + ".pdf";
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdfStream.readAllBytes());
+    }
+
+    /**
+     * Resident: tải xuống PDF hóa đơn của chính mình.
+     * URL: GET /resident/invoices/{id}/pdf
+     */
+    @GetMapping("/resident/invoices/{id}/pdf")
+    @ResponseBody
+    public ResponseEntity<byte[]> residentDownloadInvoicePdf(@PathVariable Long id, Principal principal) {
+        if (principal == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        Resident resident = residentService.findByPhone(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy cư dân"));
+
+        Invoice invoice = invoiceService.getInvoiceById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn!"));
+
+        // Kiểm tra quyền: chỉ tải hóa đơn của mình
+        if (!invoice.getResident().getId().equals(resident.getId())) {
+            return ResponseEntity.status(403).build();
+        }
+
+        InvoiceDTO dto = buildInvoiceDTO(invoice);
+        ByteArrayInputStream pdfStream = invoicePdfService.exportInvoicePdf(dto);
+
+        String filename = "hoa-don-" + invoice.getApartment().getRoomNumber()
+                + "-" + invoice.getBillingMonth() + "-" + invoice.getBillingYear() + ".pdf";
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdfStream.readAllBytes());
+    }
+
+    // ──────────────────── Private helpers ────────────────────
+
+    /**
+     * Chuyển Invoice entity → InvoiceDTO để truyền sang PDF service.
+     */
+    private InvoiceDTO buildInvoiceDTO(Invoice invoice) {
+        String residentName = (invoice.getResident() != null)
+                ? invoice.getResident().getFullName()
+                : "—";
+        String apartmentCode = (invoice.getApartment() != null)
+                ? invoice.getApartment().getRoomNumber()
+                : "—";
+        String monthYear = "Tháng " + invoice.getBillingMonth() + "/" + invoice.getBillingYear();
+
+        return InvoiceDTO.builder()
+                .residentName(residentName)
+                .apartmentCode(apartmentCode)
+                .monthYear(monthYear)
+                .electricityOld(invoice.getElectricityOld())
+                .electricityNew(invoice.getElectricityNew())
+                .electricityPrice(invoice.getElectricityPrice())
+                .waterOld(invoice.getWaterOld())
+                .waterNew(invoice.getWaterNew())
+                .waterPrice(invoice.getWaterPrice())
+                .serviceFee(invoice.getServiceFee())
+                .totalAmount(invoice.getAmount())
+                .build();
     }
 }
